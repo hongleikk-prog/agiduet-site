@@ -56,3 +56,10 @@ Binary icons, OG images and product screenshots (`assets/bin/shots/*.webp.b64` �
 - Left-aligned, mostly single column (720px text, 1040px for product rows). No hero banners, cards, shadows, gradients, blur, glow or pill buttons; radius ≤ 6px.
 - Real product screenshots only (fake sample data if a passport or name is visible). Products without screenshots get text only.
 - Copy states facts. Unconfirmed numbers or dates are left out — the home page `changelog` in `src/content.mjs` stays empty (and hidden) until real entries are confirmed.
+
+## Self-hosted game: /play/wanli/
+
+- `public/play/wanli/game.js` and `game.css` are the script and styles of the 万历种田录 single-file build (live workers.dev version of 2026-11-30, archived in the private repo `hongleikk-prog/wanli-game`), moved out of the HTML. The Google Fonts link was removed (the game falls back to system Songti).
+- `scripts/build.mjs` → `playWanliPage()` writes `dist/play/wanli/index.html`. Chinese only, one path.
+- The game generates inline `style=""` attributes at runtime, so this page alone uses `GAME_CSP` (adds `style-src-attr 'unsafe-inline'`; scripts and `<style>` elements stay `'self'`). `scripts/check.mjs` enforces the strict CSP on every other page.
+- Saves are in `localStorage` (`wlzt_save`), per origin.

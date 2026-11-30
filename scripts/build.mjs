@@ -21,6 +21,11 @@ const abs = (p) => site.url + p;
 
 
 const CSP = "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
+// The game at /play/wanli/ renders ~150 inline style="" attributes at runtime,
+// so it alone gets style-src-attr 'unsafe-inline'. <style> elements and scripts
+// stay 'self'-only ('unsafe-inline' in style-src is just a fallback for old
+// browsers that ignore style-src-elem/-attr). Every other page uses CSP above.
+const GAME_CSP = "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
 const securityMetas = `  <meta http-equiv="Content-Security-Policy" content="${CSP}">
   <meta name="referrer" content="strict-origin-when-cross-origin">`;
 
@@ -317,7 +322,9 @@ function wanliPage(lang) {
   const t = content[lang];
   const p = t.products.wanli;
   const L = links.wanli;
-  const play = L.play ? extLink(L.play, p.ctaPrimary, t, 'btn btn-primary') : '';
+  const play = !L.play ? ''
+    : L.play.startsWith('/') ? `<a class="btn btn-primary" href="${L.play}"${lang === 'zh' ? '' : ' hreflang="zh-CN"'}>${p.ctaPrimary}${icons.arrow}</a>`
+    : extLink(L.play, p.ctaPrimary, t, 'btn btn-primary');
 
   const body = `${productHead(lang, 'wanli', `        ${breadcrumb(lang, p.name)}
         <h1 class="title-cn">${esc(p.h1)} ${statusTag(lang, p)}</h1>${p.sub ? `
@@ -365,7 +372,7 @@ function wanliPage(lang) {
     genre: ['Simulation', 'Interactive fiction'],
     playMode: 'SinglePlayer',
     gamePlatform: 'Web browser',
-    ...(L.play ? { url: L.play } : {}),
+    ...(L.play ? { url: L.play.startsWith('/') ? abs(L.play) : L.play } : {}),
     publisher: { '@type': 'Organization', name: site.name, url: site.url + '/' },
     inLanguage: 'zh-CN',
   };
@@ -453,6 +460,44 @@ function notFoundPage() {
     .replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n  <meta name="viewport"');
 }
 
+// 万历种田录, self-hosted. Script and styles live in /play/wanli/game.{js,css}
+// (extracted from the single-file build; Google Fonts link removed).
+function playWanliPage() {
+  const zh = content.zh.products.wanli;
+  const url = abs('/play/wanli/');
+  return `<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="${GAME_CSP}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>万历种田录 — 在浏览器里玩 — AgiDuet</title>
+  <meta name="description" content="${esc(zh.description)}">
+  <link rel="canonical" href="${url}">
+  <link rel="alternate" hreflang="zh-CN" href="${url}">
+  <link rel="alternate" hreflang="x-default" href="${url}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${site.name}">
+  <meta property="og:title" content="万历种田录">
+  <meta property="og:description" content="${esc(zh.description)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${abs('/og/wanli-zh.png')}">
+  <meta name="theme-color" content="#f3ead8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/play/wanli/game.css">
+  <script type="module" src="/play/wanli/game.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<noscript><h1>万历种田录</h1><p>这个游戏需要开启 JavaScript 才能玩。<a href="/zh/wanli/">返回游戏介绍</a></p></noscript>
+</body>
+</html>
+`;
+}
+
 function sitemap() {
   const urls = [];
   for (const lang of LANGS) {
@@ -466,6 +511,10 @@ ${alts}
   </url>`);
     }
   }
+  urls.push(`  <url>
+    <loc>${abs('/play/wanli/')}</loc>
+    <lastmod>${BUILD_DATE}</lastmod>
+  </url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.join('\n')}
@@ -495,6 +544,7 @@ async function main() {
 
   await write('index.html', rootPage());
   await write('404.html', notFoundPage());
+  await write('play/wanli/index.html', playWanliPage());
   for (const lang of LANGS) {
     for (const p of PAGES) {
       await write(join(lang, p.slug, 'index.html'), builders[p.key](lang));
