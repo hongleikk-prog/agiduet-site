@@ -1,9 +1,0 @@
-/* Minimal styles for the language-gate page at "/". */
-body {
-  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-  margin: 0;
-  padding: 48px 24px;
-  background: #FAF9F6;
-  color: #1C1C1C;
-}
-a { color: #A8322A; }
