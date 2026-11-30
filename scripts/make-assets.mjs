@@ -53,6 +53,7 @@ for (const lang of ['zh', 'en']) {
   const P = t.products;
   const jobs = {
     home: { title: t.home.h1, sub: t.tagline },
+    news: { title: t.news.h1, sub: Object.values(t.news.sections).join(' · '), serifTitle: lang === 'zh' },
     arrival: { title: P.arrival.h1, sub: P.arrival.description.split(/[；;.。]/)[0] },
     ruinsoul: { title: P.ruinsoul.h1, sub: P.ruinsoul.lead, serifTitle: lang === 'zh' },
     wanli: { title: P.wanli.h1, sub: P.wanli.row.split(/[。.]/)[0], serifTitle: lang === 'zh' },

@@ -1,0 +1,50 @@
+name: News check
+
+# Validates a daily-news PR (branch news/YYYY-MM-DD → main).
+# Read-only token. The checking script is always taken from main ("trusted/");
+# the PR checkout ("pr/") is only read as data, never executed.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+# Read-only on purpose: this job looks at a PR. Writing happens only in news-merge.yml.
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: news-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: startsWith(github.head_ref, 'news/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out trusted scripts (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: trusted
+          persist-credentials: false
+      - name: Check out PR (data only)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate news file and links
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+          PR_DIR: ${{ github.workspace }}/pr
+        run: node trusted/scripts/news-ci.mjs

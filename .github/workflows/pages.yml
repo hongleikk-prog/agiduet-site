@@ -2,13 +2,17 @@ name: Deploy GitHub Pages
 
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches: [main]          # any push to main, incl. news/ files pushed by people
+  workflow_dispatch:          # also started by "News auto-merge" after it merges a news PR
+  schedule:
+    - cron: '50 0 * * *'      # 08:50 SGT — fallback if the morning deploy was missed
+    - cron: '5 16 * * *'      # 00:05 SGT — new day: homepage marks yesterday's news as not today
 
+# Granted in YAML (works even if the repo default token is read-only):
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: read   # checkout
+  pages: write     # deploy-pages
+  id-token: write  # OIDC token that deploy-pages uses to verify the deployment
 
 concurrency:
   group: pages

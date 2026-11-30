@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agiduet.com/news/schema.json",
+  "title": "agiduet.com daily news file (news/YYYY-MM-DD.json)",
+  "description": "One file per day. Exactly three sections (ai, world, sg), exactly 3 items each (9 total). A china section is rejected. Plain text only — the site HTML-escapes everything. Enforced by scripts/news-lib.mjs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "date",
+    "updated_at",
+    "sections"
+  ],
+  "properties": {
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "SGT date; must equal the file name."
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d{1,3})?)?(Z|[+-]\\d{2}:\\d{2})$",
+      "description": "ISO 8601 with offset, e.g. 2026-12-01T08:30:00+08:00"
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/section"
+      },
+      "description": "Each of ai, world, sg exactly once (order does not matter; the site shows ai, world, sg). A \"china\" section is rejected."
+    }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "items"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "ai",
+            "world",
+            "sg"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "summary",
+        "source_name",
+        "source_url",
+        "published_at"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Headline, written by us, plain text."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "1–2 sentences in our own words (≤80 characters). Never paste the article text."
+        },
+        "source_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "description": "Publisher name, e.g. 新华社, Reuters, The Straits Times."
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 2000,
+          "description": "Original article, https only."
+        },
+        "published_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d{1,3})?)?(Z|[+-]\\d{2}:\\d{2})$",
+          "description": "When the source published it, ISO 8601 with offset."
+        }
+      }
+    }
+  }
+}
