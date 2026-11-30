@@ -9,7 +9,7 @@ import { site } from '../src/config.mjs';
 
 const SITE_CSP = "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
 const GAME_CSP = "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
-const GAME_PAGES = ['/play/wanli/index.html'];
+const GAME_PAGES = ['/play/wanli/index.html', '/play/ruinsoul/index.html'];
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 if (!existsSync(dist)) { console.error('dist/ not found — run `npm run build` first'); process.exit(1); }

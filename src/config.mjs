@@ -18,12 +18,15 @@ export const social = {
 };
 
 // Product links. Set a value to null to show "Coming soon" instead of a button.
-// The ruinsoul game intentionally has no links (no store buttons or placeholders).
+// The ruinsoul game is self-hosted at /play/ruinsoul/; no store buttons or download links.
 export const products = {
   arrival: {
     tool: 'https://arrival-helper.honglei-1990-4b0nb1.workers.dev',
     order: 'https://arrival-helper.honglei-1990-4b0nb1.workers.dev/shop',
     xiaohongshu: social.xiaohongshu.url,
+  },
+  ruinsoul: {
+    play: '/play/ruinsoul/',
   },
   wanli: {
     play: '/play/wanli/', // self-hosted on agiduet.com (Chinese only)
