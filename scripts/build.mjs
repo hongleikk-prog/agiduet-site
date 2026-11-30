@@ -21,8 +21,8 @@ const abs = (p) => site.url + p;
 
 
 const CSP = "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
-// The game at /play/wanli/ renders ~150 inline style="" attributes at runtime,
-// so it alone gets style-src-attr 'unsafe-inline'. <style> elements and scripts
+// The games at /play/wanli/ and /play/ruinsoul/ render inline style="" attributes
+// at runtime, so they alone get style-src-attr 'unsafe-inline'. <style> elements and scripts
 // stay 'self'-only ('unsafe-inline' in style-src is just a fallback for old
 // browsers that ignore style-src-elem/-attr). Every other page uses CSP above.
 const GAME_CSP = "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
@@ -42,12 +42,13 @@ const SHOTS = {
   wanliTitle: { src: '/assets/shots/wanli-title.webp', w: 600, h: 1298 },
   wanliStory: { src: '/assets/shots/wanli-story.webp', w: 600, h: 1298 },
   wanliKb: { src: '/assets/shots/wanli-kb.webp', w: 600, h: 1298 },
+  ruinsoulHome: { src: '/assets/shots/ruinsoul-home.webp', w: 600, h: 1298 },
 };
 function shotImg(key, alt, { lazy = true, cls = 'shot' } = {}) {
   const s = SHOTS[key];
   return `<img class="${cls}" src="${s.src}" width="${s.w}" height="${s.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 }
-const PRODUCT_SHOT = { arrival: 'arrivalTool', wanli: 'wanliTitle', ruinsoul: null };
+const PRODUCT_SHOT = { arrival: 'arrivalTool', wanli: 'wanliTitle', ruinsoul: 'ruinsoulHome' };
 
 function statusTag(lang, p) {
   const t = content[lang];
@@ -293,16 +294,23 @@ function arrivalPage(lang) {
 function ruinsoulPage(lang) {
   const t = content[lang];
   const p = t.products.ruinsoul;
+  const L = links.ruinsoul;
+  const play = L.play ? `<a class="btn btn-primary" href="${L.play}"${lang === 'zh' ? '' : ' hreflang="zh-CN"'}>${p.ctaPrimary}${icons.arrow}</a>` : '';
   const body = `${productHead(lang, 'ruinsoul', `        ${breadcrumb(lang, p.name)}
         <h1 class="title-cn">${esc(p.h1)} ${statusTag(lang, p)}</h1>
-        <p class="lead">${esc(p.lead)}</p>`, null)}
+        <p class="lead">${esc(p.lead)}</p>${play ? `
+        <div class="actions">
+          ${play}
+        </div>` : ''}
+        <p class="muted">${esc(p.playNote)}</p>`, shotImg('ruinsoulHome', p.shotAlt, { lazy: false }))}
     <section class="section wrap" aria-labelledby="spec-h">
       <h2 id="spec-h">${p.specTitle}</h2>
       ${dl(p.spec)}
     </section>
-    <section class="section wrap" aria-labelledby="launch-h">
-      <h2 id="launch-h">${p.launchTitle}</h2>
-      <p>${esc(p.launch)}</p>
+    <section class="section wrap" aria-labelledby="facts-h">
+      <h2 id="facts-h">${p.factsTitle}</h2>
+      ${dl(p.facts)}
+      ${play ? `<div class="actions">${play}</div>` : ''}
     </section>`;
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -312,8 +320,10 @@ function ruinsoulPage(lang) {
     description: p.description,
     genre: ['Idle', 'RPG', 'Xianxia'],
     playMode: 'SinglePlayer',
+    gamePlatform: 'Web browser',
+    ...(L.play ? { url: abs(L.play) } : {}),
     publisher: { '@type': 'Organization', name: site.name, url: site.url + '/' },
-    inLanguage: t.htmlLang,
+    inLanguage: 'zh-CN',
   };
   return layout({ lang, key: 'ruinsoul', slug: p.slug, title: p.title, description: p.description, body, jsonLd, ogImage: 'ruinsoul' });
 }
@@ -498,6 +508,45 @@ function playWanliPage() {
 `;
 }
 
+// 墟界仙踪：挂机修仙, self-hosted. Built from the private repo hongleikk-prog/xiuxian-mvp
+// (`npm run build:web`); game.js/game.css are committed as-is, config + art are decoded
+// from assets/bin/ruinsoul/*.b64 at build time (see scripts/decode-assets.mjs).
+function playRuinsoulPage() {
+  const zh = content.zh.products.ruinsoul;
+  const url = abs('/play/ruinsoul/');
+  return `<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="${GAME_CSP}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>墟界仙踪：挂机修仙 — 在浏览器里玩 — AgiDuet</title>
+  <meta name="description" content="${esc(zh.description)}">
+  <link rel="canonical" href="${url}">
+  <link rel="alternate" hreflang="zh-CN" href="${url}">
+  <link rel="alternate" hreflang="x-default" href="${url}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${site.name}">
+  <meta property="og:title" content="墟界仙踪：挂机修仙">
+  <meta property="og:description" content="${esc(zh.description)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${abs('/og/ruinsoul-zh.png')}">
+  <meta name="theme-color" content="#14131a">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/play/ruinsoul/assets/game.css">
+  <script type="module" src="/play/ruinsoul/assets/game.js"></script>
+</head>
+<body>
+<div id="app"><div class="loading">载入中……</div></div>
+<noscript><h1>墟界仙踪：挂机修仙</h1><p>这个游戏需要开启 JavaScript 才能玩。<a href="/zh/ruinsoul/">返回游戏介绍</a></p></noscript>
+</body>
+</html>
+`;
+}
+
 function sitemap() {
   const urls = [];
   for (const lang of LANGS) {
@@ -511,10 +560,12 @@ ${alts}
   </url>`);
     }
   }
-  urls.push(`  <url>
-    <loc>${abs('/play/wanli/')}</loc>
+  for (const game of ['/play/wanli/', '/play/ruinsoul/']) {
+    urls.push(`  <url>
+    <loc>${abs(game)}</loc>
     <lastmod>${BUILD_DATE}</lastmod>
   </url>`);
+  }
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.join('\n')}
@@ -545,6 +596,7 @@ async function main() {
   await write('index.html', rootPage());
   await write('404.html', notFoundPage());
   await write('play/wanli/index.html', playWanliPage());
+  await write('play/ruinsoul/index.html', playRuinsoulPage());
   for (const lang of LANGS) {
     for (const p of PAGES) {
       await write(join(lang, p.slug, 'index.html'), builders[p.key](lang));

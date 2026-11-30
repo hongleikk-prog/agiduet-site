@@ -1,6 +1,8 @@
 // Decode text-encoded icons, OG images and product screenshots into public/ so the regular
 // build does not need Chrome or binary files in git.
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,6 +24,7 @@ const assets = [
   ['assets/bin/shots/wanli-title.webp.b64', 'public/assets/shots/wanli-title.webp'],
   ['assets/bin/shots/wanli-story.webp.b64', 'public/assets/shots/wanli-story.webp'],
   ['assets/bin/shots/wanli-kb.webp.b64', 'public/assets/shots/wanli-kb.webp'],
+  ['assets/bin/shots/ruinsoul-home.webp.b64', 'public/assets/shots/ruinsoul-home.webp'],
 ];
 
 for (const [src, dest] of assets) {
@@ -30,4 +33,22 @@ for (const [src, dest] of assets) {
   await mkdir(dirname(output), { recursive: true });
   const b64 = (await readFile(input, 'utf8')).replace(/\s+/g, '');
   await writeFile(output, Buffer.from(b64, 'base64'));
+}
+
+// 墟界仙踪 web build: config JSON, lazy chunks and WebP art ship as one tar.gz, split
+// into base64 parts (assets/bin/ruinsoul/part-NN.b64). game.js / game.css are plain
+// files in public/play/ruinsoul/assets/. Extracted into public/play/ruinsoul/.
+const partsDir = join(root, 'assets/bin/ruinsoul');
+if (existsSync(partsDir)) {
+  const parts = (await readdir(partsDir)).filter((f) => /^part-\d+\.b64$/.test(f)).sort();
+  // Parts are plain byte splits of one base64 text: join first, then decode.
+  let b64 = '';
+  for (const f of parts) b64 += await readFile(join(partsDir, f), 'utf8');
+  const tgz = join(root, 'assets/bin/ruinsoul/.web.tgz');
+  await writeFile(tgz, Buffer.from(b64.replace(/\s+/g, ''), 'base64'));
+  const dest = join(root, 'public/play/ruinsoul');
+  for (const d of ['art', 'config']) await rm(join(dest, d), { recursive: true, force: true });
+  await mkdir(dest, { recursive: true });
+  execFileSync('tar', ['xzf', tgz, '-C', dest]);
+  await rm(tgz);
 }
