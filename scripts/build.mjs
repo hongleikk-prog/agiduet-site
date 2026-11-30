@@ -148,7 +148,7 @@ ${body}
         <li><a href="${pagePath(lang, 'contact')}">${t.nav.contact}</a></li>
         <li><a href="${pagePath(other, slug)}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" data-lang="${other}">${content[other].langName}</a></li>
       </ul>
-      <p class="footer-note">${t.footer.note} © ${new Date().getFullYear()} AgiDuet. ${t.footer.rights}</p>
+      <p class="footer-note">${t.footer.note} © ${new Date().getFullYear()} agiduet.com. ${t.footer.rights}</p>
     </div>
   </footer>
 </body>

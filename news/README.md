@@ -36,8 +36,9 @@ agiduet.com 的主页（`/` 中文界面，`/en/` 英文界面）每天显示这
 - `source_url` 必须是 `https://` 开头的公网地址。
 - `updated_at`、`published_at` 用带时区的 ISO 8601 格式，比如 `2026-12-01T08:30:00+08:00`。
 - 文件不超过 64 KB。网站上的所有文字都会经过 HTML 转义，外链统一加 `rel="noopener nofollow"`。
+- 稿件里不要出现个人或团队信息：不得出现「骆红雷」「红雷」「Honglei Luo」「hongleikk」等姓名，也不得出现「早报邮件」「小豆」「网站建设」「AI 团队」「新加坡团队」等署名、介绍或所在地说法。`source_name` 只写媒体名。校验脚本遇到这些词会直接失败。
 
-## 交稿流程（早报邮件助理）
+## 交稿流程
 1. 用 GitHub 连接器从 `main` 新建分支 `news/YYYY-MM-DD`。
 2. 用 `push_files` 往这个分支推**一个文件**：`news/YYYY-MM-DD.json`，提交信息写 `news: YYYY-MM-DD`。
 3. 开 PR：base 选 `main`，head 选 `news/YYYY-MM-DD`，标题写 `news: YYYY-MM-DD`。

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://agiduet.com/news/schema.json",
   "title": "agiduet.com daily news file (news/YYYY-MM-DD.json)",
-  "description": "One file per day. Exactly three sections (ai, world, sg), exactly 3 items each (9 total). A china section is rejected. Plain text only — the site HTML-escapes everything. Enforced by scripts/news-lib.mjs.",
+  "description": "One file per day. Exactly three sections (ai, world, sg), exactly 3 items each (9 total). A china section is rejected. Plain text only — the site HTML-escapes everything. Personal names, assistant/team names and team-location phrases are rejected. Enforced by scripts/news-lib.mjs.",
   "type": "object",
   "additionalProperties": false,
   "required": [

@@ -6,6 +6,7 @@ import { existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site } from '../src/config.mjs';
+import { findPersonalInfo } from './news-lib.mjs';
 
 const SITE_CSP = "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
 const GAME_CSP = "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
@@ -78,6 +79,10 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
   }
   if (/<h1[\s>]/.test(html) === false) errors.push(`${rel}: missing <h1>`);
   if (/【示例】|example\.com/.test(html)) errors.push(`${rel}: example news data must never be published`);
+  if (rel === '/index.html' || /^\/(en\/)?(index\.html|news\/)/.test(rel)) {
+    const hits = findPersonalInfo(html);
+    if (hits.length) errors.push(`${rel}: personal or team information is not allowed: ${hits.join(', ')}`);
+  }
 }
 
 const sm = await readFile(join(dist, 'sitemap.xml'), 'utf8');
