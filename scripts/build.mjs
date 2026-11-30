@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import { site, social, products as links } from '../src/config.mjs';
 import { content } from '../src/content.mjs';
-import { logoMark, faviconSvg, logoFullSvg, art, icons } from '../src/art.mjs';
+import { logoMark, faviconSvg, logoFullSvg, icons } from '../src/art.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
@@ -29,6 +29,27 @@ function extLink(href, label, t, cls = '', icon = icons.external) {
   return `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${label}${icon}<span class="sr-only"> ${t.external}</span></a>`;
 }
 
+// Real product screenshots (decoded from assets/bin/shots at build time).
+// Phone screenshots, 390-px viewport rendered at 2x then scaled to 600 px wide.
+const SHOTS = {
+  arrivalTool: { src: '/assets/shots/arrival-tool.webp', w: 600, h: 1000 },
+  arrivalShop: { src: '/assets/shots/arrival-shop.webp', w: 600, h: 1298 },
+  wanliTitle: { src: '/assets/shots/wanli-title.webp', w: 600, h: 1298 },
+  wanliStory: { src: '/assets/shots/wanli-story.webp', w: 600, h: 1298 },
+  wanliKb: { src: '/assets/shots/wanli-kb.webp', w: 600, h: 1298 },
+};
+function shotImg(key, alt, { lazy = true, cls = 'shot' } = {}) {
+  const s = SHOTS[key];
+  return `<img class="${cls}" src="${s.src}" width="${s.w}" height="${s.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
+}
+const PRODUCT_SHOT = { arrival: 'arrivalTool', wanli: 'wanliTitle', ruinsoul: null };
+
+function statusTag(lang, p) {
+  const t = content[lang];
+  const label = t.status[p.status] + (p.version ? ' ' + p.version : '');
+  return `<span class="status status--${p.status}">${esc(label)}</span>`;
+}
+
 // Page registry: key → slug
 const PAGES = [
   { key: 'home', slug: '' },
@@ -38,7 +59,7 @@ const PAGES = [
 ];
 
 // ── layout ─────────────────────────────────────────────────
-function layout({ lang, key, slug, title, description, body, ogImage, jsonLd, theme = '' }) {
+function layout({ lang, key, slug, title, description, body, ogImage, jsonLd }) {
   const t = content[lang];
   const other = lang === 'zh' ? 'en' : 'zh';
   const url = abs(pagePath(lang, slug));
@@ -79,8 +100,8 @@ ${securityMetas}
   <meta property="og:locale" content="${t.ogLocale}">
   <meta property="og:locale:alternate" content="${content[other].ogLocale}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#11181e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -88,41 +109,28 @@ ${securityMetas}
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/assets/site.js" defer></script>${jsonLd ? `\n  <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
-<body class="${theme}">
+<body>
   <a class="skip" href="#main">${t.skip}</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="${pagePath(lang)}" aria-label="AgiDuet ${t.nav.home}">${logoMark(32)}<span class="brand-name">Agi<span>Duet</span></span></a>
+      <a class="brand" href="${pagePath(lang)}" aria-label="AgiDuet ${t.nav.home}">${logoMark(32)}<span class="brand-name">AgiDuet</span></a>
       <nav class="site-nav" aria-label="${lang === 'zh' ? '主导航' : 'Main'}"><ul>${nav}</ul></nav>
-      <a class="lang-switch" href="${pagePath(other, slug)}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" data-lang="${other}" aria-label="${t.switchAria}">${icons.globe}<span>${t.switchLabel}</span></a>
+      <a class="lang-switch" href="${pagePath(other, slug)}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" data-lang="${other}" aria-label="${t.switchAria}">${t.switchLabel}</a>
     </div>
   </header>
   <main id="main" tabindex="-1">
 ${body}
   </main>
   <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="${pagePath(lang)}">${logoMark(28)}<span class="brand-name">Agi<span>Duet</span></span></a>
-        <p>${t.tagline}</p>
-      </div>
-      <div>
-        <h2 class="footer-h">${t.footer.products}</h2>
-        <ul class="footer-list">${PRODUCT_KEYS.map((k) => `<li><a href="${pagePath(lang, t.products[k].slug)}">${esc(t.products[k].name)}</a></li>`).join('')}</ul>
-      </div>
-      <div>
-        <h2 class="footer-h">${t.footer.company}</h2>
-        <ul class="footer-list">
-          <li><a href="${pagePath(lang, 'about')}">${t.nav.about}</a></li>
-          <li><a href="${pagePath(lang, 'contact')}">${t.nav.contact}</a></li>
-          <li><a href="mailto:${site.email}">${site.email}</a></li>
-          <li><a href="${pagePath(other, slug)}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" data-lang="${other}">${content[other].langName}</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="wrap footer-bottom">
-      <p>${t.footer.note}</p>
-      <p>© ${new Date().getFullYear()} AgiDuet. ${t.footer.rights}</p>
+    <div class="wrap">
+      <p class="footer-line"><span>${esc(t.tagline)}</span> <a href="mailto:${site.email}">${site.email}</a></p>
+      <ul class="footer-links">
+        ${PRODUCT_KEYS.map((k) => `<li><a href="${pagePath(lang, t.products[k].slug)}">${esc(t.products[k].name)}</a></li>`).join('')}
+        <li><a href="${pagePath(lang, 'about')}">${t.nav.about}</a></li>
+        <li><a href="${pagePath(lang, 'contact')}">${t.nav.contact}</a></li>
+        <li><a href="${pagePath(other, slug)}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" data-lang="${other}">${content[other].langName}</a></li>
+      </ul>
+      <p class="footer-note">${t.footer.note} © ${new Date().getFullYear()} AgiDuet. ${t.footer.rights}</p>
     </div>
   </footer>
 </body>
@@ -131,64 +139,55 @@ ${body}
 }
 
 // ── sections ───────────────────────────────────────────────
-function productCard(lang, k) {
+function productRow(lang, k, { firstShot = false } = {}) {
   const t = content[lang];
   const p = t.products[k];
-  return `<li class="card card--${k}">
-        <div class="card-art">${art[k]}</div>
-        <div class="card-body">
-          <p class="tag">${esc(p.tag)}</p>
-          <h3><a class="card-link" href="${pagePath(lang, p.slug)}">${esc(p.name)}</a></h3>
-          <p>${esc(p.card)}</p>
-          <span class="card-more" aria-hidden="true">${t.learnMore}${icons.arrow}</span>
-        </div>
-      </li>`;
+  const shotKey = PRODUCT_SHOT[k];
+  const href = pagePath(lang, p.slug);
+  return `<li class="product-row${shotKey ? '' : ' product-row--text'}">
+          ${shotKey ? `<a class="product-thumb" href="${href}" tabindex="-1" aria-hidden="true">${shotImg(shotKey, '', { lazy: !firstShot })}</a>` : ''}
+          <div class="product-text">
+            <h3><a href="${href}">${esc(p.name)}</a> ${statusTag(lang, p)}</h3>
+            <p>${esc(p.row)}</p>
+            <p class="muted">${esc(p.rowNote)}</p>
+            <p><a class="text-link" href="${href}">${t.more}${icons.arrow}</a></p>
+          </div>
+        </li>`;
+}
+
+function productList(lang) {
+  return `<ul class="product-list">
+        ${PRODUCT_KEYS.map((k, i) => productRow(lang, k, { firstShot: i === 0 })).join('\n        ')}
+      </ul>`;
+}
+
+function contactLine(lang) {
+  const t = content[lang];
+  return esc(t.home.contactLine)
+    .replace('{email}', `<a href="mailto:${site.email}">${site.email}</a>`)
+    .replace('{xhs}', extLink(social.xiaohongshu.url, `「${social.xiaohongshu.handle}」`, t));
 }
 
 function homePage(lang) {
   const t = content[lang];
   const h = t.home;
-  const body = `    <section class="hero">
-      <div class="hero-deco" aria-hidden="true"><span class="ring ring-a"></span><span class="ring ring-b"></span></div>
-      <div class="wrap hero-inner">
-        <p class="eyebrow">${h.eyebrow}</p>
-        <h1 class="display">${h.h1[0]}<br><span class="accent">${h.h1[1]}</span></h1>
-        <p class="lead">${h.lead}</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#products">${h.ctaPrimary}${icons.arrow}</a>
-          <a class="btn btn-ghost" href="${pagePath(lang, 'about')}">${h.ctaSecondary}</a>
-        </div>
-      </div>
+  const log = t.changelog || [];
+  const body = `    <section class="intro wrap">
+      <h1>${esc(h.h1)}</h1>
+      <p class="lead">${esc(h.lead)}</p>
     </section>
-    <section class="section" id="products" aria-labelledby="products-h" tabindex="-1">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="products-h">${h.productsTitle}</h2>
-          <p>${h.productsLead}</p>
-        </div>
-        <ul class="cards">
-      ${PRODUCT_KEYS.map((k) => productCard(lang, k)).join('\n      ')}
-        </ul>
-      </div>
-    </section>
-    <section class="section section-alt" aria-labelledby="values-h">
-      <div class="wrap">
-        <h2 id="values-h" class="section-title">${h.valuesTitle}</h2>
-        <ul class="values">
-          ${h.values.map((v, i) => `<li><span class="num" aria-hidden="true">0${i + 1}</span><h3>${v.t}</h3><p>${v.d}</p></li>`).join('\n          ')}
-        </ul>
-      </div>
-    </section>
-    <section class="section">
-      <div class="wrap">
-        <div class="cta-band">
-          <div>
-            <h2>${h.contactTitle}</h2>
-            <p>${h.contactLead}</p>
-          </div>
-          <a class="btn btn-light" href="${pagePath(lang, 'contact')}">${h.contactCta}${icons.arrow}</a>
-        </div>
-      </div>
+    <section class="section wrap wrap-wide" id="products" aria-labelledby="products-h" tabindex="-1">
+      <h2 id="products-h">${h.productsTitle}</h2>
+      ${productList(lang)}
+    </section>${log.length ? `
+    <section class="section wrap" aria-labelledby="log-h">
+      <h2 id="log-h">${h.changelogTitle}</h2>
+      <ul class="changelog">
+        ${log.map((e) => `<li><time datetime="${esc(e.date)}">${esc(e.date)}</time><span>${esc(e.text)}</span></li>`).join('\n        ')}
+      </ul>
+    </section>` : ''}
+    <section class="section section-end wrap">
+      <p>${contactLine(lang)}</p>
     </section>`;
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -200,14 +199,14 @@ function homePage(lang) {
   return layout({ lang, key: 'home', slug: '', title: h.title, description: h.description, body, jsonLd, ogImage: 'home' });
 }
 
-function productHero(lang, k, inner) {
-  return `    <section class="p-hero p-hero--${k}">
-      <div class="wrap p-hero-grid">
-        <div class="p-hero-text">
+// Product page header: text on the left, one real screenshot on the right
+// (no image column when the product has no screenshot yet).
+function productHead(lang, k, inner, shot) {
+  return `    <section class="p-head wrap wrap-wide${shot ? '' : ' p-head--text'}">
+      <div class="p-head-text">
 ${inner}
-        </div>
-        <div class="p-hero-art">${art[k]}</div>
-      </div>
+      </div>${shot ? `
+      <figure class="p-head-shot">${shot}</figure>` : ''}
     </section>`;
 }
 
@@ -216,54 +215,64 @@ function breadcrumb(lang, name) {
   return `<nav class="crumbs" aria-label="${lang === 'zh' ? '面包屑' : 'Breadcrumb'}"><ol><li><a href="${pagePath(lang)}">${t.nav.home}</a></li><li><a href="${pagePath(lang)}#products">${t.nav.products}</a></li><li aria-current="page">${esc(name)}</li></ol></nav>`;
 }
 
+const dl = (items, cls = 'spec') => `<dl class="${cls}">${items.map((i) => `<div><dt>${esc(i.k)}</dt><dd>${esc(i.v)}</dd></div>`).join('')}</dl>`;
+
 function arrivalPage(lang) {
   const t = content[lang];
   const p = t.products.arrival;
   const L = links.arrival;
   const btns = [
     L.order && extLink(L.order, p.ctaPrimary, t, 'btn btn-primary'),
-    L.tool && extLink(L.tool, p.ctaSecondary, t, 'btn btn-ghost'),
-    L.xiaohongshu && extLink(L.xiaohongshu, p.ctaXhs, t, 'btn btn-ghost'),
-  ].filter(Boolean).join('\n            ');
+    L.tool && extLink(L.tool, p.ctaSecondary, t, 'btn'),
+    L.xiaohongshu && extLink(L.xiaohongshu, p.ctaXhs, t, 'btn'),
+  ].filter(Boolean).join('\n          ');
 
-  const body = `${productHero(lang, 'arrival', `          ${breadcrumb(lang, p.name)}
-          <p class="tag">${esc(p.tag)}</p>
-          <h1>${esc(p.h1)}</h1>
-          <p class="lead">${esc(p.lead)}</p>
-          <div class="actions">
-            ${btns}
-          </div>`)}
-    <section class="section-notice" aria-labelledby="notice-h">
-      <div class="wrap">
-        <div class="notice" role="note">
-          <h2 id="notice-h">${icons.info}${p.noticeTitle}</h2>
-          <ul>${p.notice.map((n) => `<li>${n}</li>`).join('')}</ul>
+  const body = `${productHead(lang, 'arrival', `        ${breadcrumb(lang, p.name)}
+        <h1>${esc(p.h1)} ${statusTag(lang, p)}</h1>
+        <p class="lead">${esc(p.lead)}</p>
+        <div class="actions">
+          ${btns}
+        </div>`, shotImg('arrivalTool', p.toolShotAlt, { lazy: false }))}
+    <section class="section wrap" aria-labelledby="notice-h">
+      <div class="notice" role="note">
+        <h2 id="notice-h">${p.noticeTitle}</h2>
+        <ul>${p.notice.map((n) => `<li>${n}</li>`).join('')}</ul>
+      </div>
+    </section>
+    <section class="section wrap" aria-labelledby="table-h">
+      <h2 id="table-h">${p.tableTitle}</h2>
+      <table class="spec-table">
+        <thead><tr>${p.tableHead.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead>
+        <tbody>${p.table.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody>
+      </table>
+    </section>
+    <section class="section wrap" aria-labelledby="options-h">
+      <h2 id="options-h">${p.optionsTitle}</h2>
+      ${dl(p.options)}
+    </section>
+    <section class="section wrap wrap-wide" aria-labelledby="steps-h">
+      <div class="split">
+        <div>
+          <h2 id="steps-h">${p.stepsTitle}</h2>
+          <ol class="plain-steps">
+            ${p.steps.map((s) => `<li>${esc(s)}</li>`).join('\n            ')}
+          </ol>
         </div>
+        <figure class="split-shot">
+          ${shotImg('arrivalShop', p.shopShotAlt)}
+          <figcaption>${esc(p.shopCaption)}</figcaption>
+        </figure>
       </div>
     </section>
-    <section class="section">
-      <div class="wrap two-col">
-        ${p.sections.map((s) => `<div class="panel">
-          <h2>${esc(s.h)}</h2>
-          <p>${esc(s.p)}</p>
-          <dl class="kv">${s.list.map((i) => `<div><dt>${esc(i.k)}</dt><dd>${esc(i.v)}</dd></div>`).join('')}</dl>
-        </div>`).join('\n        ')}
-      </div>
+    <section class="section wrap" aria-labelledby="visa-h">
+      <h2 id="visa-h">${p.visaTitle}</h2>
+      <p>${esc(p.visaLead)}</p>
+      ${dl(p.visa)}
     </section>
-    <section class="section section-alt" aria-labelledby="steps-h">
-      <div class="wrap">
-        <h2 id="steps-h" class="section-title">${p.stepsTitle}</h2>
-        <ol class="steps">
-          ${p.steps.map((s) => `<li><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join('\n          ')}
-        </ol>
-      </div>
-    </section>
-    <section class="section" aria-labelledby="faq-h">
-      <div class="wrap narrow">
-        <h2 id="faq-h" class="section-title">${p.faqTitle}</h2>
-        <div class="faq">
-          ${p.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n          ')}
-        </div>
+    <section class="section wrap" aria-labelledby="faq-h">
+      <h2 id="faq-h">${p.faqTitle}</h2>
+      <div class="faq">
+        ${p.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n        ')}
       </div>
     </section>`;
 
@@ -273,32 +282,22 @@ function arrivalPage(lang) {
     inLanguage: t.htmlLang,
     mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   };
-  return layout({ lang, key: 'arrival', slug: p.slug, title: p.title, description: p.description, body, jsonLd, ogImage: 'arrival', theme: 'theme-arrival' });
+  return layout({ lang, key: 'arrival', slug: p.slug, title: p.title, description: p.description, body, jsonLd, ogImage: 'arrival' });
 }
 
 function ruinsoulPage(lang) {
   const t = content[lang];
   const p = t.products.ruinsoul;
-
-  const body = `${productHero(lang, 'ruinsoul', `          ${breadcrumb(lang, p.name)}
-          <p class="tag">${esc(p.tag)}</p>
-          <h1 class="title-cn">${esc(p.h1)}</h1>
-          <p class="sub">${esc(p.sub)}</p>
-          <p class="lead">${esc(p.lead)}</p>
-          <p class="fineprint">${esc(p.status)}</p>`)}
-    <section class="section" aria-labelledby="feat-h">
-      <div class="wrap">
-        <h2 id="feat-h" class="section-title">${p.featuresTitle}</h2>
-        <ul class="features">
-          ${p.features.map((f) => `<li><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p></li>`).join('\n          ')}
-        </ul>
-      </div>
+  const body = `${productHead(lang, 'ruinsoul', `        ${breadcrumb(lang, p.name)}
+        <h1 class="title-cn">${esc(p.h1)} ${statusTag(lang, p)}</h1>
+        <p class="lead">${esc(p.lead)}</p>`, null)}
+    <section class="section wrap" aria-labelledby="spec-h">
+      <h2 id="spec-h">${p.specTitle}</h2>
+      ${dl(p.spec)}
     </section>
-    <section class="section section-alt">
-      <div class="wrap narrow center">
-        <h2 class="section-title">${p.launchTitle}</h2>
-        <p class="lead">${esc(p.launch)}</p>
-      </div>
+    <section class="section wrap" aria-labelledby="launch-h">
+      <h2 id="launch-h">${p.launchTitle}</h2>
+      <p>${esc(p.launch)}</p>
     </section>`;
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -311,49 +310,51 @@ function ruinsoulPage(lang) {
     publisher: { '@type': 'Organization', name: site.name, url: site.url + '/' },
     inLanguage: t.htmlLang,
   };
-  return layout({ lang, key: 'ruinsoul', slug: p.slug, title: p.title, description: p.description, body, jsonLd, ogImage: 'ruinsoul', theme: 'theme-ruinsoul' });
+  return layout({ lang, key: 'ruinsoul', slug: p.slug, title: p.title, description: p.description, body, jsonLd, ogImage: 'ruinsoul' });
 }
 
 function wanliPage(lang) {
   const t = content[lang];
   const p = t.products.wanli;
   const L = links.wanli;
-  const play = L.play
-    ? extLink(L.play, p.ctaPrimary, t, 'btn btn-primary', icons.play)
-    : `<span class="btn is-soon" aria-disabled="true">${t.comingSoon}</span>`;
+  const play = L.play ? extLink(L.play, p.ctaPrimary, t, 'btn btn-primary') : '';
 
-  const body = `${productHero(lang, 'wanli', `          ${breadcrumb(lang, p.name)}
-          <p class="tag">${esc(p.tag)}</p>
-          <h1 class="title-cn">${esc(p.h1)}</h1>
-          <p class="sub">${esc(p.sub)}</p>
-          <p class="lead">${esc(p.lead)}</p>
-          <div class="actions">
-            ${play}
-          </div>
-          <p class="fineprint">${esc(p.playNote)}</p>`)}
-    <section class="section" aria-labelledby="kb-h">
-      <div class="wrap narrow center">
-        <h2 id="kb-h" class="section-title">${p.kbTitle}</h2>
-        <p>${esc(p.kbLead)}</p>
-        <ul class="chips">${p.kb.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+  const body = `${productHead(lang, 'wanli', `        ${breadcrumb(lang, p.name)}
+        <h1 class="title-cn">${esc(p.h1)} ${statusTag(lang, p)}</h1>${p.sub ? `
+        <p class="sub" lang="zh-CN">${esc(p.sub)}</p>` : ''}
+        <p class="lead">${esc(p.lead)}</p>${play ? `
+        <div class="actions">
+          ${play}
+        </div>` : ''}
+        <p class="muted">${esc(p.playNote)}</p>`, shotImg('wanliTitle', p.shotAlt, { lazy: false }))}
+    <section class="section wrap wrap-wide" aria-labelledby="story-h">
+      <div class="split">
+        <div>
+          <h2 id="story-h">${p.storyTitle}</h2>
+          <p>${esc(p.story)}</p>
+          <h3>${p.pathsTitle}</h3>
+          ${dl(p.paths)}
+        </div>
+        <figure class="split-shot">
+          ${shotImg('wanliStory', p.storyShotAlt)}
+        </figure>
       </div>
     </section>
-    <section class="section section-alt" aria-labelledby="paths-h">
-      <div class="wrap">
-        <h2 id="paths-h" class="section-title">${p.pathsTitle}</h2>
-        <ul class="features">
-          ${p.paths.map((f) => `<li><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p></li>`).join('\n          ')}
-        </ul>
+    <section class="section wrap wrap-wide" aria-labelledby="kb-h">
+      <div class="split">
+        <div>
+          <h2 id="kb-h">${p.kbTitle}</h2>
+          <p>${esc(p.kbLead)}</p>
+        </div>
+        <figure class="split-shot">
+          ${shotImg('wanliKb', p.kbShotAlt)}
+        </figure>
       </div>
     </section>
-    <section class="section" aria-labelledby="play-h">
-      <div class="wrap">
-        <h2 id="play-h" class="section-title">${p.featuresTitle}</h2>
-        <ul class="features features-3">
-          ${p.features.map((f) => `<li><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p></li>`).join('\n          ')}
-        </ul>
-        ${L.play ? `<div class="actions center-actions">${play}</div>` : ''}
-      </div>
+    <section class="section wrap" aria-labelledby="facts-h">
+      <h2 id="facts-h">${p.factsTitle}</h2>
+      ${dl(p.facts)}
+      ${play ? `<div class="actions">${play}</div>` : ''}
     </section>`;
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -368,30 +369,24 @@ function wanliPage(lang) {
     publisher: { '@type': 'Organization', name: site.name, url: site.url + '/' },
     inLanguage: 'zh-CN',
   };
-  return layout({ lang, key: 'wanli', slug: p.slug, title: p.title, description: p.description, body, jsonLd, ogImage: 'wanli', theme: 'theme-wanli' });
+  return layout({ lang, key: 'wanli', slug: p.slug, title: p.title, description: p.description, body, jsonLd, ogImage: 'wanli' });
 }
 
 function aboutPage(lang) {
   const t = content[lang];
   const a = t.about;
-  const body = `    <section class="page-hero">
-      <div class="wrap narrow">
-        <h1>${a.h1}</h1>
-        <p class="lead">${a.lead}</p>
-      </div>
+  const body = `    <section class="intro wrap">
+      <h1>${a.h1}</h1>
+      <p class="lead">${a.lead}</p>
     </section>
-    <section class="section section-tight">
-      <div class="wrap narrow prose">
-        ${a.blocks.map((b) => `<h2>${b.h}</h2>\n        <p>${b.p}</p>`).join('\n        ')}
-      </div>
+    <section class="section wrap prose">
+      ${a.blocks.map((b) => `<h2>${b.h}</h2>\n      <p>${b.p}</p>`).join('\n      ')}
     </section>
-    <section class="section section-alt">
-      <div class="wrap">
-        <h2 class="section-title">${t.home.productsTitle}</h2>
-        <ul class="cards">
-      ${PRODUCT_KEYS.map((k) => productCard(lang, k)).join('\n      ')}
-        </ul>
-      </div>
+    <section class="section wrap">
+      <h2>${a.productsTitle}</h2>
+      <ul class="link-list">
+        ${PRODUCT_KEYS.map((k) => { const p = t.products[k]; return `<li><a href="${pagePath(lang, p.slug)}">${esc(p.name)}</a> ${statusTag(lang, p)}</li>`; }).join('\n        ')}
+      </ul>
     </section>`;
   return layout({ lang, key: 'about', slug: 'about', title: a.title, description: a.description, body });
 }
@@ -399,30 +394,16 @@ function aboutPage(lang) {
 function contactPage(lang) {
   const t = content[lang];
   const c = t.contact;
-  const body = `    <section class="page-hero">
-      <div class="wrap narrow">
-        <h1>${c.h1}</h1>
-        <p class="lead">${c.lead}</p>
-      </div>
+  const body = `    <section class="intro wrap">
+      <h1>${c.h1}</h1>
+      <p class="lead">${c.lead}</p>
     </section>
-    <section class="section section-tight">
-      <div class="wrap narrow">
-        <ul class="contact-grid">
-          <li class="contact-card">
-            <span class="contact-icon">${icons.mail}</span>
-            <h2>${c.emailTitle}</h2>
-            <p>${c.emailDesc}</p>
-            <a class="contact-link" href="mailto:${site.email}">${site.email}</a>
-          </li>
-          <li class="contact-card">
-            <span class="contact-icon">${icons.chat}</span>
-            <h2>${c.xhsTitle}</h2>
-            <p>${c.xhsDesc}</p>
-            ${extLink(social.xiaohongshu.url, `「${social.xiaohongshu.handle}」`, t, 'contact-link')}
-          </li>
-        </ul>
-        <p class="fineprint center">${c.note}</p>
-      </div>
+    <section class="section wrap">
+      <dl class="spec">
+        <div><dt>${c.rows.email}</dt><dd><a href="mailto:${site.email}">${site.email}</a><br><span class="muted">${c.emailDesc}</span></dd></div>
+        <div><dt>${c.rows.xhs}</dt><dd>${extLink(social.xiaohongshu.url, `「${social.xiaohongshu.handle}」`, t)}<br><span class="muted">${c.xhsDesc}</span></dd></div>
+      </dl>
+      <p class="muted">${c.note}</p>
     </section>`;
   return layout({ lang, key: 'contact', slug: 'contact', title: c.title, description: c.description, body });
 }
@@ -457,15 +438,13 @@ function notFoundPage() {
   // Bilingual, shown by Cloudflare Pages for unknown paths at any depth.
   const zh = content.zh.notFound;
   const en = content.en.notFound;
-  const body = `    <section class="page-hero not-found">
-      <div class="wrap narrow center">
-        <p class="big404" aria-hidden="true">404</p>
-        <h1>${zh.h1}<span class="sub-en" lang="en">${en.h1}</span></h1>
-        <p class="lead">${zh.lead}<br><span lang="en">${en.lead}</span></p>
-        <div class="actions center-actions">
-          <a class="btn btn-primary" href="/zh/">${zh.cta}</a>
-          <a class="btn btn-ghost" href="/en/" lang="en">${en.cta}</a>
-        </div>
+  const body = `    <section class="intro wrap">
+      <p class="muted mono">404</p>
+      <h1>${zh.h1}<span class="sub-en" lang="en">${en.h1}</span></h1>
+      <p class="lead">${zh.lead}<br><span lang="en">${en.lead}</span></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/zh/">${zh.cta}</a>
+        <a class="btn" href="/en/" lang="en">${en.cta}</a>
       </div>
     </section>`;
   return layout({ lang: 'zh', key: '404', slug: '', title: `${zh.title}`, description: zh.lead, body })
