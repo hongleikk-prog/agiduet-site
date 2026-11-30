@@ -26,6 +26,6 @@ export const products = {
     xiaohongshu: social.xiaohongshu.url,
   },
   wanli: {
-    play: 'https://arrival-helper.honglei-1990-4b0nb1.workers.dev/wanli/',
+    play: '/play/wanli/', // self-hosted on agiduet.com (Chinese only)
   },
 };

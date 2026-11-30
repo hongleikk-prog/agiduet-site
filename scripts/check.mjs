@@ -7,6 +7,10 @@ import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site } from '../src/config.mjs';
 
+const SITE_CSP = "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
+const GAME_CSP = "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
+const GAME_PAGES = ['/play/wanli/index.html'];
+
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 if (!existsSync(dist)) { console.error('dist/ not found — run `npm run build` first'); process.exit(1); }
 
@@ -41,9 +45,13 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
   }
   if (!/<title>[^<]+<\/title>/.test(html)) errors.push(`${rel}: missing <title>`);
   if (!/<meta name="description" content="[^"]+"/.test(html)) errors.push(`${rel}: missing description`);
-  if (!html.includes('<meta http-equiv="Content-Security-Policy" content="' + "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" + '">')) {
+  // Strict CSP everywhere; only the self-hosted game pages listed here get the
+  // game CSP (inline style attributes allowed, scripts still 'self' only).
+  const expectedCsp = GAME_PAGES.includes(rel) ? GAME_CSP : SITE_CSP;
+  if (!html.includes('<meta http-equiv="Content-Security-Policy" content="' + expectedCsp + '">')) {
     errors.push(`${rel}: missing or unexpected CSP meta`);
   }
+  if (/fonts\.googleapis|fonts\.gstatic|<link[^>]+href="https?:\/\/(?!agiduet\.com)[^"]+\.(css|js)"/.test(html)) errors.push(`${rel}: external font/stylesheet/script`);
   if (!html.includes('<meta name="referrer" content="strict-origin-when-cross-origin">')) {
     errors.push(`${rel}: missing referrer meta`);
   }
