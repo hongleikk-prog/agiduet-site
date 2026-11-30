@@ -19,6 +19,8 @@ const assets = [
   ['assets/bin/og/ruinsoul-zh.png.b64', 'public/og/ruinsoul-zh.png'],
   ['assets/bin/og/wanli-en.png.b64', 'public/og/wanli-en.png'],
   ['assets/bin/og/wanli-zh.png.b64', 'public/og/wanli-zh.png'],
+  ['assets/bin/og/news-en.png.b64', 'public/og/news-en.png'],
+  ['assets/bin/og/news-zh.png.b64', 'public/og/news-zh.png'],
   ['assets/bin/shots/arrival-tool.webp.b64', 'public/assets/shots/arrival-tool.webp'],
   ['assets/bin/shots/arrival-shop.webp.b64', 'public/assets/shots/arrival-shop.webp'],
   ['assets/bin/shots/wanli-title.webp.b64', 'public/assets/shots/wanli-title.webp'],
