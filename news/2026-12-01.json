@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-01",
+  "updated_at": "2026-12-01T08:15:00+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "Anthropic推迟下一代前沿模型预训练至明年1月",
+          "summary": "公司表示推迟至少六周，用于加强对齐研究和模型权重安全，并呼吁立法放缓前沿AI发展。",
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html",
+          "published_at": "2026-11-30T10:32:00-05:00"
+        },
+        {
+          "title": "英国首相警告AI能力或超出人类监管能力",
+          "summary": "英国首相表示，人工智能进步速度可能快于人类监督和控制它的能力。",
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/5f374b32b07b/technology/uk-pm-cites-warning-ai-capabilities-could-outpace-human-control-2026-11-30/",
+          "published_at": "2026-11-30T14:53:00Z"
+        },
+        {
+          "title": "英伟达扩大出口管制合规计划",
+          "summary": "英伟达要求部分海外算力云服务商核验GPU身份与位置，并设立合规与国家安全相关高管职位。",
+          "source_name": "NVIDIA Newsroom",
+          "source_url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+          "published_at": "2026-11-30T00:00:00-08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "金正恩乘专列启程赴华进行国事访问",
+          "summary": "朝中社称金正恩11月30日晚离开平壤，外相崔善姬等随行，为其首次对华国事访问。",
+          "source_name": "Yonhap News Agency",
+          "source_url": "https://en.yna.co.kr/view/AEN20261201000351315",
+          "published_at": "2026-12-01T06:36:00+09:00"
+        },
+        {
+          "title": "俄军夜袭乌克兰六个州能源设施",
+          "summary": "俄方袭击多地高压变电站，造成多个地区停电，乌方称另有平民受伤。",
+          "source_name": "RBC-Ukraine",
+          "source_url": "https://newsukraine.rbc.ua/news/russia-attacks-energy-infrastructure-in-six-1796042623.html",
+          "published_at": "2026-11-30T15:05:00+02:00"
+        },
+        {
+          "title": "国际油价涨跌互现",
+          "summary": "11月30日纽约WTI原油期货收跌0.82%至每桶82.4美元，布伦特原油小涨0.23%至95.66美元。",
+          "source_name": "新华社",
+          "source_url": "https://english.news.cn/20261201/e1614f41f5864fa890e3cdcec03d7e4e/c.html",
+          "published_at": "2026-12-01T04:14:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "黄循财：新加坡将据理力争反对美国加征关税",
+          "summary": "美方拟将对新加坡关税提高至最高20%，总理称其理由错误，承诺协助企业和员工适应。",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/us-tariffs-singapore-rejects-claims-lawrence-wong-6592371",
+          "published_at": "2026-11-30T17:30:00+08:00"
+        },
+        {
+          "title": "建屋局12月1日起收紧大型组屋购买资格",
+          "summary": "面积114平方米及以上的新大型组屋须至少五名家庭成员购买或改建，优先照顾大家庭。",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/jumbo-flat-eligibility-household-size-requirement-hdb-6593106",
+          "published_at": "2026-11-30T23:59:00+08:00"
+        },
+        {
+          "title": "金管局提前实施投资联结保单标准化披露",
+          "summary": "自2027年6月1日起，保险公司须为投资联结保单提供产品要点说明，列明风险和费用。",
+          "source_name": "MAS",
+          "source_url": "https://www.mas.gov.sg/news/media-releases/2026/mas-brings-forward-implementation-of-standardised-disclosures-for-ilps",
+          "published_at": "2026-11-30T00:00:00+08:00"
+        }
+      ]
+    }
+  ]
+}
