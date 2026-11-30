@@ -3,22 +3,26 @@
 Official website for AgiDuet — a bilingual (简体中文 / English) static product hub.
 Zero dependencies: a small Node script renders plain HTML/CSS into `dist/`.
 
-## Cloudflare Pages settings
+## Deploy (GitHub Pages)
 
-| Setting | Value |
-|---|---|
-| Framework preset | None |
-| **Build command** | `npm run build` |
-| **Build output directory** | `dist` |
-| Node version | 18 or newer (no `npm install` needed — there are no dependencies) |
+The site is deployed with GitHub Pages from the `dist/` folder, using [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+
+- **Trigger:** a push to `main`, or a manual **Run workflow** (`workflow_dispatch`).
+- **Build:** Node 20, then `npm ci || npm install` and `npm run build`.
+- **Publish:** `actions/configure-pages`, `actions/upload-pages-artifact` (`path: dist`), `actions/deploy-pages`.
+- **Custom domain:** `agiduet.com` (written to `dist/CNAME` at build time). `dist/.nojekyll` is also emitted so GitHub does not run Jekyll.
+
+In the repo settings, set Pages → Source to **GitHub Actions**. Point the domain at GitHub Pages in DNS after the first successful deploy (do not change DNS in this PR).
 
 ## Local commands
 
 ```bash
-npm run build     # node scripts/build.mjs  → writes dist/
+npm run build     # decode icons/OG images, then node scripts/build.mjs → writes dist/
 npm run check     # verifies internal links, anchors, meta tags, hreflang, sitemap
 npm run preview   # serves dist/ at http://localhost:4321
 ```
+
+`npm run build` runs `node scripts/decode-assets.mjs && node scripts/build.mjs`. There are no npm dependencies, so a local `npm install` is optional. Node 18 or newer is enough locally (CI uses 20).
 
 ## Where things live
 
@@ -28,8 +32,8 @@ npm run preview   # serves dist/ at http://localhost:4321
 | `src/content.mjs` | All page copy, Chinese and English. |
 | `src/art.mjs` | Logo, favicon and product illustrations (inline SVG). |
 | `public/assets/site.css` | Styles (light + dark mode). |
-| `public/` | Copied as-is into `dist/` (`_headers`, icons, OG images, manifest). |
-| `scripts/build.mjs` | Page templates, sitemap.xml, robots.txt, 404 page. |
+| `public/` | Copied as-is into `dist/` (`CNAME`, `.nojekyll`, `_headers`, icons, OG images, manifest). |
+| `scripts/build.mjs` | Page templates, sitemap.xml, robots.txt, 404 page, and the `CNAME` / `.nojekyll` files. |
 | `scripts/make-assets.mjs` | Dev-only: regenerates OG images (`public/og/*.png`) and PNG/ICO icons with local headless Chrome (`CHROME=/path/to/chrome node scripts/make-assets.mjs`). Not part of the build. |
 
 ## URLs
@@ -44,4 +48,4 @@ npm run preview   # serves dist/ at http://localhost:4321
 - This is the brand site and says clearly that it is not an official government or visa site. Never add phone numbers, addresses or ID info.
 - The product links currently point to the temporary `workers.dev` addresses. When official addresses exist, update `src/config.mjs`.
 
-Binary icons and OG images live as base64 text in `assets/bin/` and are decoded into `public/` automatically at the start of `npm run build`. The regular Cloudflare build does not need Chrome. To redraw them, run `CHROME=/path/to/chrome node scripts/make-assets.mjs`, then refresh the `.b64` files in `assets/bin/`.
+Binary icons and OG images live as base64 text in `assets/bin/` and are decoded into `public/` automatically at the start of `npm run build`. The GitHub Pages build does not need Chrome. To redraw them, run `CHROME=/path/to/chrome node scripts/make-assets.mjs`, then refresh the `.b64` files in `assets/bin/`.
