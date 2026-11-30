@@ -70,7 +70,7 @@ try {
 try {
   await gh('PUT', `/repos/${REPO}/pulls/${pr.number}/merge`, { merge_method: 'squash', sha: HEAD_SHA, commit_title: `news: ${date} (#${pr.number})` });
 } catch (e) {
-  await fail(`Merge failed (${e.status}): ${e.message}. If this is 403/405, check repo settings → Actions → Workflow permissions (read and write) and any branch protection on main that blocks GITHUB_TOKEN.`, pr);
+  await fail(`Merge failed (${e.status}): ${e.message}. If this is 403, check the job's 'permissions:' block in .github/workflows/news-merge.yml. If it is 405, check whether a branch protection rule or ruleset now on main blocks github-actions[bot] (none existed when this was set up).`, pr);
   process.exit(0);
 }
 await gh('POST', `/repos/${REPO}/actions/workflows/pages.yml/dispatches`, { ref: 'main' }).catch(async (e) => {
