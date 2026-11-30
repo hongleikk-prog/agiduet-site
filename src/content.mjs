@@ -10,7 +10,7 @@ export const content = {
     switchLabel: 'English',
     switchAria: '切换到英文版',
     skip: '跳到正文',
-    nav: { home: '首页', news: '新闻', archive: '往期', lab: '实验室', products: '产品', about: '关于', contact: '联系' },
+    nav: { home: '首页', news: '新闻', archive: '往期', lab: '实验室', products: '产品', contact: '联系' },
     news: {
       title: 'AgiDuet 每日新闻 — AI、全球局势、新加坡动态',
       description: '每天早上更新：AI、全球局势、新加坡动态三个板块，各 3 条，附原文来源链接。',
@@ -31,8 +31,6 @@ export const content = {
       dayDescription: '{date} 的 AI、全球局势、新加坡动态新闻摘要。',
       empty: '新闻还没有开始发布。',
       note: '摘要由我们自己撰写，完整内容请看原文。',
-      labLine: '我们也做一些小工具和游戏：',
-      labLink: '实验室',
       back: '返回今日新闻',
       items: '条',
     },
@@ -196,18 +194,6 @@ export const content = {
       },
     },
 
-    about: {
-      title: '关于 — AgiDuet',
-      description: 'AgiDuet 做出行小工具和中文游戏。我们在哪里用了 AI、在哪里没用，这里写清楚。',
-      h1: '关于 AgiDuet',
-      lead: 'AgiDuet 是一个小团队，做出行小工具和中文游戏。',
-      blocks: [
-        { h: '我们在哪里用 AI', p: '入境卡工具用手机本地识别护照照片，照片不会上传到我们的服务器；万历种田录把农学、工艺等资料做成游戏里的「知识库」。我们用 AI 的地方就这些。' },
-        { h: '我们不做的事', p: '不冒充官方机构，不承诺出签，不伪造材料；游戏里不放广告，不做抽卡。' },
-        { h: '这个网站', p: '纯静态网页，不用 Cookie，不装统计或追踪代码，不加载第三方字体和脚本。' },
-      ],
-      productsTitle: '产品',
-    },
 
     contact: {
       title: '联系 — AgiDuet',
@@ -235,7 +221,7 @@ export const content = {
     switchLabel: '中文',
     switchAria: 'Switch to Chinese',
     skip: 'Skip to content',
-    nav: { home: 'Home', news: 'News', archive: 'Archive', lab: 'Lab', products: 'Products', about: 'About', contact: 'Contact' },
+    nav: { home: 'Home', news: 'News', archive: 'Archive', lab: 'Lab', products: 'Products', contact: 'Contact' },
     news: {
       title: 'AgiDuet Daily News — AI, world, Singapore',
       description: 'Updated every morning: AI, world affairs and Singapore, three stories each, with links to the original sources.',
@@ -256,8 +242,6 @@ export const content = {
       dayDescription: 'AI, world and Singapore news summaries for {date}.',
       empty: 'No news has been published yet.',
       note: 'Stories are shown in the language they were written in (currently Chinese). Summaries are our own; read the original for the full story.',
-      labLine: 'We also make small tools and games: ',
-      labLink: 'Lab',
       back: 'Back to today’s news',
       items: 'stories',
     },
@@ -419,18 +403,6 @@ export const content = {
       },
     },
 
-    about: {
-      title: 'About — AgiDuet',
-      description: 'AgiDuet makes small travel tools and Chinese-language games. Here is where we use AI, and where we don’t.',
-      h1: 'About AgiDuet',
-      lead: 'AgiDuet is a small team making travel tools and Chinese-language games.',
-      blocks: [
-        { h: 'Where we use AI', p: 'The arrival card tool reads passport photos on your phone; the photo is not uploaded to our servers. Wanli Farming Chronicle turns farming, crafts and other reference material into an in-game knowledge base. That is all.' },
-        { h: 'What we don’t do', p: 'We don’t pose as an official body, promise visa outcomes or falsify documents. Our games have no ads and no gacha.' },
-        { h: 'This website', p: 'Static pages. No cookies, no analytics or tracking code, no third-party fonts or scripts.' },
-      ],
-      productsTitle: 'Products',
-    },
 
     contact: {
       title: 'Contact — AgiDuet',
