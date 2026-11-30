@@ -34,7 +34,7 @@ export const art = {
   </g>
 </svg>`,
 
-  lingxu: `<svg viewBox="0 0 400 240" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+  ruinsoul: `<svg viewBox="0 0 400 240" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
   <defs><radialGradient id="lx-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe6a8"/><stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/></radialGradient></defs>
   <rect width="400" height="240" fill="#231d4a"/>
   <g fill="#fff" opacity=".7"><circle cx="40" cy="30" r="1.5"/><circle cx="90" cy="60" r="1"/><circle cx="160" cy="24" r="1.2"/><circle cx="350" cy="40" r="1.5"/><circle cx="300" cy="18" r="1"/><circle cx="220" cy="54" r="1"/></g>

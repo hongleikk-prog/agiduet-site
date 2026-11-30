@@ -11,7 +11,7 @@ import { logoMark, faviconSvg, logoFullSvg, art, icons } from '../src/art.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
 const LANGS = ['zh', 'en'];
-const PRODUCT_KEYS = ['arrival', 'lingxu', 'wanli'];
+const PRODUCT_KEYS = ['arrival', 'ruinsoul', 'wanli'];
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
 // ── helpers ────────────────────────────────────────────────
@@ -269,25 +269,16 @@ function arrivalPage(lang) {
   return layout({ lang, key: 'arrival', slug: p.slug, title: p.title, description: p.description, body, jsonLd, ogImage: 'arrival', theme: 'theme-arrival' });
 }
 
-function lingxuPage(lang) {
+function ruinsoulPage(lang) {
   const t = content[lang];
-  const p = t.products.lingxu;
-  const L = links.lingxu;
-  const store = (key) =>
-    L[key]
-      ? extLink(L[key], p.stores[key], t, 'store-badge')
-      : `<span class="store-badge is-soon" aria-disabled="true">${p.stores[key]}<small>${t.comingSoon}</small></span>`;
+  const p = t.products.ruinsoul;
 
-  const body = `${productHero(lang, 'lingxu', `          ${breadcrumb(lang, p.name)}
+  const body = `${productHero(lang, 'ruinsoul', `          ${breadcrumb(lang, p.name)}
           <p class="tag">${esc(p.tag)}</p>
           <h1 class="title-cn">${esc(p.h1)}</h1>
           <p class="sub">${esc(p.sub)}</p>
           <p class="lead">${esc(p.lead)}</p>
-          <div class="stores" aria-label="${p.storeTitle}">
-            ${store('appStore')}
-            ${store('googlePlay')}
-          </div>
-          <p class="fineprint">${esc(p.storeNote)} · ${esc(p.nameNote)}</p>`)}
+          <p class="fineprint">${esc(p.status)}</p>`)}
     <section class="section" aria-labelledby="feat-h">
       <div class="wrap">
         <h2 id="feat-h" class="section-title">${p.featuresTitle}</h2>
@@ -306,14 +297,14 @@ function lingxuPage(lang) {
     '@context': 'https://schema.org',
     '@type': 'VideoGame',
     name: lang === 'zh' ? p.h1 : p.name,
-    alternateName: lang === 'zh' ? content.en.products.lingxu.name : content.zh.products.lingxu.name,
+    alternateName: lang === 'zh' ? content.en.products.ruinsoul.name : content.zh.products.ruinsoul.name,
     description: p.description,
     genre: ['Idle', 'RPG', 'Xianxia'],
     playMode: 'SinglePlayer',
     publisher: { '@type': 'Organization', name: site.name, url: site.url + '/' },
     inLanguage: t.htmlLang,
   };
-  return layout({ lang, key: 'lingxu', slug: p.slug, title: p.title, description: p.description, body, jsonLd, ogImage: 'lingxu', theme: 'theme-lingxu' });
+  return layout({ lang, key: 'ruinsoul', slug: p.slug, title: p.title, description: p.description, body, jsonLd, ogImage: 'ruinsoul', theme: 'theme-ruinsoul' });
 }
 
 function wanliPage(lang) {
@@ -519,7 +510,7 @@ async function write(rel, data) {
   await writeFile(file, data);
 }
 
-const builders = { home: homePage, arrival: arrivalPage, lingxu: lingxuPage, wanli: wanliPage, about: aboutPage, contact: contactPage };
+const builders = { home: homePage, arrival: arrivalPage, ruinsoul: ruinsoulPage, wanli: wanliPage, about: aboutPage, contact: contactPage };
 
 async function main() {
   await rm(out, { recursive: true, force: true });

@@ -98,20 +98,18 @@ export const content = {
         ],
       },
 
-      lingxu: {
-        slug: 'lingxu',
-        name: '灵墟寻宝录',
-        short: '灵墟寻宝录',
+      ruinsoul: {
+        slug: 'ruinsoul',
+        name: '墓界仙踪：挂机修仙',
+        short: '墓界仙踪：挂机修仙',
         tag: '放置修仙 · 回合制',
         card: '回合制放置修仙。离线也在修炼，上线就能收获；装备掉落有保底，无广告、无抽卡。',
-        title: '《灵墟寻宝录》回合制放置修仙游戏 — AgiDuet',
-        description: '《灵墟寻宝录》是一款回合制放置修仙游戏：离线照样修炼，斗法拼策略不拼手速，装备掉落有保底且概率公示，无广告、无抽卡。',
-        h1: '灵墟寻宝录',
+        title: '《墓界仙踪：挂机修仙》回合制放置修仙游戏 — AgiDuet',
+        description: '《墓界仙踪：挂机修仙》是一款回合制放置修仙游戏：离线照样修炼，斗法拼策略不拼手速，装备掉落有保底且概率公示，无广告、无抽卡。',
+        h1: '墓界仙踪：挂机修仙',
         sub: '离线修炼，上线收获',
         lead: '一款回合制放置修仙游戏。关掉游戏，修为照涨；回来斗法，靠的是布局与取舍，不是手速。',
-        storeTitle: '下载',
-        storeNote: '游戏正在准备上架，敬请期待。',
-        stores: { appStore: 'App Store', googlePlay: 'Google Play' },
+        status: '开发中',
         featuresTitle: '游戏特色',
         features: [
           { t: '放置修炼', d: '离线也在修炼，打开游戏就能收下这段时间的修为与收获。' },
@@ -121,7 +119,6 @@ export const content = {
         ],
         launchTitle: '首发说明',
         launch: '首发版本为单机游戏，一个人安心修炼。',
-        nameNote: '英文暂名：Ruinsoul: Idle Immortal',
       },
 
       wanli: {
@@ -285,20 +282,18 @@ export const content = {
         ],
       },
 
-      lingxu: {
-        slug: 'lingxu',
+      ruinsoul: {
+        slug: 'ruinsoul',
         name: 'Ruinsoul: Idle Immortal',
         short: 'Ruinsoul',
         tag: 'Idle xianxia · Turn-based',
         card: 'A turn-based idle cultivation game. You keep cultivating while offline; gear drops have pity guarantees. No ads, no gacha.',
         title: 'Ruinsoul: Idle Immortal — turn-based idle xianxia game — AgiDuet',
-        description: 'Ruinsoul: Idle Immortal (灵墟寻宝录) is a turn-based idle xianxia cultivation game: cultivate while offline, win with strategy not reflexes, guaranteed gear drops with in-game odds. No ads, no gacha.',
+        description: 'Ruinsoul: Idle Immortal (墓界仙踪：挂机修仙) is a turn-based idle xianxia cultivation game: cultivate while offline, win with strategy not reflexes, guaranteed gear drops with in-game odds. No ads, no gacha.',
         h1: 'Ruinsoul: Idle Immortal',
         sub: 'Cultivate offline. Collect when you return.',
         lead: 'A turn-based idle xianxia game. Close the app and your cultivation keeps growing. Come back to duel — where planning and trade-offs matter, not reflexes.',
-        storeTitle: 'Download',
-        storeNote: 'The game is getting ready for launch. Stay tuned.',
-        stores: { appStore: 'App Store', googlePlay: 'Google Play' },
+        status: 'In development',
         featuresTitle: 'Highlights',
         features: [
           { t: 'Idle cultivation', d: 'Progress keeps ticking while you’re away. Open the game and collect.' },
@@ -308,7 +303,6 @@ export const content = {
         ],
         launchTitle: 'At launch',
         launch: 'The launch version is a single-player game — cultivate at your own pace.',
-        nameNote: 'Chinese title: 灵墟寻宝录 · English name is a working title',
       },
 
       wanli: {

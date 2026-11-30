@@ -43,11 +43,11 @@
 
 /* product accents */
 .theme-arrival { --accent: #2459c9; --accent-soft: #e3ecff; }
-.theme-lingxu  { --accent: #5b46c8; --accent-soft: #ebe7ff; }
+.theme-ruinsoul  { --accent: #5b46c8; --accent-soft: #ebe7ff; }
 .theme-wanli   { --accent: #3f7d2c; --accent-soft: #e6f0d8; }
 @media (prefers-color-scheme: dark) {
   .theme-arrival { --accent: #8bb1ff; --accent-soft: #1c2a47; }
-  .theme-lingxu  { --accent: #b3a6ff; --accent-soft: #29234f; }
+  .theme-ruinsoul  { --accent: #b3a6ff; --accent-soft: #29234f; }
   .theme-wanli   { --accent: #a7d47f; --accent-soft: #233320; }
 }
 
@@ -184,8 +184,8 @@ main:focus { outline: none; }
 .card-link::after { content: ""; position: absolute; inset: 0; }
 .card-link:focus-visible { outline: none; }
 .card-more { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-weight: 650; color: var(--accent); }
-.card--arrival { --accent: #2459c9; } .card--lingxu { --accent: #5b46c8; } .card--wanli { --accent: #3f7d2c; }
-@media (prefers-color-scheme: dark) { .card--arrival { --accent: #8bb1ff; } .card--lingxu { --accent: #b3a6ff; } .card--wanli { --accent: #a7d47f; } }
+.card--arrival { --accent: #2459c9; } .card--ruinsoul { --accent: #5b46c8; } .card--wanli { --accent: #3f7d2c; }
+@media (prefers-color-scheme: dark) { .card--arrival { --accent: #8bb1ff; } .card--ruinsoul { --accent: #b3a6ff; } .card--wanli { --accent: #a7d47f; } }
 .tag { margin: 0 0 8px; font-size: .82rem; font-weight: 700; letter-spacing: .05em; color: var(--accent); text-transform: uppercase; }
 
 /* values */
