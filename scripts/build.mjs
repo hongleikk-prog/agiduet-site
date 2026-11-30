@@ -519,6 +519,10 @@ async function main() {
   // static assets (CSS, JS, icons, OG images, _headers …)
   await cp(join(root, 'public'), out, { recursive: true });
 
+  // GitHub Pages: custom domain + skip Jekyll so _headers / dotfiles are served as-is
+  await writeFile(join(out, 'CNAME'), 'agiduet.com\n');
+  await writeFile(join(out, '.nojekyll'), '');
+
   await write('index.html', rootPage());
   await write('404.html', notFoundPage());
   for (const lang of LANGS) {

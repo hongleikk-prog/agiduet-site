@@ -137,7 +137,7 @@ main:focus { outline: none; }
 .btn-ghost { color: var(--ink); border-color: var(--line); background: var(--card); }
 .btn-ghost:hover { border-color: var(--ink-3); }
 .btn-light { background: #fff; color: #17222b; }
-.btn.is-soon, .store-badge.is-soon { cursor: default; }
+.btn.is-soon { cursor: default; }
 
 /* hero */
 .hero { position: relative; overflow: hidden; padding: clamp(64px, 10vw, 128px) 0 clamp(56px, 8vw, 104px); }
@@ -268,14 +268,6 @@ html[lang="en"] .title-cn { font-family: var(--sans); letter-spacing: -.02em; fo
 .features p { margin: 0; color: var(--ink-2); font-size: .98rem; }
 .features-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 
-/* stores */
-.stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.store-badge {
-  display: inline-flex; flex-direction: column; justify-content: center; min-width: 168px; min-height: 56px;
-  padding: 8px 20px; border-radius: 14px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 700; line-height: 1.25;
-}
-.store-badge small { font-weight: 500; font-size: .78rem; opacity: .75; }
-.store-badge.is-soon { background: transparent; color: var(--ink-2); border: 1.5px dashed var(--ink-3); }
 
 /* chips */
 .chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; }
