@@ -11,6 +11,40 @@ export const FILE_RE = /^news\/(\d{4}-\d{2}-\d{2})\.json$/;
 export const NAME_RE = /^(\d{4}-\d{2}-\d{2})\.json$/;
 export const LIMITS = { title: 80, summary: 80, source_name: 30, source_url: 2000, fileBytes: 64 * 1024 };
 
+// Names and team labels that must never appear in a daily news JSON file
+// (titles, summaries, source names/URLs, or any other field). Media source
+// names are fine; this list is personal names, assistant names, and phrases
+// that locate or introduce the team. latin terms are matched case-insensitively.
+export const PERSONAL_INFO_TERMS = [
+  '骆红雷',
+  '红雷',
+  'Honglei Luo',
+  'Honglei',
+  'hongleikk',
+  'honglei',
+  '早报邮件',
+  '小豆',
+  '网站建设',
+  'AI 团队',
+  'AI团队',
+  '新加坡团队',
+];
+
+/** Return the disallowed terms found in `text` (news JSON or a single field). */
+export function findPersonalInfo(text) {
+  if (typeof text !== 'string' || !text) return [];
+  const lower = text.toLowerCase();
+  const hits = [];
+  for (const term of PERSONAL_INFO_TERMS) {
+    const matched = /[A-Za-z]/.test(term) ? lower.includes(term.toLowerCase()) : text.includes(term);
+    if (matched) hits.push(term);
+  }
+  // If both "honglei" and "hongleikk" (or "红雷" and "骆红雷") match, keep the longer term.
+  return hits.filter((term, i) => !hits.some((other, j) => (
+    j !== i && other.toLowerCase().includes(term.toLowerCase()) && other.length > term.length
+  )));
+}
+
 // ISO 8601 with explicit offset or Z, e.g. 2026-12-01T08:07:00+08:00
 const ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -104,9 +138,18 @@ export function validateNews(obj, fileDate) {
 /** Parse + validate raw file text. */
 export function validateNewsText(text, fileDate) {
   if (Buffer.byteLength(text) > LIMITS.fileBytes) return { ok: false, errors: [`file larger than ${LIMITS.fileBytes} bytes`] };
+  const personal = findPersonalInfo(text);
   let obj;
-  try { obj = JSON.parse(text); } catch (e) { return { ok: false, errors: [`invalid JSON: ${e.message}`] }; }
-  return validateNews(obj, fileDate);
+  try { obj = JSON.parse(text); } catch (e) {
+    const errors = [`invalid JSON: ${e.message}`];
+    if (personal.length) errors.push(`personal or team information is not allowed: ${personal.join(', ')}`);
+    return { ok: false, errors };
+  }
+  const res = validateNews(obj, fileDate);
+  if (personal.length) {
+    return { ok: false, errors: [...res.errors, `personal or team information is not allowed: ${personal.join(', ')}`] };
+  }
+  return res;
 }
 
 /** Today's date in Singapore (UTC+8, no DST). */
