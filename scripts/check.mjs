@@ -41,6 +41,16 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
   }
   if (!/<title>[^<]+<\/title>/.test(html)) errors.push(`${rel}: missing <title>`);
   if (!/<meta name="description" content="[^"]+"/.test(html)) errors.push(`${rel}: missing description`);
+  if (!html.includes('<meta http-equiv="Content-Security-Policy" content="' + "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" + '">')) {
+    errors.push(`${rel}: missing or unexpected CSP meta`);
+  }
+  if (!html.includes('<meta name="referrer" content="strict-origin-when-cross-origin">')) {
+    errors.push(`${rel}: missing referrer meta`);
+  }
+  if (/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>/i.test(html)) {
+    errors.push(`${rel}: inline script without src (JSON-LD excepted)`);
+  }
+  if (/<style[\s>]/i.test(html)) errors.push(`${rel}: inline <style> block`);
   if (rel !== '/404.html') {
     if (!/<link rel="canonical"/.test(html)) errors.push(`${rel}: missing canonical`);
     if (!/hreflang="x-default"/.test(html)) errors.push(`${rel}: missing hreflang`);

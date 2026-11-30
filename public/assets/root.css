@@ -1,0 +1,11 @@
+/* Minimal styles for the language-gate page at "/". */
+body {
+  font: 16px/1.6 system-ui, sans-serif;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  background: #faf7f2;
+  color: #17222b;
+}
+a { color: #0b7a6b; }
