@@ -204,6 +204,7 @@ export const content = {
       emailDesc: '一般问题、合作',
       xhsDesc: '入境卡和签证资料咨询',
       note: '请不要用邮件发送护照、身份证等证件照片。办理服务时请在下单页提交资料。',
+      privacy: '本站使用 GoatCounter 做无 cookie 的匿名访问统计。',
     },
 
     notFound: {
@@ -413,6 +414,7 @@ export const content = {
       emailDesc: 'General questions, partnerships',
       xhsDesc: 'Arrival card and visa paperwork questions',
       note: 'Please don’t email photos of passports or ID documents. When using our services, submit documents through the order page.',
+      privacy: 'This site uses GoatCounter for cookie-free anonymous visit statistics.',
     },
 
     notFound: {
