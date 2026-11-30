@@ -12,7 +12,7 @@ The site is deployed with GitHub Pages from the `dist/` folder, using [`.github/
 - **Publish:** `actions/configure-pages`, `actions/upload-pages-artifact` (`path: dist`), `actions/deploy-pages`.
 - **Custom domain:** `agiduet.com` (written to `dist/CNAME` at build time). `dist/.nojekyll` is also emitted so GitHub does not run Jekyll.
 
-In the repo settings, set Pages → Source to **GitHub Actions**. Point the domain at GitHub Pages in DNS after the first successful deploy (do not change DNS in this PR).
+Pages → Source is **GitHub Actions** (already set; the site deploys from `pages.yml`). DNS for agiduet.com already points at GitHub Pages.
 
 ## Local commands
 
@@ -77,4 +77,10 @@ Binary icons, OG images and product screenshots (`assets/bin/shots/*.webp.b64` �
 - Products moved to `/lab/` (`/lab/arrival/`, `/lab/ruinsoul/`, `/lab/wanli/`; English under `/en/lab/`). Old `/zh/…` and `/en/<product>/` URLs are static redirect pages. Games stay at `/play/wanli/` and `/play/ruinsoul/`.
 - Format, rules and the submission flow: `news/README.md`. Validation: `scripts/news-lib.mjs` (build skips invalid files and keeps going; CI fails on them).
 - Workflows: `news-check.yml` (pull_request, read-only, runs main's `scripts/news-ci.mjs` against the PR file) → `news-merge.yml` (workflow_run, runs from main; re-verifies, squash-merges, dispatches `pages.yml`, or opens a `news-failed` issue). `pages.yml` also runs on a schedule (08:50 and 00:05 SGT).
+- Permissions come from the `permissions:` blocks in the workflow YAML, so no repo-settings change is needed. GitHub starts from the repo default (even if it is read-only) and then applies the YAML, which can add write scopes. Only `pull_request` runs from forks are forced to read-only. Per workflow:
+  - `news-check.yml`: `contents: read`, `pull-requests: read`.
+  - `news-merge.yml`: everything else `{}`; the job gets `contents`, `pull-requests`, `issues` and `actions: write`.
+  - `pages.yml`: `contents: read`, `pages: write`, `id-token: write`.
+
+  A merge made with `GITHUB_TOKEN` does not create a `push` run, so `news-merge.yml` starts the deploy with `workflow_dispatch`, which always creates a run (needs `actions: write`). "Allow GitHub Actions to create and approve pull requests" is not needed: the workflows merge, comment and open issues, but never create or approve PRs.
 - Preview with sample data: `NEWS_DIR=/path/to/dir node scripts/build.mjs` (never set in CI).

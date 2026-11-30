@@ -8,6 +8,7 @@ on:
     branches: [main]
     types: [opened, synchronize, reopened, edited]
 
+# Read-only on purpose: this job looks at a PR. Writing happens only in news-merge.yml.
 permissions:
   contents: read
   pull-requests: read

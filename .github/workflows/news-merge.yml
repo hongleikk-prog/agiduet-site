@@ -10,6 +10,12 @@ on:
     workflows: ["News check"]
     types: [completed]
 
+# Token permissions are granted here in the YAML, not in repo Settings. GitHub starts from the
+# repo default (possibly read-only) and then applies the workflow- and job-level `permissions`
+# keys, which may add write scopes. Only pull_request runs from forks are forced back to read-only,
+# and this workflow is a workflow_run in the base repo. Docs: "Workflow syntax → permissions"
+# (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions).
+# Nothing else in the workflow gets a token by default:
 permissions: {}
 
 concurrency:
@@ -27,10 +33,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: write       # squash-merge + delete the news branch
-      pull-requests: write  # merge + comment
-      issues: write         # news-failed issues
-      actions: write        # dispatch the Pages deploy after merging
+      contents: write       # squash-merge the PR, delete the news/ branch
+      pull-requests: write  # merge endpoint, comment on the PR
+      issues: write         # open/comment the news-failed issue, create the label
+      actions: write        # POST .../actions/workflows/pages.yml/dispatches. A merge made with
+                            # GITHUB_TOKEN creates no push run, but workflow_dispatch always does.
     steps:
       - name: Check out main
         uses: actions/checkout@v4
