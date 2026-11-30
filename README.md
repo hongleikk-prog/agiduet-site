@@ -43,3 +43,5 @@ npm run preview   # serves dist/ at http://localhost:4321
 - No trackers, analytics, cookies, web fonts or third-party scripts.
 - This is the brand site and says clearly that it is not an official government or visa site. Never add phone numbers, addresses or ID info.
 - The product links currently point to the temporary `workers.dev` addresses. When official addresses exist, update `src/config.mjs`.
+
+Binary icons and OG images live as base64 text in `assets/bin/` and are decoded into `public/` automatically at the start of `npm run build`. The regular Cloudflare build does not need Chrome. To redraw them, run `CHROME=/path/to/chrome node scripts/make-assets.mjs`, then refresh the `.b64` files in `assets/bin/`.

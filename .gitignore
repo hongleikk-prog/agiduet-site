@@ -1,3 +1,9 @@
 node_modules/
 dist/
 .DS_Store
+
+# Decoded from assets/bin/*.b64 at the start of npm run build
+public/apple-touch-icon.png
+public/favicon.ico
+public/icon-512.png
+public/og/*.png

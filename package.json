@@ -5,7 +5,7 @@
   "description": "Official website for agiduet.com — static, zero-dependency build.",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/decode-assets.mjs && node scripts/build.mjs",
     "check": "node scripts/check.mjs",
     "preview": "node scripts/serve.mjs"
   },
