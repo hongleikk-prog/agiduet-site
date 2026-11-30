@@ -10,7 +10,34 @@ export const content = {
     switchLabel: 'English',
     switchAria: '切换到英文版',
     skip: '跳到正文',
-    nav: { home: '首页', products: '产品', about: '关于', contact: '联系' },
+    nav: { home: '首页', news: '新闻', archive: '往期', lab: '实验室', products: '产品', about: '关于', contact: '联系' },
+    news: {
+      title: 'AgiDuet 每日新闻 — AI、全球局势、新加坡动态',
+      description: '每天早上更新：AI、全球局势、新加坡动态三个板块，各 3 条，附原文来源链接。',
+      h1: '每日新闻',
+      sections: { ai: 'AI', world: '全球局势', sg: '新加坡动态' },
+      dateLabel: '{date}（{weekday}，新加坡时间）',
+      weekdays: ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'],
+      updated: '更新于 {time}',
+      stale: '今天的新闻还没有发布，下面是最近一期（{date}）。',
+      source: '来源',
+      published: '发布于',
+      archive: '往期',
+      archiveTitle: '往期新闻 — AgiDuet',
+      archiveDescription: 'AgiDuet 每日新闻的全部往期，按日期排列。',
+      archiveH1: '往期新闻',
+      archiveEmpty: '还没有往期。',
+      dayTitle: '{date} 新闻 — AgiDuet',
+      dayDescription: '{date} 的 AI、全球局势、新加坡动态新闻摘要。',
+      empty: '新闻还没有开始发布。',
+      note: '摘要由我们自己撰写，完整内容请看原文。',
+      labLine: '我们也做一些小工具和游戏：',
+      labLink: '实验室',
+      back: '返回今日新闻',
+      items: '条',
+    },
+    lab: { title: '实验室 — AgiDuet', h1: '实验室' },
+    moved: { title: '页面已移动', lead: '这个页面搬到了新地址：' },
     tagline: 'AgiDuet，出行工具与中文小游戏。',
     footer: {
       note: 'agiduet.com 是 AgiDuet 的网站，不是任何政府或签证机构的官方网站。',
@@ -37,7 +64,7 @@ export const content = {
 
     products: {
       arrival: {
-        slug: 'arrival',
+        slug: 'lab/arrival',
         name: '入境卡填写助手',
         short: '入境卡',
         status: 'live',
@@ -99,7 +126,7 @@ export const content = {
       },
 
       ruinsoul: {
-        slug: 'ruinsoul',
+        slug: 'lab/ruinsoul',
         name: '墟界仙踪：挂机修仙',
         short: '墟界仙踪',
         status: 'beta',
@@ -131,7 +158,7 @@ export const content = {
       },
 
       wanli: {
-        slug: 'wanli',
+        slug: 'lab/wanli',
         name: '万历种田录',
         short: '万历种田录',
         status: 'beta',
@@ -208,7 +235,34 @@ export const content = {
     switchLabel: '中文',
     switchAria: 'Switch to Chinese',
     skip: 'Skip to content',
-    nav: { home: 'Home', products: 'Products', about: 'About', contact: 'Contact' },
+    nav: { home: 'Home', news: 'News', archive: 'Archive', lab: 'Lab', products: 'Products', about: 'About', contact: 'Contact' },
+    news: {
+      title: 'AgiDuet Daily News — AI, world, Singapore',
+      description: 'Updated every morning: AI, world affairs and Singapore, three stories each, with links to the original sources.',
+      h1: 'Daily news',
+      sections: { ai: 'AI', world: 'World', sg: 'Singapore' },
+      dateLabel: '{weekday}, {date} (Singapore time)',
+      weekdays: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      updated: 'Updated {time}',
+      stale: 'Today’s news is not out yet. This is the latest edition ({date}).',
+      source: 'Source',
+      published: 'Published',
+      archive: 'Archive',
+      archiveTitle: 'News archive — AgiDuet',
+      archiveDescription: 'Every past edition of AgiDuet Daily News, by date.',
+      archiveH1: 'News archive',
+      archiveEmpty: 'No past editions yet.',
+      dayTitle: 'News for {date} — AgiDuet',
+      dayDescription: 'AI, world and Singapore news summaries for {date}.',
+      empty: 'No news has been published yet.',
+      note: 'Stories are shown in the language they were written in (currently Chinese). Summaries are our own; read the original for the full story.',
+      labLine: 'We also make small tools and games: ',
+      labLink: 'Lab',
+      back: 'Back to today’s news',
+      items: 'stories',
+    },
+    lab: { title: 'Lab — AgiDuet', h1: 'Lab' },
+    moved: { title: 'Page moved', lead: 'This page has moved to:' },
     tagline: 'AgiDuet — travel tools and Chinese-language games.',
     footer: {
       note: 'agiduet.com is AgiDuet’s website. It is not an official website of any government or visa authority.',
@@ -232,7 +286,7 @@ export const content = {
 
     products: {
       arrival: {
-        slug: 'arrival',
+        slug: 'lab/arrival',
         name: 'Arrival Card Helper',
         short: 'Arrival cards',
         status: 'live',
@@ -294,7 +348,7 @@ export const content = {
       },
 
       ruinsoul: {
-        slug: 'ruinsoul',
+        slug: 'lab/ruinsoul',
         name: 'Ruinsoul: Idle Immortal',
         short: 'Ruinsoul',
         status: 'beta',
@@ -326,7 +380,7 @@ export const content = {
       },
 
       wanli: {
-        slug: 'wanli',
+        slug: 'lab/wanli',
         name: 'Wanli Farming Chronicle',
         short: 'Wanli Farming',
         status: 'beta',
