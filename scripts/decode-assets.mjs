@@ -1,4 +1,4 @@
-// Decode text-encoded icons and OG images into public/ so the regular
+// Decode text-encoded icons, OG images and product screenshots into public/ so the regular
 // build does not need Chrome or binary files in git.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -17,6 +17,11 @@ const assets = [
   ['assets/bin/og/ruinsoul-zh.png.b64', 'public/og/ruinsoul-zh.png'],
   ['assets/bin/og/wanli-en.png.b64', 'public/og/wanli-en.png'],
   ['assets/bin/og/wanli-zh.png.b64', 'public/og/wanli-zh.png'],
+  ['assets/bin/shots/arrival-tool.webp.b64', 'public/assets/shots/arrival-tool.webp'],
+  ['assets/bin/shots/arrival-shop.webp.b64', 'public/assets/shots/arrival-shop.webp'],
+  ['assets/bin/shots/wanli-title.webp.b64', 'public/assets/shots/wanli-title.webp'],
+  ['assets/bin/shots/wanli-story.webp.b64', 'public/assets/shots/wanli-story.webp'],
+  ['assets/bin/shots/wanli-kb.webp.b64', 'public/assets/shots/wanli-kb.webp'],
 ];
 
 for (const [src, dest] of assets) {
