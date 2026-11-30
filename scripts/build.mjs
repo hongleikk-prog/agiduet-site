@@ -19,6 +19,12 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const pagePath = (lang, slug = '') => `/${lang}/${slug ? slug + '/' : ''}`;
 const abs = (p) => site.url + p;
 
+
+const CSP = "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
+const securityMetas = `  <meta http-equiv="Content-Security-Policy" content="${CSP}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">`;
+
+
 function extLink(href, label, t, cls = '', icon = icons.external) {
   return `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${label}${icon}<span class="sr-only"> ${t.external}</span></a>`;
 }
@@ -56,6 +62,7 @@ function layout({ lang, key, slug, title, description, body, ogImage, jsonLd, th
 <html lang="${t.htmlLang}">
 <head>
   <meta charset="utf-8">
+${securityMetas}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
@@ -426,6 +433,7 @@ function rootPage() {
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+${securityMetas}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AgiDuet</title>
   <meta name="description" content="${esc(content.zh.home.description)}">
@@ -434,26 +442,9 @@ function rootPage() {
   <link rel="alternate" hreflang="en" href="${abs('/en/')}">
   <link rel="alternate" hreflang="x-default" href="${abs('/zh/')}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script>
-    (function () {
-      var lang = 'zh';
-      try {
-        var saved = localStorage.getItem('agiduet-lang');
-        if (saved === 'zh' || saved === 'en') { lang = saved; }
-        else {
-          var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < list.length; i++) {
-            var l = String(list[i]).toLowerCase();
-            if (l.indexOf('zh') === 0) { lang = 'zh'; break; }
-            if (l.indexOf('en') === 0) { lang = 'en'; break; }
-          }
-        }
-      } catch (e) {}
-      location.replace('/' + lang + '/' + location.hash);
-    })();
-  </script>
+  <link rel="stylesheet" href="/assets/root.css">
+  <script src="/assets/lang-redirect.js"></script>
   <noscript><meta http-equiv="refresh" content="0; url=/zh/"></noscript>
-  <style>body{font:16px/1.6 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#faf7f2;color:#17222b}a{color:#0b7a6b}</style>
 </head>
 <body>
   <p><a href="/zh/" lang="zh-CN">中文</a> · <a href="/en/" lang="en">English</a></p>
