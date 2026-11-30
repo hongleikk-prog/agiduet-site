@@ -1,0 +1,56 @@
+// Verifies dist/: every internal href/src resolves to a file, every page has
+// title/description/canonical/hreflang, and sitemap URLs all exist.
+// Usage: node scripts/check.mjs   (run after `npm run build`)
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { join, dirname, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { site } from '../src/config.mjs';
+
+const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
+if (!existsSync(dist)) { console.error('dist/ not found — run `npm run build` first'); process.exit(1); }
+
+const files = [];
+const walk = async (d) => { for (const f of await readdir(d)) { const p = join(d, f); (await stat(p)).isDirectory() ? await walk(p) : files.push(p); } };
+await walk(dist);
+
+const resolve = (urlPath) => {
+  const clean = decodeURIComponent(urlPath.split('#')[0].split('?')[0]);
+  const p = join(dist, clean);
+  if (clean.endsWith('/')) return existsSync(join(p, 'index.html'));
+  return existsSync(p) || existsSync(join(p, 'index.html'));
+};
+
+const errors = [];
+let links = 0;
+for (const file of files.filter((f) => f.endsWith('.html'))) {
+  const rel = '/' + relative(dist, file);
+  const html = await readFile(file, 'utf8');
+  for (const m of html.matchAll(/\s(?:href|src|content)="([^"]+)"/g)) {
+    let u = m[1];
+    if (u.startsWith(site.url)) u = u.slice(site.url.length) || '/';
+    if (!u.startsWith('/') || u.startsWith('//')) continue;
+    links++;
+    if (!resolve(u)) errors.push(`${rel}: broken internal link ${m[1]}`);
+  }
+  // in-page anchors
+  for (const m of html.matchAll(/href="(\/[^"#]*)?#([^"]+)"/g)) {
+    const target = m[1] ? join(dist, m[1], m[1].endsWith('/') ? 'index.html' : '') : file;
+    const t = existsSync(target) ? await readFile(target, 'utf8') : '';
+    if (!t.includes(`id="${m[2]}"`)) errors.push(`${rel}: missing anchor #${m[2]}`);
+  }
+  if (!/<title>[^<]+<\/title>/.test(html)) errors.push(`${rel}: missing <title>`);
+  if (!/<meta name="description" content="[^"]+"/.test(html)) errors.push(`${rel}: missing description`);
+  if (rel !== '/404.html') {
+    if (!/<link rel="canonical"/.test(html)) errors.push(`${rel}: missing canonical`);
+    if (!/hreflang="x-default"/.test(html)) errors.push(`${rel}: missing hreflang`);
+  }
+  if (/<h1[\s>]/.test(html) === false && rel !== '/index.html') errors.push(`${rel}: missing <h1>`);
+}
+
+const sm = await readFile(join(dist, 'sitemap.xml'), 'utf8');
+const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+for (const l of locs) if (!resolve(l.slice(site.url.length))) errors.push(`sitemap: ${l} does not exist`);
+
+if (errors.length) { console.error(errors.join('\n')); console.error(`✗ ${errors.length} problem(s)`); process.exit(1); }
+console.log(`✓ ${files.length} files, ${links} internal links checked, ${locs.length} sitemap URLs — no problems`);

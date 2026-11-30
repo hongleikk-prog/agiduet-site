@@ -1,0 +1,31 @@
+// ─────────────────────────────────────────────────────────────
+//  Single source of truth for every external link and contact.
+//  Edit here; the build picks it up everywhere.
+//  Do NOT add phone numbers, addresses or ID information.
+// ─────────────────────────────────────────────────────────────
+
+export const site = {
+  name: 'AgiDuet',
+  url: 'https://agiduet.com', // canonical origin, no trailing slash
+  email: 'hi@agiduet.com',
+};
+
+export const social = {
+  xiaohongshu: {
+    url: 'https://www.xiaohongshu.com/user/profile/635b5b04000000001802d9e1',
+    handle: '没关系呀',
+  },
+};
+
+// Product links. Set a value to null to show "Coming soon" instead of a button.
+// The ruinsoul game intentionally has no links (no store buttons or placeholders).
+export const products = {
+  arrival: {
+    tool: 'https://arrival-helper.honglei-1990-4b0nb1.workers.dev',
+    order: 'https://arrival-helper.honglei-1990-4b0nb1.workers.dev/shop',
+    xiaohongshu: social.xiaohongshu.url,
+  },
+  wanli: {
+    play: 'https://arrival-helper.honglei-1990-4b0nb1.workers.dev/wanli/',
+  },
+};
