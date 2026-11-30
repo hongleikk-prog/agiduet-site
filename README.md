@@ -70,3 +70,11 @@ Binary icons, OG images and product screenshots (`assets/bin/shots/*.webp.b64` �
 - `public/play/ruinsoul/assets/game.js` and `game.css` are committed as-is. Config JSON, two small Capacitor web chunks and the WebP art (~35 MB) are one tar.gz split into `assets/bin/ruinsoul/part-NN.b64`; `scripts/decode-assets.mjs` extracts them into `public/play/ruinsoul/` (git-ignored) at the start of `npm run build`.
 - To update: run `npm run build:web` in xiuxian-mvp (or take the `ruinsoul-web` artifact from its `web-build` workflow), copy `dist-web/assets/game.{js,css}` here, and re-pack everything else from `dist-web/` (minus `index.html`) into the parts.
 - `scripts/build.mjs` → `playRuinsoulPage()` writes `dist/play/ruinsoul/index.html`. Like /play/wanli/ it uses `GAME_CSP` (only `style-src-attr 'unsafe-inline'` added, for runtime `style=""` attributes); scripts stay `'self'`. The game injects its UI-chrome CSS through a constructed stylesheet, so no `<style>` element is needed.
+
+## Daily news homepage (2026-12)
+
+- `/` (Chinese UI) and `/en/` (English UI) show the latest valid `news/YYYY-MM-DD.json`; `/news/` and `/news/YYYY-MM-DD/` (plus `/en/news/…`) are the archive. Rendered at build time — no client-side fetch, strict CSP unchanged.
+- Products moved to `/lab/` (`/lab/arrival/`, `/lab/ruinsoul/`, `/lab/wanli/`; English under `/en/lab/`). Old `/zh/…` and `/en/<product>/` URLs are static redirect pages. Games stay at `/play/wanli/` and `/play/ruinsoul/`.
+- Format, rules and the submission flow: `news/README.md`. Validation: `scripts/news-lib.mjs` (build skips invalid files and keeps going; CI fails on them).
+- Workflows: `news-check.yml` (pull_request, read-only, runs main's `scripts/news-ci.mjs` against the PR file) → `news-merge.yml` (workflow_run, runs from main; re-verifies, squash-merges, dispatches `pages.yml`, or opens a `news-failed` issue). `pages.yml` also runs on a schedule (08:50 and 00:05 SGT).
+- Preview with sample data: `NEWS_DIR=/path/to/dir node scripts/build.mjs` (never set in CI).

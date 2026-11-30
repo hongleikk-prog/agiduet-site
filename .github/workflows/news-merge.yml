@@ -1,0 +1,52 @@
+name: News auto-merge
+
+# Triggered when "News check" finishes. workflow_run always runs the workflow
+# and scripts from main, never from the PR, so the write token below is never
+# exposed to PR code. (pull_request_target is deliberately not used.)
+# The script re-verifies the PR itself before merging; on any failure it opens
+# an issue labelled news-failed.
+on:
+  workflow_run:
+    workflows: ["News check"]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: news-merge-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      startsWith(github.event.workflow_run.head_branch, 'news/') &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.conclusion != 'skipped' &&
+      github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write       # squash-merge + delete the news branch
+      pull-requests: write  # merge + comment
+      issues: write         # news-failed issues
+      actions: write        # dispatch the Pages deploy after merging
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Merge or report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          ALLOWED_AUTHORS: hongleikk-prog
+        run: node scripts/news-merge.mjs
