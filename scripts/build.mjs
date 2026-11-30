@@ -23,12 +23,14 @@ const fileFor = (urlPath) => join(urlPath.replace(/^\//, ''), 'index.html');
 const abs = (p) => site.url + p;
 
 
-const CSP = "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
+// Site CSP stays script-src 'self' (GoatCounter count.js is self-hosted). Only img-src and connect-src are widened for https://agiduet.goatcounter.com (sendBeacon + pixel fallback).
+const CSP = "default-src 'self'; img-src 'self' data: https://agiduet.goatcounter.com; script-src 'self'; style-src 'self'; connect-src 'self' https://agiduet.goatcounter.com; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
 // The games at /play/wanli/ and /play/ruinsoul/ render inline style="" attributes
 // at runtime, so they alone get style-src-attr 'unsafe-inline'. <style> elements and scripts
 // stay 'self'-only ('unsafe-inline' in style-src is just a fallback for old
 // browsers that ignore style-src-elem/-attr). Every other page uses CSP above.
 const GAME_CSP = "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
+const GOATCOUNTER_SNIPPET = '<script data-goatcounter="https://agiduet.goatcounter.com/count" async src="/assets/count.js"></script>';
 const securityMetas = `  <meta http-equiv="Content-Security-Policy" content="${CSP}">
   <meta name="referrer" content="strict-origin-when-cross-origin">`;
 
@@ -151,6 +153,7 @@ ${body}
       <p class="footer-note">${t.footer.note} © ${new Date().getFullYear()} agiduet.com. ${t.footer.rights}</p>
     </div>
   </footer>
+  ${GOATCOUNTER_SNIPPET}
 </body>
 </html>
 `;
@@ -413,6 +416,7 @@ function contactPage(lang) {
         <div><dt>${c.rows.xhs}</dt><dd>${extLink(social.xiaohongshu.url, `「${social.xiaohongshu.handle}」`, t)}<br><span class="muted">${c.xhsDesc}</span></dd></div>
       </dl>
       <p class="muted">${c.note}</p>
+      <p class="muted">${esc(c.privacy)}</p>
     </section>`;
   return layout({ lang, key: 'contact', slug: 'contact', title: c.title, description: c.description, body });
 }

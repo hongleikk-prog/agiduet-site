@@ -44,7 +44,8 @@ npm run preview   # serves dist/ at http://localhost:4321
 
 ## Notes
 
-- No trackers, analytics, cookies, web fonts or third-party scripts.
+- Cookie-free visit stats via GoatCounter (no consent banner). `count.js` is vendored at `public/assets/count.js` (copied from https://gc.zgo.at/count.js on 2026-12-01; upstream Last-Modified 2026-07-28, sha256 `792b7abd26c1fb6ae62906833e09a301251e2641816e69e4f95aba518f3fe3f0`) and loaded from `'self'`. The page CSP adds `https://agiduet.goatcounter.com` only to `img-src` and `connect-src` (sendBeacon, with an image fallback). `/play/wanli/` and `/play/ruinsoul/` keep their own CSP and do not load the script. Redirect stubs such as `/about/` also omit it.
+- No cookies, web fonts or other third-party scripts.
 - This is the brand site and says clearly that it is not an official government or visa site. Never add phone numbers, addresses or ID info.
 - The product links currently point to the temporary `workers.dev` addresses. When official addresses exist, update `src/config.mjs`.
 
@@ -73,7 +74,7 @@ Binary icons, OG images and product screenshots (`assets/bin/shots/*.webp.b64` �
 
 ## Daily news homepage (2026-12)
 
-- `/` (Chinese UI) and `/en/` (English UI) show the latest valid `news/YYYY-MM-DD.json`; `/news/` and `/news/YYYY-MM-DD/` (plus `/en/news/…`) are the archive. Rendered at build time — no client-side fetch, strict CSP unchanged.
+- `/` (Chinese UI) and `/en/` (English UI) show the latest valid `news/YYYY-MM-DD.json`; `/news/` and `/news/YYYY-MM-DD/` (plus `/en/news/…`) are the archive. Rendered at build time — no client-side news fetch, so the news pages need no extra script-src exceptions.
 - Products moved to `/lab/` (`/lab/arrival/`, `/lab/ruinsoul/`, `/lab/wanli/`; English under `/en/lab/`). Old `/zh/…` and `/en/<product>/` URLs are static redirect pages. Games stay at `/play/wanli/` and `/play/ruinsoul/`.
 - Format, rules and the submission flow: `news/README.md`. Validation: `scripts/news-lib.mjs` (build skips invalid files and keeps going; CI fails on them). News JSON must not contain personal or team names (see `PERSONAL_INFO_TERMS` in `scripts/news-lib.mjs`).
 - Workflows: `news-check.yml` (pull_request, read-only, runs main's `scripts/news-ci.mjs` against the PR file) → `news-merge.yml` (workflow_run, runs from main; re-verifies, squash-merges, dispatches `pages.yml`, or opens a `news-failed` issue). `pages.yml` also runs on a schedule (08:50 and 00:05 SGT).

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { site } from '../src/config.mjs';
 import { findPersonalInfo } from './news-lib.mjs';
 
-const SITE_CSP = "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
+const SITE_CSP = "default-src 'self'; img-src 'self' data: https://agiduet.goatcounter.com; script-src 'self'; style-src 'self'; connect-src 'self' https://agiduet.goatcounter.com; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
 const GAME_CSP = "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
 const GAME_PAGES = ['/play/wanli/index.html', '/play/ruinsoul/index.html'];
 
@@ -65,6 +65,13 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
   if (!html.includes('<meta http-equiv="Content-Security-Policy" content="' + expectedCsp + '">')) {
     errors.push(`${rel}: missing or unexpected CSP meta`);
   }
+  const hasGoat = html.includes('data-goatcounter="https://agiduet.goatcounter.com/count"')
+    && html.includes('src="/assets/count.js"');
+  if (isRedirect || GAME_PAGES.includes(rel)) {
+    if (hasGoat) errors.push(`${rel}: GoatCounter snippet must not appear on redirect or game pages`);
+  } else if (!hasGoat) {
+    errors.push(`${rel}: missing self-hosted GoatCounter snippet`);
+  }
   if (/fonts\.googleapis|fonts\.gstatic|<link[^>]+href="https?:\/\/(?!agiduet\.com)[^"]+\.(css|js)"/.test(html)) errors.push(`${rel}: external font/stylesheet/script`);
   if (!html.includes('<meta name="referrer" content="strict-origin-when-cross-origin">')) {
     errors.push(`${rel}: missing referrer meta`);
@@ -84,6 +91,8 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
     if (hits.length) errors.push(`${rel}: personal or team information is not allowed: ${hits.join(', ')}`);
   }
 }
+
+if (!existsSync(join(dist, 'assets', 'count.js'))) errors.push('dist/assets/count.js is missing (vendored GoatCounter script)');
 
 const sm = await readFile(join(dist, 'sitemap.xml'), 'utf8');
 const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
