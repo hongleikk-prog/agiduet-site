@@ -64,7 +64,6 @@ const PAGES = [
   { key: 'home', slug: '' }, // daily news
   { key: 'lab', slug: 'lab' },
   ...PRODUCT_KEYS.map((k) => ({ key: k, slug: content.zh.products[k].slug })),
-  { key: 'about', slug: 'about' },
   { key: 'contact', slug: 'contact' },
 ];
 
@@ -76,7 +75,7 @@ function layout({ lang, key, slug, title, description, body, ogImage, jsonLd, na
   const og = abs(`/og/${ogImage || 'home'}-${lang}.png`);
 
   // News pages keep the header minimal (the lab is linked once, quietly, in the
-  // page body and footer). Lab, about and contact pages get the full nav.
+  // footer). Lab and contact pages get the full nav.
   const navItems = navMode === 'news'
     ? [
         { key: 'home', href: pagePath(lang), label: t.nav.news },
@@ -86,7 +85,6 @@ function layout({ lang, key, slug, title, description, body, ogImage, jsonLd, na
         { key: 'home', href: pagePath(lang), label: t.nav.news },
         { key: 'lab', href: pagePath(lang, 'lab'), label: t.nav.lab },
         ...PRODUCT_KEYS.map((k) => ({ key: k, href: pagePath(lang, t.products[k].slug), label: t.products[k].short })),
-        { key: 'about', href: pagePath(lang, 'about'), label: t.nav.about },
         { key: 'contact', href: pagePath(lang, 'contact'), label: t.nav.contact },
       ];
 
@@ -147,7 +145,6 @@ ${body}
         <li><a href="${pagePath(lang)}">${t.nav.news}</a></li>
         <li><a href="${pagePath(lang, 'news')}">${t.nav.archive}</a></li>
         <li><a href="${pagePath(lang, 'lab')}">${t.nav.lab}</a></li>
-        <li><a href="${pagePath(lang, 'about')}">${t.nav.about}</a></li>
         <li><a href="${pagePath(lang, 'contact')}">${t.nav.contact}</a></li>
         <li><a href="${pagePath(other, slug)}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" data-lang="${other}">${content[other].langName}</a></li>
       </ul>
@@ -403,25 +400,6 @@ function wanliPage(lang) {
   return layout({ lang, key: 'wanli', slug: p.slug, title: p.title, description: p.description, body, jsonLd, ogImage: 'wanli' });
 }
 
-function aboutPage(lang) {
-  const t = content[lang];
-  const a = t.about;
-  const body = `    <section class="intro wrap">
-      <h1>${a.h1}</h1>
-      <p class="lead">${a.lead}</p>
-    </section>
-    <section class="section wrap prose">
-      ${a.blocks.map((b) => `<h2>${b.h}</h2>\n      <p>${b.p}</p>`).join('\n      ')}
-    </section>
-    <section class="section wrap">
-      <h2>${a.productsTitle}</h2>
-      <ul class="link-list">
-        ${PRODUCT_KEYS.map((k) => { const p = t.products[k]; return `<li><a href="${pagePath(lang, p.slug)}">${esc(p.name)}</a> ${statusTag(lang, p)}</li>`; }).join('\n        ')}
-      </ul>
-    </section>`;
-  return layout({ lang, key: 'about', slug: 'about', title: a.title, description: a.description, body });
-}
-
 function contactPage(lang) {
   const t = content[lang];
   const c = t.contact;
@@ -505,7 +483,6 @@ ${newsSections(lang, latest)}`;
   const body = `${main}
     <section class="section section-end wrap">
       <p class="muted">${n.note}</p>
-      <p class="muted lab-line">${n.labLine}<a href="${pagePath(lang, 'lab')}">${n.labLink}</a></p>
     </section>`;
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -554,7 +531,10 @@ const REDIRECTS = {
   '/zh/arrival/': '/lab/arrival/',
   '/zh/ruinsoul/': '/lab/ruinsoul/',
   '/zh/wanli/': '/lab/wanli/',
-  '/zh/about/': '/about/',
+  '/zh/about/': '/',
+  // The about page was removed (2026-12): send old links to the news homepage.
+  '/about/': '/',
+  '/en/about/': '/en/',
   '/zh/contact/': '/contact/',
   '/en/arrival/': '/en/lab/arrival/',
   '/en/ruinsoul/': '/en/lab/ruinsoul/',
@@ -729,7 +709,7 @@ async function write(rel, data) {
   await writeFile(file, data);
 }
 
-const builders = { lab: labPage, arrival: arrivalPage, ruinsoul: ruinsoulPage, wanli: wanliPage, about: aboutPage, contact: contactPage };
+const builders = { lab: labPage, arrival: arrivalPage, ruinsoul: ruinsoulPage, wanli: wanliPage, contact: contactPage };
 
 async function main() {
   await rm(out, { recursive: true, force: true });

@@ -232,4 +232,3 @@ h1 .status { font-size: .8rem; vertical-align: .55em; }
 .archive-list { list-style: none; padding: 0; margin: 0 0 1.5em; border-top: 1px solid var(--line); }
 .archive-list li { padding: 8px 0; border-bottom: 1px solid var(--line); display: flex; gap: 14px; align-items: baseline; }
 .archive-list time { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.lab-line { font-size: .88rem; }

@@ -39,7 +39,7 @@ npm run preview   # serves dist/ at http://localhost:4321
 ## URLs
 
 - `/` — sends visitors to `/en/` when the browser prefers English, otherwise to `/zh/` (Chinese fallback; without JavaScript it goes to `/zh/`). A language chosen with the switcher is remembered in `localStorage`.
-- `/zh/` and `/en/` each have: home, `arrival/`, `ruinsoul/`, `wanli/`, `about/`, `contact/`.
+- Chinese pages at the root, English under `/en/`: news home, `news/`, `lab/` (+ `lab/arrival/`, `lab/ruinsoul/`, `lab/wanli/`), `contact/`. `/about/` and `/en/about/` (removed 2026-12) are redirect pages to `/` and `/en/`.
 - Every page has a title, meta description, canonical, Open Graph tags, `hreflang` alternates (+ `x-default` → zh), and an entry in `sitemap.xml`.
 
 ## Notes
