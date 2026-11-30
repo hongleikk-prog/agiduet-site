@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/decode-assets.mjs && node scripts/build.mjs",
+    "test": "node --test scripts/news-lib.test.mjs",
     "check": "node scripts/check.mjs",
     "preview": "node scripts/serve.mjs"
   },
