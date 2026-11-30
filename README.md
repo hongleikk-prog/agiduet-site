@@ -17,7 +17,7 @@ In the repo settings, set Pages → Source to **GitHub Actions**. Point the doma
 ## Local commands
 
 ```bash
-npm run build     # decode icons/OG images, then node scripts/build.mjs → writes dist/
+npm run build     # decode icons/OG images/screenshots, then node scripts/build.mjs → writes dist/
 npm run check     # verifies internal links, anchors, meta tags, hreflang, sitemap
 npm run preview   # serves dist/ at http://localhost:4321
 ```
@@ -30,7 +30,7 @@ npm run preview   # serves dist/ at http://localhost:4321
 |---|---|
 | `src/config.mjs` | **All external links** (tool, order page, Xiaohongshu, web game play link) and the contact email. The Ruinsoul game page intentionally has no store links — only a short status line. |
 | `src/content.mjs` | All page copy, Chinese and English. |
-| `src/art.mjs` | Logo, favicon and product illustrations (inline SVG). |
+| `src/art.mjs` | Logo, favicon and two small line icons (inline SVG). No illustrations. |
 | `public/assets/site.css` | Styles (light + dark mode). |
 | `public/` | Copied as-is into `dist/` (`CNAME`, `.nojekyll`, `_headers`, icons, OG images, manifest). |
 | `scripts/build.mjs` | Page templates, sitemap.xml, robots.txt, 404 page, and the `CNAME` / `.nojekyll` files. |
@@ -48,4 +48,11 @@ npm run preview   # serves dist/ at http://localhost:4321
 - This is the brand site and says clearly that it is not an official government or visa site. Never add phone numbers, addresses or ID info.
 - The product links currently point to the temporary `workers.dev` addresses. When official addresses exist, update `src/config.mjs`.
 
-Binary icons and OG images live as base64 text in `assets/bin/` and are decoded into `public/` automatically at the start of `npm run build`. The GitHub Pages build does not need Chrome. To redraw them, run `CHROME=/path/to/chrome node scripts/make-assets.mjs`, then refresh the `.b64` files in `assets/bin/`.
+Binary icons, OG images and product screenshots (`assets/bin/shots/*.webp.b64` → `public/assets/shots/`) live as base64 text in `assets/bin/` and are decoded into `public/` automatically at the start of `npm run build`. The GitHub Pages build does not need Chrome. To redraw them, run `CHROME=/path/to/chrome node scripts/make-assets.mjs`, then refresh the `.b64` files in `assets/bin/`.
+
+## Design rules (2026-11 redesign)
+
+- Off-white paper (`#FAF9F6`), ink text, one cinnabar accent (`#A8322A`) for links, the primary button and the current nav item.
+- Left-aligned, mostly single column (720px text, 1040px for product rows). No hero banners, cards, shadows, gradients, blur, glow or pill buttons; radius ≤ 6px.
+- Real product screenshots only (fake sample data if a passport or name is visible). Products without screenshots get text only.
+- Copy states facts. Unconfirmed numbers or dates are left out — the home page `changelog` in `src/content.mjs` stays empty (and hidden) until real entries are confirmed.
