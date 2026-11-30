@@ -30,6 +30,19 @@ let links = 0;
 for (const file of files.filter((f) => f.endsWith('.html'))) {
   const rel = '/' + relative(dist, file);
   const html = await readFile(file, 'utf8');
+  const isRedirect = /<meta http-equiv="refresh" content="0; url=([^"]+)">/.exec(html);
+  if (isRedirect) {
+    links++;
+    if (!isRedirect[1].startsWith('/') || !resolve(isRedirect[1])) errors.push(`${rel}: redirect target ${isRedirect[1]} does not exist`);
+  }
+  // Outbound links to news sources must not pass referrer-based trust or SEO weight.
+  if (rel === '/index.html' || /^\/(en\/)?news\//.test(rel)) {
+    for (const m of html.matchAll(/<a\s[^>]*href="https?:\/\/(?!agiduet\.com)[^"]*"[^>]*>/g)) {
+      if (/xiaohongshu\.com/.test(m[0])) continue;
+      if (!/rel="[^"]*\bnoopener\b[^"]*\bnofollow\b[^"]*"/.test(m[0])) errors.push(`${rel}: news link without rel="noopener nofollow": ${m[0].slice(0, 120)}`);
+      if (!/href="https:/.test(m[0])) errors.push(`${rel}: non-https news link`);
+    }
+  }
   for (const m of html.matchAll(/\s(?:href|src|content)="([^"]+)"/g)) {
     let u = m[1];
     if (u.startsWith(site.url)) u = u.slice(site.url.length) || '/';
@@ -61,9 +74,10 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
   if (/<style[\s>]/i.test(html)) errors.push(`${rel}: inline <style> block`);
   if (rel !== '/404.html') {
     if (!/<link rel="canonical"/.test(html)) errors.push(`${rel}: missing canonical`);
-    if (!/hreflang="x-default"/.test(html)) errors.push(`${rel}: missing hreflang`);
+    if (!isRedirect && !/hreflang="x-default"/.test(html)) errors.push(`${rel}: missing hreflang`);
   }
-  if (/<h1[\s>]/.test(html) === false && rel !== '/index.html') errors.push(`${rel}: missing <h1>`);
+  if (/<h1[\s>]/.test(html) === false) errors.push(`${rel}: missing <h1>`);
+  if (/【示例】|example\.com/.test(html)) errors.push(`${rel}: example news data must never be published`);
 }
 
 const sm = await readFile(join(dist, 'sitemap.xml'), 'utf8');

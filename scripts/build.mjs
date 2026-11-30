@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { site, social, products as links } from '../src/config.mjs';
 import { content } from '../src/content.mjs';
 import { logoMark, faviconSvg, logoFullSvg, icons } from '../src/art.mjs';
+import { loadNews, todaySGT, SECTION_IDS } from './news-lib.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
@@ -16,7 +17,9 @@ const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
 // ── helpers ────────────────────────────────────────────────
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const pagePath = (lang, slug = '') => `/${lang}/${slug ? slug + '/' : ''}`;
+// Chinese lives at the root (/, /news/…, /lab/…), English under /en/.
+const pagePath = (lang, slug = '') => (lang === 'zh' ? '/' : '/en/') + (slug ? slug + '/' : '');
+const fileFor = (urlPath) => join(urlPath.replace(/^\//, ''), 'index.html');
 const abs = (p) => site.url + p;
 
 
@@ -58,24 +61,34 @@ function statusTag(lang, p) {
 
 // Page registry: key → slug
 const PAGES = [
-  { key: 'home', slug: '' },
+  { key: 'home', slug: '' }, // daily news
+  { key: 'lab', slug: 'lab' },
   ...PRODUCT_KEYS.map((k) => ({ key: k, slug: content.zh.products[k].slug })),
   { key: 'about', slug: 'about' },
   { key: 'contact', slug: 'contact' },
 ];
 
 // ── layout ─────────────────────────────────────────────────
-function layout({ lang, key, slug, title, description, body, ogImage, jsonLd }) {
+function layout({ lang, key, slug, title, description, body, ogImage, jsonLd, navMode = 'site' }) {
   const t = content[lang];
   const other = lang === 'zh' ? 'en' : 'zh';
   const url = abs(pagePath(lang, slug));
   const og = abs(`/og/${ogImage || 'home'}-${lang}.png`);
 
-  const navItems = [
-    ...PRODUCT_KEYS.map((k) => ({ key: k, href: pagePath(lang, t.products[k].slug), label: t.products[k].short })),
-    { key: 'about', href: pagePath(lang, 'about'), label: t.nav.about },
-    { key: 'contact', href: pagePath(lang, 'contact'), label: t.nav.contact },
-  ];
+  // News pages keep the header minimal (the lab is linked once, quietly, in the
+  // page body and footer). Lab, about and contact pages get the full nav.
+  const navItems = navMode === 'news'
+    ? [
+        { key: 'home', href: pagePath(lang), label: t.nav.news },
+        { key: 'archive', href: pagePath(lang, 'news'), label: t.nav.archive },
+      ]
+    : [
+        { key: 'home', href: pagePath(lang), label: t.nav.news },
+        { key: 'lab', href: pagePath(lang, 'lab'), label: t.nav.lab },
+        ...PRODUCT_KEYS.map((k) => ({ key: k, href: pagePath(lang, t.products[k].slug), label: t.products[k].short })),
+        { key: 'about', href: pagePath(lang, 'about'), label: t.nav.about },
+        { key: 'contact', href: pagePath(lang, 'contact'), label: t.nav.contact },
+      ];
 
   const nav = navItems
     .map((n) => `<li><a href="${n.href}"${n.key === key ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`)
@@ -129,9 +142,11 @@ ${body}
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <p class="footer-line"><span>${esc(t.tagline)}</span> <a href="mailto:${site.email}">${site.email}</a></p>
+      <p class="footer-line"><span>AgiDuet</span> <a href="mailto:${site.email}">${site.email}</a></p>
       <ul class="footer-links">
-        ${PRODUCT_KEYS.map((k) => `<li><a href="${pagePath(lang, t.products[k].slug)}">${esc(t.products[k].name)}</a></li>`).join('')}
+        <li><a href="${pagePath(lang)}">${t.nav.news}</a></li>
+        <li><a href="${pagePath(lang, 'news')}">${t.nav.archive}</a></li>
+        <li><a href="${pagePath(lang, 'lab')}">${t.nav.lab}</a></li>
         <li><a href="${pagePath(lang, 'about')}">${t.nav.about}</a></li>
         <li><a href="${pagePath(lang, 'contact')}">${t.nav.contact}</a></li>
         <li><a href="${pagePath(other, slug)}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" data-lang="${other}">${content[other].langName}</a></li>
@@ -174,7 +189,7 @@ function contactLine(lang) {
     .replace('{xhs}', extLink(social.xiaohongshu.url, `「${social.xiaohongshu.handle}」`, t));
 }
 
-function homePage(lang) {
+function labPage(lang) {
   const t = content[lang];
   const h = t.home;
   const log = t.changelog || [];
@@ -199,10 +214,9 @@ function homePage(lang) {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Organization', name: site.name, url: site.url + '/', logo: abs('/logo.svg'), email: site.email, sameAs: [social.xiaohongshu.url] },
-      { '@type': 'WebSite', name: site.name, url: abs(pagePath(lang)), inLanguage: t.htmlLang },
     ],
   };
-  return layout({ lang, key: 'home', slug: '', title: h.title, description: h.description, body, jsonLd, ogImage: 'home' });
+  return layout({ lang, key: 'lab', slug: 'lab', title: t.lab.title, description: h.description, body, jsonLd, ogImage: 'home' });
 }
 
 // Product page header: text on the left, one real screenshot on the right
@@ -218,7 +232,7 @@ ${inner}
 
 function breadcrumb(lang, name) {
   const t = content[lang];
-  return `<nav class="crumbs" aria-label="${lang === 'zh' ? '面包屑' : 'Breadcrumb'}"><ol><li><a href="${pagePath(lang)}">${t.nav.home}</a></li><li><a href="${pagePath(lang)}#products">${t.nav.products}</a></li><li aria-current="page">${esc(name)}</li></ol></nav>`;
+  return `<nav class="crumbs" aria-label="${lang === 'zh' ? '面包屑' : 'Breadcrumb'}"><ol><li><a href="${pagePath(lang, 'lab')}">${t.nav.lab}</a></li><li aria-current="page">${esc(name)}</li></ol></nav>`;
 }
 
 const dl = (items, cls = 'spec') => `<dl class="${cls}">${items.map((i) => `<div><dt>${esc(i.k)}</dt><dd>${esc(i.v)}</dd></div>`).join('')}</dl>`;
@@ -425,27 +439,149 @@ function contactPage(lang) {
   return layout({ lang, key: 'contact', slug: 'contact', title: c.title, description: c.description, body });
 }
 
-// Root: language negotiation (browser language → /en/ or /zh/, Chinese fallback).
-function rootPage() {
+
+// ── daily news ─────────────────────────────────────────────
+// News comes from news/YYYY-MM-DD.json (validated by scripts/news-lib.mjs;
+// invalid or future-dated files are skipped). Everything is rendered here at
+// build time — the browser never fetches news, so the strict CSP stays as is.
+const hasCJK = (s) => /[\u3400-\u9fff\uf900-\ufaff]/.test(s);
+const sgtParts = (iso) => new Date(Date.parse(iso) + 8 * 3600e3).toISOString(); // YYYY-MM-DDTHH:MM…
+const weekday = (lang, date) => content[lang].news.weekdays[new Date(date + 'T00:00:00Z').getUTCDay()];
+const fill = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+
+function newsLink(href, label, t) {
+  return `<a href="${esc(href)}" target="_blank" rel="noopener nofollow">${esc(label)}${icons.external}<span class="sr-only"> ${t.external}</span></a>`;
+}
+
+function newsSections(lang, day, headingTag = 'h2') {
+  const t = content[lang];
+  const n = t.news;
+  return SECTION_IDS.map((id) => {
+    const sec = day.sections.find((x) => x.id === id);
+    return `    <section class="section wrap news-section" aria-labelledby="sec-${id}">
+      <${headingTag} id="sec-${id}">${esc(n.sections[id])}</${headingTag}>
+      <ol class="news-list">
+        ${sec.items.map((it) => {
+          const itemLang = hasCJK(it.title + it.summary) ? 'zh-CN' : 'en';
+          const langAttr = itemLang === t.htmlLang ? '' : ` lang="${itemLang}"`;
+          const pub = sgtParts(it.published_at);
+          return `<li class="news-item"${langAttr}>
+          <h3>${esc(it.title)}</h3>
+          <p>${esc(it.summary)}</p>
+          <p class="news-meta"><span${langAttr ? ` lang="${t.htmlLang}"` : ''}>${n.source}</span> ${newsLink(it.source_url, it.source_name, t)} · <time datetime="${esc(it.published_at)}">${pub.slice(5, 10)} ${pub.slice(11, 16)}</time></p>
+        </li>`;
+        }).join('\n        ')}
+      </ol>
+    </section>`;
+  }).join('\n');
+}
+
+function dateLine(lang, day) {
+  const n = content[lang].news;
+  const up = sgtParts(day.updated_at);
+  return `<p class="news-date"><time datetime="${day.date}">${esc(fill(n.dateLabel, { date: day.date, weekday: weekday(lang, day.date) }))}</time> · ${esc(fill(n.updated, { time: up.slice(11, 16) }))}</p>`;
+}
+
+function newsHomePage(lang, days, today) {
+  const t = content[lang];
+  const n = t.news;
+  const latest = days[0];
+  let main;
+  if (!latest) {
+    main = `    <section class="intro wrap">
+      <h1>${n.h1}</h1>
+      <p class="lead">${n.empty}</p>
+    </section>`;
+  } else {
+    const stale = latest.date !== today;
+    main = `    <section class="intro wrap news-head">
+      <h1>${n.h1}</h1>
+      ${dateLine(lang, latest)}${stale ? `
+      <p class="news-stale" role="status">${esc(fill(n.stale, { date: latest.date }))}</p>` : ''}
+      <p class="news-links"><a href="${pagePath(lang, 'news')}">${n.archive}${icons.arrow}</a></p>
+    </section>
+${newsSections(lang, latest)}`;
+  }
+  const body = `${main}
+    <section class="section section-end wrap">
+      <p class="muted">${n.note}</p>
+      <p class="muted lab-line">${n.labLine}<a href="${pagePath(lang, 'lab')}">${n.labLink}</a></p>
+    </section>`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'Organization', name: site.name, url: site.url + '/', logo: abs('/logo.svg'), email: site.email, sameAs: [social.xiaohongshu.url] },
+      { '@type': 'WebSite', name: site.name, url: abs(pagePath(lang)), inLanguage: t.htmlLang },
+    ],
+  };
+  return layout({ lang, key: 'home', slug: '', title: n.title, description: n.description, body, jsonLd, ogImage: 'news', navMode: 'news' });
+}
+
+function newsDayPage(lang, day) {
+  const t = content[lang];
+  const n = t.news;
+  const body = `    <section class="intro wrap news-head">
+      <nav class="crumbs" aria-label="${lang === 'zh' ? '面包屑' : 'Breadcrumb'}"><ol><li><a href="${pagePath(lang)}">${n.h1}</a></li><li><a href="${pagePath(lang, 'news')}">${n.archive}</a></li><li aria-current="page">${day.date}</li></ol></nav>
+      <h1>${esc(fill(n.dayTitle, { date: day.date }).replace(/ — AgiDuet$/, ''))}</h1>
+      ${dateLine(lang, day)}
+    </section>
+${newsSections(lang, day)}
+    <section class="section section-end wrap">
+      <p class="muted">${n.note}</p>
+      <p><a href="${pagePath(lang)}">${n.back}${icons.arrow}</a></p>
+    </section>`;
+  return layout({ lang, key: 'archive', slug: `news/${day.date}`, title: fill(n.dayTitle, { date: day.date }), description: fill(n.dayDescription, { date: day.date }), body, ogImage: 'news', navMode: 'news' });
+}
+
+function newsArchivePage(lang, days) {
+  const t = content[lang];
+  const n = t.news;
+  const body = `    <section class="intro wrap">
+      <h1>${n.archiveH1}</h1>
+    </section>
+    <section class="section wrap">
+      ${days.length ? `<ul class="archive-list">
+        ${days.map((d) => `<li><a href="${pagePath(lang, `news/${d.date}`)}"><time datetime="${d.date}">${d.date}</time></a> <span class="muted">${esc(weekday(lang, d.date))}</span></li>`).join('\n        ')}
+      </ul>` : `<p class="muted">${n.archiveEmpty}</p>`}
+      <p><a href="${pagePath(lang)}">${n.back}${icons.arrow}</a></p>
+    </section>`;
+  return layout({ lang, key: 'archive', slug: 'news', title: n.archiveTitle, description: n.archiveDescription, body, ogImage: 'news', navMode: 'news' });
+}
+
+// Old URLs (before the news homepage) → static redirect pages, so nothing 404s.
+const REDIRECTS = {
+  '/zh/': '/',
+  '/zh/arrival/': '/lab/arrival/',
+  '/zh/ruinsoul/': '/lab/ruinsoul/',
+  '/zh/wanli/': '/lab/wanli/',
+  '/zh/about/': '/about/',
+  '/zh/contact/': '/contact/',
+  '/en/arrival/': '/en/lab/arrival/',
+  '/en/ruinsoul/': '/en/lab/ruinsoul/',
+  '/en/wanli/': '/en/lab/wanli/',
+};
+
+function redirectPage(from, to) {
+  const lang = to.startsWith('/en/') ? 'en' : 'zh';
+  const t = content[lang];
   return `<!doctype html>
-<html lang="zh-CN">
+<html lang="${t.htmlLang}">
 <head>
   <meta charset="utf-8">
 ${securityMetas}
+  <meta http-equiv="refresh" content="0; url=${to}">
+  <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AgiDuet</title>
-  <meta name="description" content="${esc(content.zh.home.description)}">
-  <link rel="canonical" href="${abs('/zh/')}">
-  <link rel="alternate" hreflang="zh-CN" href="${abs('/zh/')}">
-  <link rel="alternate" hreflang="en" href="${abs('/en/')}">
-  <link rel="alternate" hreflang="x-default" href="${abs('/zh/')}">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/root.css">
-  <script src="/assets/lang-redirect.js"></script>
-  <noscript><meta http-equiv="refresh" content="0; url=/zh/"></noscript>
+  <title>${t.moved.title} — AgiDuet</title>
+  <meta name="description" content="${t.moved.lead} ${abs(to)}">
+  <link rel="canonical" href="${abs(to)}">
+  <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-  <p><a href="/zh/" lang="zh-CN">中文</a> · <a href="/en/" lang="en">English</a></p>
+  <main class="intro wrap">
+    <h1>${t.moved.title}</h1>
+    <p>${t.moved.lead} <a href="${to}">${abs(to)}</a></p>
+  </main>
 </body>
 </html>
 `;
@@ -460,7 +596,7 @@ function notFoundPage() {
       <h1>${zh.h1}<span class="sub-en" lang="en">${en.h1}</span></h1>
       <p class="lead">${zh.lead}<br><span lang="en">${en.lead}</span></p>
       <div class="actions">
-        <a class="btn btn-primary" href="/zh/">${zh.cta}</a>
+        <a class="btn btn-primary" href="/">${zh.cta}</a>
         <a class="btn" href="/en/" lang="en">${en.cta}</a>
       </div>
     </section>`;
@@ -502,7 +638,7 @@ function playWanliPage() {
 </head>
 <body>
 <div id="app"></div>
-<noscript><h1>万历种田录</h1><p>这个游戏需要开启 JavaScript 才能玩。<a href="/zh/wanli/">返回游戏介绍</a></p></noscript>
+<noscript><h1>万历种田录</h1><p>这个游戏需要开启 JavaScript 才能玩。<a href="/lab/wanli/">返回游戏介绍</a></p></noscript>
 </body>
 </html>
 `;
@@ -541,11 +677,13 @@ function playRuinsoulPage() {
 </head>
 <body>
 <div id="app"><div class="loading">载入中……</div></div>
-<noscript><h1>墟界仙踪：挂机修仙</h1><p>这个游戏需要开启 JavaScript 才能玩。<a href="/zh/ruinsoul/">返回游戏介绍</a></p></noscript>
+<noscript><h1>墟界仙踪：挂机修仙</h1><p>这个游戏需要开启 JavaScript 才能玩。<a href="/lab/ruinsoul/">返回游戏介绍</a></p></noscript>
 </body>
 </html>
 `;
 }
+
+let NEWS_DAYS = [];
 
 function sitemap() {
   const urls = [];
@@ -557,6 +695,17 @@ function sitemap() {
     <lastmod>${BUILD_DATE}</lastmod>
 ${alts}
     <xhtml:link rel="alternate" hreflang="x-default" href="${abs(pagePath('zh', p.slug))}"/>
+  </url>`);
+    }
+  }
+  const pair = (slug) => LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${content[l].htmlLang}" href="${abs(pagePath(l, slug))}"/>`).join('\n');
+  for (const slug of ['news', ...NEWS_DAYS.map((d) => `news/${d.date}`)]) {
+    for (const lang of LANGS) {
+      urls.push(`  <url>
+    <loc>${abs(pagePath(lang, slug))}</loc>
+    <lastmod>${BUILD_DATE}</lastmod>
+${pair(slug)}
+    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(pagePath('zh', slug))}"/>
   </url>`);
     }
   }
@@ -580,7 +729,7 @@ async function write(rel, data) {
   await writeFile(file, data);
 }
 
-const builders = { home: homePage, arrival: arrivalPage, ruinsoul: ruinsoulPage, wanli: wanliPage, about: aboutPage, contact: contactPage };
+const builders = { lab: labPage, arrival: arrivalPage, ruinsoul: ruinsoulPage, wanli: wanliPage, about: aboutPage, contact: contactPage };
 
 async function main() {
   await rm(out, { recursive: true, force: true });
@@ -593,15 +742,25 @@ async function main() {
   await writeFile(join(out, 'CNAME'), 'agiduet.com\n');
   await writeFile(join(out, '.nojekyll'), '');
 
-  await write('index.html', rootPage());
+  const today = todaySGT();
+  // NEWS_DIR is for local previews only (e.g. rendering news/example.json); CI never sets it.
+  const { days, skipped } = await loadNews(process.env.NEWS_DIR || join(root, 'news'), today);
+  NEWS_DAYS = days;
+  for (const s of skipped) console.warn(`⚠ news/${s.name} skipped:\n    ${s.errors.slice(0, 10).join('\n    ')}${s.errors.length > 10 ? `\n    … ${s.errors.length - 10} more` : ''}`);
+  console.log(`  news: ${days.length} valid day(s), latest ${days[0]?.date ?? 'none'}, today (SGT) ${today}`);
+
   await write('404.html', notFoundPage());
   await write('play/wanli/index.html', playWanliPage());
   await write('play/ruinsoul/index.html', playRuinsoulPage());
   for (const lang of LANGS) {
     for (const p of PAGES) {
-      await write(join(lang, p.slug, 'index.html'), builders[p.key](lang));
+      const html = p.key === 'home' ? newsHomePage(lang, days, today) : builders[p.key](lang);
+      await write(fileFor(pagePath(lang, p.slug)), html);
     }
+    await write(fileFor(pagePath(lang, 'news')), newsArchivePage(lang, days));
+    for (const d of days) await write(fileFor(pagePath(lang, `news/${d.date}`)), newsDayPage(lang, d));
   }
+  for (const [from, to] of Object.entries(REDIRECTS)) await write(fileFor(from), redirectPage(from, to));
   await write('favicon.svg', faviconSvg);
   await write('logo.svg', logoFullSvg);
   await write('sitemap.xml', sitemap());
@@ -611,7 +770,7 @@ async function main() {
   let count = 0;
   const walk = async (d) => { for (const f of await readdir(d)) { const p = join(d, f); (await stat(p)).isDirectory() ? await walk(p) : count++; } };
   await walk(out);
-  console.log(`✓ Built ${LANGS.length * PAGES.length} pages (+ root, 404) → dist/  (${count} files)`);
+  console.log(`✓ Built ${LANGS.length * (PAGES.length + 1 + days.length)} pages + ${Object.keys(REDIRECTS).length} redirects (+ 404, games) → dist/  (${count} files)`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
