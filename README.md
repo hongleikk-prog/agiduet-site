@@ -32,13 +32,13 @@ npm run preview   # serves dist/ at http://localhost:4321
 | `src/content.mjs` | All page copy, Chinese and English. |
 | `src/art.mjs` | Logo, favicon and two small line icons (inline SVG). No illustrations. |
 | `public/assets/site.css` | Styles (light + dark mode). |
-| `public/` | Copied as-is into `dist/` (`CNAME`, `.nojekyll`, `_headers`, icons, OG images, manifest). |
+| `public/` | Copied as-is into `dist/` (`CNAME`, `.nojekyll`, `_headers`, icons, OG images, manifest). GitHub Pages ignores `_headers` (only Cloudflare Pages / Netlify read it), so its security and cache headers are not sent today; the CSP and referrer policy are set per page with `<meta>` instead. |
 | `scripts/build.mjs` | Page templates, sitemap.xml, robots.txt, 404 page, and the `CNAME` / `.nojekyll` files. |
 | `scripts/make-assets.mjs` | Dev-only: regenerates OG images (`public/og/*.png`) and PNG/ICO icons with local headless Chrome (`CHROME=/path/to/chrome node scripts/make-assets.mjs`). Not part of the build. |
 
 ## URLs
 
-- `/` — sends visitors to `/en/` when the browser prefers English, otherwise to `/zh/` (Chinese fallback; without JavaScript it goes to `/zh/`). A language chosen with the switcher is remembered in `localStorage`.
+- `/` — the Chinese daily-news homepage; `/en/` is the English one. There is no automatic language redirect; `/zh/` is a redirect page to `/`. The switcher stores the chosen language in `localStorage` (`agiduet-lang`), which nothing reads yet.
 - Chinese pages at the root, English under `/en/`: news home, `news/`, `lab/` (+ `lab/arrival/`, `lab/ruinsoul/`, `lab/wanli/`), `contact/`. `/about/` and `/en/about/` (removed 2026-12) are redirect pages to `/` and `/en/`.
 - Every page has a title, meta description, canonical, Open Graph tags, `hreflang` alternates (+ `x-default` → zh), and an entry in `sitemap.xml`.
 
@@ -60,14 +60,14 @@ Binary icons, OG images and product screenshots (`assets/bin/shots/*.webp.b64` �
 
 ## Self-hosted game: /play/wanli/
 
-- `public/play/wanli/game.js` and `game.css` are the script and styles of the 万历种田录 single-file build (live workers.dev version of 2026-11-30, archived in the private repo `hongleikk-prog/wanli-game`), moved out of the HTML. The Google Fonts link was removed (the game falls back to system Songti).
+- `public/play/wanli/game.js` and `game.css` are the script and styles of the 万历种田录 single-file build (live workers.dev version of 2026-11-30, archived in the game's private source repo), moved out of the HTML. The Google Fonts link was removed (the game falls back to system Songti).
 - `scripts/build.mjs` → `playWanliPage()` writes `dist/play/wanli/index.html`. Chinese only, one path.
 - The game generates inline `style=""` attributes at runtime, so this page alone uses `GAME_CSP` (adds `style-src-attr 'unsafe-inline'`; scripts and `<style>` elements stay `'self'`). `scripts/check.mjs` enforces the strict CSP on every other page.
 - Saves are in `localStorage` (`wlzt_save`), per origin.
 
 ## Self-hosted game: /play/ruinsoul/
 
-- Built from the private repo `hongleikk-prog/xiuxian-mvp`, branch `web-build`: `npm run build:web` (Vite `--mode web`, base `/play/ruinsoul/`, `VITE_WEB_RELEASE=1`). The web release shows no real-money entry points (no top-up, lifetime card, first-purchase gift or restore purchases), no debug/pay-simulation panel, and no Capacitor-only features. Saves are local only (`localStorage`, key `lxxb_save`); no login or cloud save.
+- Built from the game's private source repo, branch `web-build`: `npm run build:web` (Vite `--mode web`, base `/play/ruinsoul/`, `VITE_WEB_RELEASE=1`). The web release shows no real-money entry points (no top-up, lifetime card, first-purchase gift or restore purchases), no debug/pay-simulation panel, and no Capacitor-only features. Saves are local only (`localStorage`, key `lxxb_save`); no login or cloud save.
 - `public/play/ruinsoul/assets/game.js` and `game.css` are committed as-is. Config JSON, two small Capacitor web chunks and the WebP art (~35 MB) are one tar.gz split into `assets/bin/ruinsoul/part-NN.b64`; `scripts/decode-assets.mjs` extracts them into `public/play/ruinsoul/` (git-ignored) at the start of `npm run build`.
 - To update: run `npm run build:web` in xiuxian-mvp (or take the `ruinsoul-web` artifact from its `web-build` workflow), copy `dist-web/assets/game.{js,css}` here, and re-pack everything else from `dist-web/` (minus `index.html`) into the parts.
 - `scripts/build.mjs` → `playRuinsoulPage()` writes `dist/play/ruinsoul/index.html`. Like /play/wanli/ it uses `GAME_CSP` (only `style-src-attr 'unsafe-inline'` added, for runtime `style=""` attributes); scripts stay `'self'`. The game injects its UI-chrome CSS through a constructed stylesheet, so no `<style>` element is needed.
