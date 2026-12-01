@@ -42,6 +42,10 @@ npm run preview   # serves dist/ at http://localhost:4321
 - Chinese pages at the root, English under `/en/`: news home, `news/`, `lab/` (+ `lab/arrival/`, `lab/ruinsoul/`, `lab/wanli/`), `contact/`. `/about/` and `/en/about/` (removed 2026-12) are redirect pages to `/` and `/en/`.
 - Every page has a title, meta description, canonical, Open Graph tags, `hreflang` alternates (+ `x-default` → zh), and an entry in `sitemap.xml`.
 
+## Who maintains what
+
+Roles, the daily and weekly checklist, and what to do when something breaks: [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md).
+
 ## Notes
 
 - Cookie-free visit stats via GoatCounter (no consent banner). `count.js` is vendored at `public/assets/count.js` (copied from https://gc.zgo.at/count.js on 2026-12-01; upstream Last-Modified 2026-07-28, sha256 `792b7abd26c1fb6ae62906833e09a301251e2641816e69e4f95aba518f3fe3f0`) and loaded from `'self'`. The page CSP adds `https://agiduet.goatcounter.com` only to `img-src` and `connect-src` (sendBeacon, with an image fallback). `/play/wanli/` and `/play/ruinsoul/` keep their own CSP and do not load the script. Redirect stubs such as `/about/` also omit it.
