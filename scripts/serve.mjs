@@ -1,4 +1,4 @@
-// Minimal static preview server for dist/ (mimics Cloudflare Pages basics).
+// Minimal static preview server for dist/ (mimics GitHub Pages basics).
 // Usage: node scripts/serve.mjs [port]
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';

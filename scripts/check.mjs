@@ -1,5 +1,7 @@
 // Verifies dist/: every internal href/src resolves to a file, every page has
-// title/description/canonical/hreflang, and sitemap URLs all exist.
+// title/description/canonical/hreflang/og:image and a zh/en twin, CSP and
+// GoatCounter are as expected, new-tab links have noopener, links are https,
+// no personal info or local paths are published, and the sitemap matches the pages.
 // Usage: node scripts/check.mjs   (run after `npm run build`)
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -28,6 +30,12 @@ const resolve = (urlPath) => {
 
 const errors = [];
 let links = 0;
+// The arrival tool's workers.dev address contains a personal name. It was kept on
+// purpose (2026-12-01); it is the only allowed exception to the personal-info scan.
+const ACCEPTED_PERSONAL_URLS = ['https://arrival-helper.honglei-1990-4b0nb1.workers.dev'];
+const scrubAccepted = (text) => ACCEPTED_PERSONAL_URLS.reduce((t, u) => t.split(u).join(''), text);
+const LOCAL_PATH_RE = /\/Users\/[A-Za-z]|\/home\/(?!box\b)[a-z]|[A-Z]:\\Users\\/;
+const pages = new Map(); // rel → { isRedirect, noindex }
 for (const file of files.filter((f) => f.endsWith('.html'))) {
   const rel = '/' + relative(dist, file);
   const html = await readFile(file, 'utf8');
@@ -86,10 +94,45 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
   }
   if (/<h1[\s>]/.test(html) === false) errors.push(`${rel}: missing <h1>`);
   if (/【示例】|example\.com/.test(html)) errors.push(`${rel}: example news data must never be published`);
-  if (rel === '/index.html' || /^\/(en\/)?(index\.html|news\/)/.test(rel)) {
-    const hits = findPersonalInfo(html);
-    if (hits.length) errors.push(`${rel}: personal or team information is not allowed: ${hits.join(', ')}`);
+  // Personal info: every page, not just the news (the accepted workers.dev link aside).
+  const hits = findPersonalInfo(scrubAccepted(html));
+  if (hits.length) errors.push(`${rel}: personal or team information is not allowed: ${hits.join(', ')}`);
+  if (LOCAL_PATH_RE.test(html)) errors.push(`${rel}: local file path in page`);
+  // Every new-tab link keeps window.opener away from the other site; every
+  // outbound link and resource is https.
+  for (const m of html.matchAll(/<a\s[^>]*target="_blank"[^>]*>/g)) {
+    if (!/rel="[^"]*\bnoopener\b/.test(m[0])) errors.push(`${rel}: target="_blank" link without rel="noopener": ${m[0].slice(0, 120)}`);
   }
+  for (const m of html.matchAll(/\s(?:href|src|action)="(http:\/\/[^"]*)"/g)) errors.push(`${rel}: non-https link ${m[1]}`);
+  if (!/^<!doctype html>\s*<html lang="(zh-CN|en)"/i.test(html)) errors.push(`${rel}: <html> without lang="zh-CN" or lang="en"`);
+  const noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
+  if (!isRedirect && !/<meta property="og:image" content="https:\/\//.test(html)) errors.push(`${rel}: missing og:image`);
+  pages.set(rel, { isRedirect: !!isRedirect, noindex, html });
+}
+
+// zh/en parity: each Chinese page (root) has an English twin under /en/ and the
+// other way round; both link each other with hreflang. Games are Chinese-only.
+for (const [rel, p] of pages) {
+  if (p.isRedirect || p.noindex || rel.startsWith('/play/') || rel === '/404.html') continue;
+  const twin = rel.startsWith('/en/') ? rel.slice(3) : '/en' + rel;
+  const tp = pages.get(twin);
+  if (!tp || tp.isRedirect) { errors.push(`${rel}: no ${rel.startsWith('/en/') ? 'Chinese' : 'English'} counterpart at ${twin}`); continue; }
+  const url = (r) => site.url + r.replace(/index\.html$/, '');
+  for (const [lang, r] of [['zh-CN', rel.startsWith('/en/') ? twin : rel], ['en', rel.startsWith('/en/') ? rel : twin]]) {
+    if (!p.html.includes(`<link rel="alternate" hreflang="${lang}" href="${url(r)}">`)) errors.push(`${rel}: missing hreflang="${lang}" → ${url(r)}`);
+  }
+  if (!new RegExp(`class="lang-switch" href="${twin.replace(/index\.html$/, '')}"`).test(p.html)) errors.push(`${rel}: language switch does not point to ${twin}`);
+}
+
+// Personal info / local paths in the other text files we publish.
+for (const file of files.filter((f) => /\.(xml|txt|webmanifest|json)$/.test(f) && !f.startsWith(join(dist, 'play')))) {
+  const text = await readFile(file, 'utf8');
+  const hits = findPersonalInfo(scrubAccepted(text));
+  if (hits.length) errors.push(`/${relative(dist, file)}: personal or team information is not allowed: ${hits.join(', ')}`);
+}
+for (const file of files.filter((f) => /\.(js|css|html)$/.test(f) && f.startsWith(join(dist, 'play')))) {
+  const text = await readFile(file, 'utf8');
+  if (/honglei/i.test(scrubAccepted(text)) || LOCAL_PATH_RE.test(text)) errors.push(`/${relative(dist, file)}: personal name or local file path in game file`);
 }
 
 if (!existsSync(join(dist, 'assets', 'count.js'))) errors.push('dist/assets/count.js is missing (vendored GoatCounter script)');
@@ -97,6 +140,13 @@ if (!existsSync(join(dist, 'assets', 'count.js'))) errors.push('dist/assets/coun
 const sm = await readFile(join(dist, 'sitemap.xml'), 'utf8');
 const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 for (const l of locs) if (!resolve(l.slice(site.url.length))) errors.push(`sitemap: ${l} does not exist`);
+// …and every indexable page is listed (redirects, 404 and noindex pages are not).
+const inSitemap = new Set(locs);
+for (const [rel, p] of pages) {
+  if (p.isRedirect || p.noindex || rel === '/404.html') continue;
+  const url = site.url + rel.replace(/index\.html$/, '');
+  if (!inSitemap.has(url)) errors.push(`sitemap: ${url} is missing`);
+}
 
 if (errors.length) { console.error(errors.join('\n')); console.error(`✗ ${errors.length} problem(s)`); process.exit(1); }
 console.log(`✓ ${files.length} files, ${links} internal links checked, ${locs.length} sitemap URLs — no problems`);

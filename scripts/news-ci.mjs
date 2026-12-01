@@ -6,7 +6,8 @@
 //     date field == file name, exactly ai/world/sg × 3, no china section,
 //     no personal or team names)
 //   • the date is not in the future and at most 7 days old (SGT)
-//   • no source link is dead: 404/410 or DNS failure = error;
+//   • no source link is dead: 404/410 (after HEAD and GET) or DNS failure
+//     (after one retry) = error;
 //     403/429/5xx/timeouts only warn (many news sites block bots)
 // Local use: node scripts/news-ci.mjs --file news/2026-12-01.json [--no-links]
 import { readFile } from 'node:fs/promises';
@@ -68,15 +69,25 @@ async function checkLink(url) {
       return await fetch(url, { method, redirect: 'follow', signal: ctl.signal, headers: { 'user-agent': 'Mozilla/5.0 (compatible; agiduet-news-linkcheck/1.0; +https://agiduet.com/)', accept: 'text/html,*/*' } });
     } finally { clearTimeout(timer); }
   };
-  try {
+  const once = async () => {
     let res = await attempt('HEAD');
-    if ([403, 405, 429, 501].includes(res.status) || res.status >= 500) res = await attempt('GET');
+    // Some sites answer HEAD with 404/405 but GET with 200, so 404/410 is only
+    // trusted after a GET as well.
+    if ([403, 404, 405, 410, 429, 501].includes(res.status) || res.status >= 500) res = await attempt('GET');
     if (res.status === 404 || res.status === 410) return { level: 'error', msg: `${res.status} ${url}` };
     if (res.status >= 400) return { level: 'warn', msg: `${res.status} ${url} (site may block bots)` };
     return { level: 'ok', msg: `${res.status} ${url}` };
+  };
+  const dnsFail = (e) => ['ENOTFOUND', 'EAI_NONAME'].includes(e.cause?.code || e.code);
+  try {
+    try { return await once(); } catch (e) {
+      if (!dnsFail(e)) throw e;
+      await new Promise((r) => setTimeout(r, 3000)); // one retry: a single DNS blip should not fail the PR
+      return await once();
+    }
   } catch (e) {
     const code = e.cause?.code || e.code || e.name;
-    if (code === 'ENOTFOUND' || code === 'EAI_NONAME') return { level: 'error', msg: `DNS failure (${code}) ${url}` };
+    if (dnsFail(e)) return { level: 'error', msg: `DNS failure (${code}) ${url}` };
     return { level: 'warn', msg: `${code === 'AbortError' ? 'timeout' : code || e.message} ${url}` };
   }
 }

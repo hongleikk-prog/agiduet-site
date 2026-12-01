@@ -572,7 +572,7 @@ ${securityMetas}
 }
 
 function notFoundPage() {
-  // Bilingual, shown by Cloudflare Pages for unknown paths at any depth.
+  // Bilingual, shown by GitHub Pages for unknown paths at any depth.
   const zh = content.zh.notFound;
   const en = content.en.notFound;
   const body = `    <section class="intro wrap">
@@ -628,7 +628,7 @@ function playWanliPage() {
 `;
 }
 
-// 墟界仙踪：挂机修仙, self-hosted. Built from the private repo hongleikk-prog/xiuxian-mvp
+// 墟界仙踪：挂机修仙, self-hosted. Built from the game's private source repo
 // (`npm run build:web`); game.js/game.css are committed as-is, config + art are decoded
 // from assets/bin/ruinsoul/*.b64 at build time (see scripts/decode-assets.mjs).
 function playRuinsoulPage() {
@@ -683,11 +683,15 @@ ${alts}
     }
   }
   const pair = (slug) => LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${content[l].htmlLang}" href="${abs(pagePath(l, slug))}"/>`).join('\n');
+  // A past news day doesn't change after it's published: its lastmod is its own
+  // updated_at (SGT date), not today's build date.
+  const newsLastmod = { news: NEWS_DAYS[0] ? sgtParts(NEWS_DAYS[0].updated_at).slice(0, 10) : BUILD_DATE };
+  for (const d of NEWS_DAYS) newsLastmod[`news/${d.date}`] = sgtParts(d.updated_at).slice(0, 10);
   for (const slug of ['news', ...NEWS_DAYS.map((d) => `news/${d.date}`)]) {
     for (const lang of LANGS) {
       urls.push(`  <url>
     <loc>${abs(pagePath(lang, slug))}</loc>
-    <lastmod>${BUILD_DATE}</lastmod>
+    <lastmod>${newsLastmod[slug]}</lastmod>
 ${pair(slug)}
     <xhtml:link rel="alternate" hreflang="x-default" href="${abs(pagePath('zh', slug))}"/>
   </url>`);
