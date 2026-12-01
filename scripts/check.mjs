@@ -148,5 +148,16 @@ for (const [rel, p] of pages) {
   if (!inSitemap.has(url)) errors.push(`sitemap: ${url} is missing`);
 }
 
+
+// Never publish per-assistant MCP or dashboard addresses (agents.agiduet.com/mcp/… or /o/…).
+const FORBIDDEN_AGENT_PATH = /agents\.agiduet\.com\/(?:mcp|o)(?:\/|$|\?|#)/i;
+for (const file of files) {
+  if (!/\.(html|xml|txt|js|css|json|webmanifest|svg|md)$/i.test(file)) continue;
+  const text = await readFile(file, 'utf8');
+  if (FORBIDDEN_AGENT_PATH.test(text)) {
+    errors.push(`/${relative(dist, file)}: must not contain agents.agiduet.com/mcp/ or /o/ addresses`);
+  }
+}
+
 if (errors.length) { console.error(errors.join('\n')); console.error(`✗ ${errors.length} problem(s)`); process.exit(1); }
 console.log(`✓ ${files.length} files, ${links} internal links checked, ${locs.length} sitemap URLs — no problems`);

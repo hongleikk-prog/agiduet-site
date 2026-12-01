@@ -19,12 +19,12 @@ agiduet.com 的分工、日常维护清单和出问题时的处理办法。这�
    - 打开 https://agiduet.com/ ，日期是今天，没有"今天的新闻还没有发布"的提示。
 3. **有带 `news-failed` 标签的 issue：** 按 issue 里写的原因改稿，推到**同一个分支**，会自动重新检查。合并成功后 issue 会自动关闭。
 4. **看 hi@agiduet.com：**
-   - 想试用节日问候的、谈合作的，转给站长；
+   - 问灵犀或节日问候的，可以指到 /lab/lingxi/；谈合作的，转给站长；
    - 网站或产品的问题，开 issue（见下文"开 issue 的格式"）。
 
 ## 每周
 
-- 打开这些页面，确认能正常显示：`/`、`/news/`、`/lab/`、`/lab/arrival/`、`/lab/ruinsoul/`、`/lab/wanli/`、`/contact/`，英文版 `/en/` 抽查两页。
+- 打开这些页面，确认能正常显示：`/`、`/news/`、`/lab/`、`/lab/lingxi/`、`/lab/arrival/`、`/lab/ruinsoul/`、`/lab/wanli/`、`/contact/`，英文版 `/en/` 抽查两页。
 - 打开两个游戏 `/play/wanli/` 和 `/play/ruinsoul/`，能进入就行。
 - 看 Actions 这一周有没有红的运行，有就开 issue。
 - 可选：看一眼 GoatCounter（agiduet.goatcounter.com）的访问量，给站长一句话汇报。

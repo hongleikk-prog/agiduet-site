@@ -20,9 +20,11 @@ export const social = {
 // Product links. Set a value to null to show "Coming soon" instead of a button.
 // The ruinsoul game is self-hosted at /play/ruinsoul/; no store buttons or download links.
 export const products = {
+  lingxi: {
+    site: 'https://agents.agiduet.com',
+  },
   arrival: {
     tool: 'https://arrival-helper.honglei-1990-4b0nb1.workers.dev',
-    order: 'https://arrival-helper.honglei-1990-4b0nb1.workers.dev/shop',
     xiaohongshu: social.xiaohongshu.url,
   },
   ruinsoul: {
