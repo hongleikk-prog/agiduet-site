@@ -69,7 +69,7 @@ Binary icons, OG images and product screenshots (`assets/bin/shots/*.webp.b64` â
 
 - Built from the game's private source repo, branch `web-build`: `npm run build:web` (Vite `--mode web`, base `/play/ruinsoul/`, `VITE_WEB_RELEASE=1`). The web release shows no real-money entry points (no top-up, lifetime card, first-purchase gift or restore purchases), no debug/pay-simulation panel, and no Capacitor-only features. Saves are local only (`localStorage`, key `lxxb_save`); no login or cloud save.
 - `public/play/ruinsoul/assets/game.js` and `game.css` are committed as-is. Config JSON, two small Capacitor web chunks and the WebP art (~35 MB) are one tar.gz split into `assets/bin/ruinsoul/part-NN.b64`; `scripts/decode-assets.mjs` extracts them into `public/play/ruinsoul/` (git-ignored) at the start of `npm run build`.
-- To update: run `npm run build:web` in xiuxian-mvp (or take the `ruinsoul-web` artifact from its `web-build` workflow), copy `dist-web/assets/game.{js,css}` here, and re-pack everything else from `dist-web/` (minus `index.html`) into the parts.
+- To update: run `npm run build:web` in the game's source repo (or take the `ruinsoul-web` artifact from its `web-build` workflow), copy `dist-web/assets/game.{js,css}` here, and re-pack everything else from `dist-web/` (minus `index.html`) into the parts.
 - `scripts/build.mjs` â†’ `playRuinsoulPage()` writes `dist/play/ruinsoul/index.html`. Like /play/wanli/ it uses `GAME_CSP` (only `style-src-attr 'unsafe-inline'` added, for runtime `style=""` attributes); scripts stay `'self'`. The game injects its UI-chrome CSS through a constructed stylesheet, so no `<style>` element is needed.
 
 ## Daily news homepage (2026-12)
