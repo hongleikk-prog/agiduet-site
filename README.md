@@ -39,7 +39,7 @@ npm run preview   # serves dist/ at http://localhost:4321
 ## URLs
 
 - `/` — the Chinese daily-news homepage; `/en/` is the English one. There is no automatic language redirect; `/zh/` is a redirect page to `/`. The switcher stores the chosen language in `localStorage` (`agiduet-lang`), which nothing reads yet.
-- Chinese pages at the root, English under `/en/`: news home, `news/`, `lab/` (+ `lab/arrival/`, `lab/ruinsoul/`, `lab/wanli/`), `contact/`. `/about/` and `/en/about/` (removed 2026-12) are redirect pages to `/` and `/en/`.
+- Chinese pages at the root, English under `/en/`: news home, `news/`, `lab/` (+ `lab/lingxi/`, `lab/arrival/`, `lab/ruinsoul/`, `lab/wanli/`), `contact/`. `/about/` and `/en/about/` (removed 2026-12) are redirect pages to `/` and `/en/`.
 - Every page has a title, meta description, canonical, Open Graph tags, `hreflang` alternates (+ `x-default` → zh), and an entry in `sitemap.xml`.
 
 ## Who maintains what
@@ -79,7 +79,7 @@ Binary icons, OG images and product screenshots (`assets/bin/shots/*.webp.b64` �
 ## Daily news homepage (2026-12)
 
 - `/` (Chinese UI) and `/en/` (English UI) show the latest valid `news/YYYY-MM-DD.json`; `/news/` and `/news/YYYY-MM-DD/` (plus `/en/news/…`) are the archive. Rendered at build time — no client-side news fetch, so the news pages need no extra script-src exceptions.
-- Products moved to `/lab/` (`/lab/arrival/`, `/lab/ruinsoul/`, `/lab/wanli/`; English under `/en/lab/`). Old `/zh/…` and `/en/<product>/` URLs are static redirect pages. Games stay at `/play/wanli/` and `/play/ruinsoul/`.
+- Products moved to `/lab/` (`/lab/lingxi/`, `/lab/arrival/`, `/lab/ruinsoul/`, `/lab/wanli/`; English under `/en/lab/`). Old `/zh/…` and `/en/<product>/` URLs are static redirect pages. Games stay at `/play/wanli/` and `/play/ruinsoul/`.
 - Format, rules and the submission flow: `news/README.md`. Validation: `scripts/news-lib.mjs` (build skips invalid files and keeps going; CI fails on them). News JSON must not contain personal or team names (see `PERSONAL_INFO_TERMS` in `scripts/news-lib.mjs`).
 - Workflows: `news-check.yml` (pull_request, read-only, runs main's `scripts/news-ci.mjs` against the PR file) → `news-merge.yml` (workflow_run, runs from main; re-verifies, squash-merges, dispatches `pages.yml`, or opens a `news-failed` issue). `pages.yml` also runs on a schedule (08:50 and 00:05 SGT).
 - Permissions come from the `permissions:` blocks in the workflow YAML, so no repo-settings change is needed. GitHub starts from the repo default (even if it is read-only) and then applies the YAML, which can add write scopes. Only `pull_request` runs from forks are forced to read-only. Per workflow:

@@ -12,7 +12,7 @@ import { loadNews, todaySGT, SECTION_IDS } from './news-lib.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
 const LANGS = ['zh', 'en'];
-const PRODUCT_KEYS = ['arrival', 'ruinsoul', 'wanli'];
+const PRODUCT_KEYS = ['lingxi', 'arrival', 'ruinsoul', 'wanli'];
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
 // ── helpers ────────────────────────────────────────────────
@@ -172,8 +172,9 @@ ${p.rowNote ? `
 }
 
 function productList(lang) {
+  const firstShotKey = PRODUCT_KEYS.find((k) => PRODUCT_SHOT[k]);
   return `<ul class="product-list">
-        ${PRODUCT_KEYS.map((k, i) => productRow(lang, k, { firstShot: i === 0 })).join('\n        ')}
+        ${PRODUCT_KEYS.map((k) => productRow(lang, k, { firstShot: k === firstShotKey })).join('\n        ')}
       </ul>`;
 }
 
@@ -191,12 +192,6 @@ function labPage(lang) {
   const body = `    <section class="intro wrap">
       <h1>${esc(h.h1)}</h1>
       ${h.lead.map((x) => `<p class="lead">${esc(x)}</p>`).join('\n      ')}
-    </section>
-    <section class="section wrap" aria-labelledby="building-h">
-      <h2 id="building-h">${esc(h.buildingTitle)}</h2>
-      <h3>${esc(h.greetings.name)} <span class="status status--dev">${esc(t.status.dev)}</span></h3>
-      ${h.greetings.text.map((x) => `<p>${esc(x)}</p>`).join('\n      ')}
-      <p class="muted">${esc(h.greetings.note).replace('{email}', `<a href="mailto:${site.email}">${site.email}</a>`)}</p>
     </section>
     <section class="section wrap wrap-wide" id="products" aria-labelledby="products-h" tabindex="-1">
       <h2 id="products-h">${h.productsTitle}</h2>
@@ -237,6 +232,37 @@ function breadcrumb(lang, name) {
 }
 
 const dl = (items, cls = 'spec') => `<dl class="${cls}">${items.map((i) => `<div><dt>${esc(i.k)}</dt><dd>${esc(i.v)}</dd></div>`).join('')}</dl>`;
+
+
+function lingxiPage(lang) {
+  const t = content[lang];
+  const p = t.products.lingxi;
+  const L = links.lingxi;
+  const cta = L.site ? extLink(L.site, p.ctaPrimary, t, 'btn btn-primary') : '';
+  const body = `${productHead(lang, 'lingxi', `        ${breadcrumb(lang, p.name)}
+        <h1>${esc(p.h1)} ${statusTag(lang, p)}</h1>
+        <p class="lead">${esc(p.lead)}</p>${cta ? `
+        <div class="actions">
+          ${cta}
+        </div>` : ''}`)}
+    <section class="section wrap" aria-labelledby="join-h">
+      <h2 id="join-h">${esc(p.joinTitle)}</h2>
+      <p>${esc(p.join)}</p>
+    </section>`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: p.name,
+    alternateName: lang === 'zh' ? content.en.products.lingxi.name : content.zh.products.lingxi.name,
+    description: p.description,
+    url: L.site || undefined,
+    applicationCategory: 'SocialNetworkingApplication',
+    inLanguage: t.htmlLang,
+    publisher: { '@type': 'Organization', name: site.name, url: site.url + '/' },
+    isAccessibleForFree: true,
+  };
+  return layout({ lang, key: 'lingxi', slug: p.slug, title: p.title, description: p.description, body, jsonLd });
+}
 
 function arrivalPage(lang) {
   const t = content[lang];
@@ -710,7 +736,7 @@ async function write(rel, data) {
   await writeFile(file, data);
 }
 
-const builders = { lab: labPage, arrival: arrivalPage, ruinsoul: ruinsoulPage, wanli: wanliPage, contact: contactPage };
+const builders = { lab: labPage, lingxi: lingxiPage, arrival: arrivalPage, ruinsoul: ruinsoulPage, wanli: wanliPage, contact: contactPage };
 
 async function main() {
   await rm(out, { recursive: true, force: true });
