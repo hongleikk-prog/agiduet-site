@@ -6,7 +6,7 @@ on:
   workflow_dispatch:          # also started by "News auto-merge" after it merges a news PR
   schedule:
     - cron: '50 0 * * *'      # 08:50 SGT — fallback if the morning deploy was missed
-    - cron: '5 16 * * *'      # 00:05 SGT — new day: homepage marks yesterday's news as not today
+    - cron: '5 16 * * *'      # 00:05 SGT — new day: /news/ marks yesterday's news as not today
 
 # Granted per job in YAML (works even if the repo default token is read-only).
 # The build job only reads; only the deploy job can publish.

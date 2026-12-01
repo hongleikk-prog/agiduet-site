@@ -41,8 +41,8 @@ async function fail(reason, pr) {
     pr ? `PR: ${pr.html_url}` : `Branch: \`${HEAD_BRANCH}\` (no open PR found)`,
     `Check run: ${RUN_URL}`,
     '',
-    '主页会继续显示最近一期成功的新闻。修正后向同一分支推送新提交即可重新检查。',
-    'The homepage keeps showing the latest successful edition. Push a fix to the same branch to re-run the check.',
+    '新闻页会继续显示最近一期成功的新闻。修正后向同一分支推送新提交即可重新检查。',
+    'The news page keeps showing the latest successful edition. Push a fix to the same branch to re-run the check.',
   ].join('\n');
   const url = await openIssue(title, body);
   if (pr) await gh('POST', `/repos/${REPO}/issues/${pr.number}/comments`, { body: `${reason}\n\nTracked in ${url}` }).catch(() => {});

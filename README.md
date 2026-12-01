@@ -38,8 +38,8 @@ npm run preview   # serves dist/ at http://localhost:4321
 
 ## URLs
 
-- `/` — the Chinese daily-news homepage; `/en/` is the English one. There is no automatic language redirect; `/zh/` is a redirect page to `/`. The switcher stores the chosen language in `localStorage` (`agiduet-lang`), which nothing reads yet.
-- Chinese pages at the root, English under `/en/`: news home, `news/`, `lab/` (+ `lab/arrival/`, `lab/ruinsoul/`, `lab/wanli/`), `contact/`. `/about/` and `/en/about/` (removed 2026-12) are redirect pages to `/` and `/en/`.
+- `/` — the Chinese homepage (what AgiDuet is for, what is being built, what already exists); `/en/` is the English one. There is no automatic language redirect; `/zh/` is a redirect page to `/`. The switcher stores the chosen language in `localStorage` (`agiduet-lang`), which nothing reads yet.
+- Chinese pages at the root, English under `/en/`: home, `news/` (latest edition + archive list), `lab/` (+ `lab/arrival/`, `lab/ruinsoul/`, `lab/wanli/`), `contact/`. `/about/` and `/en/about/` (removed 2026-12) are redirect pages to `/` and `/en/`.
 - Every page has a title, meta description, canonical, Open Graph tags, `hreflang` alternates (+ `x-default` → zh), and an entry in `sitemap.xml`.
 
 ## Notes
@@ -72,9 +72,9 @@ Binary icons, OG images and product screenshots (`assets/bin/shots/*.webp.b64` �
 - To update: run `npm run build:web` in the game's source repo (or take the `ruinsoul-web` artifact from its `web-build` workflow), copy `dist-web/assets/game.{js,css}` here, and re-pack everything else from `dist-web/` (minus `index.html`) into the parts.
 - `scripts/build.mjs` → `playRuinsoulPage()` writes `dist/play/ruinsoul/index.html`. Like /play/wanli/ it uses `GAME_CSP` (only `style-src-attr 'unsafe-inline'` added, for runtime `style=""` attributes); scripts stay `'self'`. The game injects its UI-chrome CSS through a constructed stylesheet, so no `<style>` element is needed.
 
-## Daily news homepage (2026-12)
+## Daily news (2026-12)
 
-- `/` (Chinese UI) and `/en/` (English UI) show the latest valid `news/YYYY-MM-DD.json`; `/news/` and `/news/YYYY-MM-DD/` (plus `/en/news/…`) are the archive. Rendered at build time — no client-side news fetch, so the news pages need no extra script-src exceptions.
+- `/news/` (Chinese UI) and `/en/news/` (English UI) show the latest valid `news/YYYY-MM-DD.json`, with the list of past editions below it; `/news/YYYY-MM-DD/` (plus `/en/news/…`) are the past editions. Until 2026-12-01 the news was the homepage; `/` is now the AgiDuet homepage and links to `/news/`. Rendered at build time — no client-side news fetch, so the news pages need no extra script-src exceptions.
 - Products moved to `/lab/` (`/lab/arrival/`, `/lab/ruinsoul/`, `/lab/wanli/`; English under `/en/lab/`). Old `/zh/…` and `/en/<product>/` URLs are static redirect pages. Games stay at `/play/wanli/` and `/play/ruinsoul/`.
 - Format, rules and the submission flow: `news/README.md`. Validation: `scripts/news-lib.mjs` (build skips invalid files and keeps going; CI fails on them). News JSON must not contain personal or team names (see `PERSONAL_INFO_TERMS` in `scripts/news-lib.mjs`).
 - Workflows: `news-check.yml` (pull_request, read-only, runs main's `scripts/news-ci.mjs` against the PR file) → `news-merge.yml` (workflow_run, runs from main; re-verifies, squash-merges, dispatches `pages.yml`, or opens a `news-failed` issue). `pages.yml` also runs on a schedule (08:50 and 00:05 SGT).
