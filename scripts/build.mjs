@@ -62,7 +62,7 @@ function statusTag(lang, p) {
 
 // Page registry: key → slug
 const PAGES = [
-  { key: 'home', slug: '' }, // what AgiDuet is for (daily news is at /news/)
+  { key: 'home', slug: '' }, // daily news
   { key: 'lab', slug: 'lab' },
   ...PRODUCT_KEYS.map((k) => ({ key: k, slug: content.zh.products[k].slug })),
   { key: 'contact', slug: 'contact' },
@@ -75,11 +75,10 @@ function layout({ lang, key, slug, title, description, body, ogImage, jsonLd }) 
   const url = abs(pagePath(lang, slug));
   const og = abs(`/og/${ogImage || 'home'}-${lang}.png`);
 
-  // One short nav everywhere. Product pages mark "lab" as current; news day
-  // pages mark "news".
+  // One short nav everywhere. Product pages mark "lab" as current.
   const navItems = [
-    { key: 'home', href: pagePath(lang), label: t.nav.home },
-    { key: 'news', href: pagePath(lang, 'news'), label: t.nav.news },
+    { key: 'home', href: pagePath(lang), label: t.nav.news },
+    { key: 'archive', href: pagePath(lang, 'news'), label: t.nav.archive },
     { key: 'lab', href: pagePath(lang, 'lab'), label: t.nav.lab },
     { key: 'contact', href: pagePath(lang, 'contact'), label: t.nav.contact },
   ];
@@ -139,8 +138,8 @@ ${body}
     <div class="wrap">
       <p class="footer-line"><span>AgiDuet</span> <a href="mailto:${site.email}">${site.email}</a></p>
       <ul class="footer-links">
-        <li><a href="${pagePath(lang)}">${t.nav.home}</a></li>
-        <li><a href="${pagePath(lang, 'news')}">${t.nav.news}</a></li>
+        <li><a href="${pagePath(lang)}">${t.nav.news}</a></li>
+        <li><a href="${pagePath(lang, 'news')}">${t.nav.archive}</a></li>
         <li><a href="${pagePath(lang, 'lab')}">${t.nav.lab}</a></li>
         <li><a href="${pagePath(lang, 'contact')}">${t.nav.contact}</a></li>
         <li><a href="${pagePath(other, slug)}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" data-lang="${other}">${content[other].langName}</a></li>
@@ -187,13 +186,20 @@ function contactLine(lang) {
 
 function labPage(lang) {
   const t = content[lang];
-  const h = t.lab;
+  const h = t.home;
   const log = t.changelog || [];
   const body = `    <section class="intro wrap">
       <h1>${esc(h.h1)}</h1>
-      <p class="lead">${esc(h.lead)}</p>
+      ${h.lead.map((x) => `<p class="lead">${esc(x)}</p>`).join('\n      ')}
     </section>
-    <section class="section wrap wrap-wide" id="products" aria-label="${esc(h.h1)}" tabindex="-1">
+    <section class="section wrap" aria-labelledby="building-h">
+      <h2 id="building-h">${esc(h.buildingTitle)}</h2>
+      <h3>${esc(h.greetings.name)} <span class="status status--dev">${esc(t.status.dev)}</span></h3>
+      ${h.greetings.text.map((x) => `<p>${esc(x)}</p>`).join('\n      ')}
+      <p class="muted">${esc(h.greetings.note).replace('{email}', `<a href="mailto:${site.email}">${site.email}</a>`)}</p>
+    </section>
+    <section class="section wrap wrap-wide" id="products" aria-labelledby="products-h" tabindex="-1">
+      <h2 id="products-h">${h.productsTitle}</h2>
       ${productList(lang)}
     </section>${log.length ? `
     <section class="section wrap" aria-labelledby="log-h">
@@ -211,45 +217,7 @@ function labPage(lang) {
       { '@type': 'Organization', name: site.name, url: site.url + '/', logo: abs('/logo.svg'), email: site.email, sameAs: [social.xiaohongshu.url] },
     ],
   };
-  return layout({ lang, key: 'lab', slug: 'lab', title: h.title, description: h.description, body, jsonLd, ogImage: 'home' });
-}
-
-// Home: what AgiDuet is for, what is being built, what already exists.
-// Only facts and plain intent; no feature lists for things that don't exist yet.
-function homePage(lang) {
-  const t = content[lang];
-  const h = t.home;
-  const latest = NEWS_DAYS[0];
-  const arrival = t.products.arrival;
-  const body = `    <section class="intro wrap">
-      <h1>${esc(h.h1)}</h1>
-      ${h.lead.map((x) => `<p class="lead">${esc(x)}</p>`).join('\n      ')}
-    </section>
-    <section class="section wrap" aria-labelledby="building-h">
-      <h2 id="building-h">${esc(h.buildingTitle)}</h2>
-      <h3>${esc(h.greetings.name)} <span class="status status--dev">${esc(t.status.dev)}</span></h3>
-      ${h.greetings.text.map((x) => `<p>${esc(x)}</p>`).join('\n      ')}
-      <p class="muted">${esc(h.greetings.note).replace('{email}', `<a href="mailto:${site.email}">${site.email}</a>`)}</p>
-    </section>
-    <section class="section wrap" aria-labelledby="done-h">
-      <h2 id="done-h">${esc(h.doneTitle)}</h2>
-      <h3><a href="${pagePath(lang, arrival.slug)}">${esc(arrival.name)}</a></h3>
-      <p>${esc(h.arrivalText)}</p>
-      <p><a class="text-link" href="${pagePath(lang, arrival.slug)}">${t.more}${icons.arrow}</a></p>
-    </section>
-    <section class="section section-end wrap" aria-labelledby="also-h">
-      <h2 id="also-h">${esc(h.alsoTitle)}</h2>
-      <p>${esc(h.gamesText)} <a href="${pagePath(lang, 'lab')}">${esc(h.gamesLink)}</a></p>
-      <p>${esc(latest ? fill(h.newsText, { date: latest.date }) : h.newsTextEmpty)} <a href="${pagePath(lang, 'news')}">${esc(h.newsLink)}</a></p>
-    </section>`;
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      { '@type': 'Organization', name: site.name, url: site.url + '/', logo: abs('/logo.svg'), email: site.email, sameAs: [social.xiaohongshu.url] },
-      { '@type': 'WebSite', name: site.name, url: abs(pagePath(lang)), inLanguage: t.htmlLang },
-    ],
-  };
-  return layout({ lang, key: 'home', slug: '', title: h.title, description: h.description, body, jsonLd, ogImage: 'home' });
+  return layout({ lang, key: 'lab', slug: 'lab', title: t.lab.title, description: h.description, body, jsonLd, ogImage: 'home' });
 }
 
 // Product page header: text on the left, one real screenshot on the right
@@ -489,7 +457,7 @@ function dateLine(lang, day) {
   return `<p class="news-date"><time datetime="${day.date}">${esc(fill(n.dateLabel, { date: day.date, weekday: weekday(lang, day.date) }))}</time> · ${esc(fill(n.updated, { time: up.slice(11, 16) }))}</p>`;
 }
 
-function newsPage(lang, days, today) {
+function newsHomePage(lang, days, today) {
   const t = content[lang];
   const n = t.news;
   const latest = days[0];
@@ -502,51 +470,67 @@ function newsPage(lang, days, today) {
   } else {
     const stale = latest.date !== today;
     main = `    <section class="intro wrap news-head">
+      <p class="mission"><span>${esc(t.home.h1)}</span> <a href="${pagePath(lang, 'lab')}">${esc(t.home.missionLink)}${icons.arrow}</a></p>
       <h1>${n.h1}</h1>
       ${dateLine(lang, latest)}${stale ? `
       <p class="news-stale" role="status">${esc(fill(n.stale, { date: latest.date }))}</p>` : ''}
-      <p class="news-links"><a href="#archive-h">${n.archive}${icons.arrow}</a></p>
+      <p class="news-links"><a href="${pagePath(lang, 'news')}">${n.archive}${icons.arrow}</a></p>
     </section>
 ${newsSections(lang, latest)}`;
   }
-  const past = days.slice(1);
   const body = `${main}
-    <section class="section wrap">
+    <section class="section section-end wrap">
       <p class="muted">${n.note}</p>
-    </section>
-    <section class="section section-end wrap" aria-labelledby="archive-h">
-      <h2 id="archive-h" tabindex="-1">${n.archiveH1}</h2>
-      ${past.length ? `<ul class="archive-list">
-        ${past.map((d) => `<li><a href="${pagePath(lang, `news/${d.date}`)}"><time datetime="${d.date}">${d.date}</time></a> <span class="muted">${esc(weekday(lang, d.date))}</span></li>`).join('\n        ')}
-      </ul>` : `<p class="muted">${n.archiveEmpty}</p>`}
     </section>`;
-  return layout({ lang, key: 'news', slug: 'news', title: n.title, description: n.description, body, ogImage: 'news' });
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'Organization', name: site.name, url: site.url + '/', logo: abs('/logo.svg'), email: site.email, sameAs: [social.xiaohongshu.url] },
+      { '@type': 'WebSite', name: site.name, url: abs(pagePath(lang)), inLanguage: t.htmlLang },
+    ],
+  };
+  return layout({ lang, key: 'home', slug: '', title: n.title, description: n.description, body, jsonLd, ogImage: 'news' });
 }
 
 function newsDayPage(lang, day) {
   const t = content[lang];
   const n = t.news;
   const body = `    <section class="intro wrap news-head">
-      <nav class="crumbs" aria-label="${lang === 'zh' ? '面包屑' : 'Breadcrumb'}"><ol><li><a href="${pagePath(lang, 'news')}">${n.h1}</a></li><li aria-current="page">${day.date}</li></ol></nav>
+      <nav class="crumbs" aria-label="${lang === 'zh' ? '面包屑' : 'Breadcrumb'}"><ol><li><a href="${pagePath(lang)}">${n.h1}</a></li><li><a href="${pagePath(lang, 'news')}">${n.archive}</a></li><li aria-current="page">${day.date}</li></ol></nav>
       <h1>${esc(fill(n.dayTitle, { date: day.date }).replace(/ — AgiDuet$/, ''))}</h1>
       ${dateLine(lang, day)}
     </section>
 ${newsSections(lang, day)}
     <section class="section section-end wrap">
       <p class="muted">${n.note}</p>
-      <p><a href="${pagePath(lang, 'news')}">${n.back}${icons.arrow}</a></p>
+      <p><a href="${pagePath(lang)}">${n.back}${icons.arrow}</a></p>
     </section>`;
-  return layout({ lang, key: 'news', slug: `news/${day.date}`, title: fill(n.dayTitle, { date: day.date }), description: fill(n.dayDescription, { date: day.date }), body, ogImage: 'news' });
+  return layout({ lang, key: 'archive', slug: `news/${day.date}`, title: fill(n.dayTitle, { date: day.date }), description: fill(n.dayDescription, { date: day.date }), body, ogImage: 'news' });
 }
 
-// Old URLs → static redirect pages, so nothing 404s.
+function newsArchivePage(lang, days) {
+  const t = content[lang];
+  const n = t.news;
+  const body = `    <section class="intro wrap">
+      <h1>${n.archiveH1}</h1>
+    </section>
+    <section class="section wrap">
+      ${days.length ? `<ul class="archive-list">
+        ${days.map((d) => `<li><a href="${pagePath(lang, `news/${d.date}`)}"><time datetime="${d.date}">${d.date}</time></a> <span class="muted">${esc(weekday(lang, d.date))}</span></li>`).join('\n        ')}
+      </ul>` : `<p class="muted">${n.archiveEmpty}</p>`}
+      <p><a href="${pagePath(lang)}">${n.back}${icons.arrow}</a></p>
+    </section>`;
+  return layout({ lang, key: 'archive', slug: 'news', title: n.archiveTitle, description: n.archiveDescription, body, ogImage: 'news' });
+}
+
+// Old URLs (before the news homepage) → static redirect pages, so nothing 404s.
 const REDIRECTS = {
   '/zh/': '/',
   '/zh/arrival/': '/lab/arrival/',
   '/zh/ruinsoul/': '/lab/ruinsoul/',
   '/zh/wanli/': '/lab/wanli/',
   '/zh/about/': '/',
-  // The about page was removed (2026-12): send old links to the homepage.
+  // The about page was removed (2026-12): send old links to the news homepage.
   '/about/': '/',
   '/en/about/': '/en/',
   '/zh/contact/': '/contact/',
@@ -727,7 +711,7 @@ async function write(rel, data) {
   await writeFile(file, data);
 }
 
-const builders = { home: homePage, lab: labPage, arrival: arrivalPage, ruinsoul: ruinsoulPage, wanli: wanliPage, contact: contactPage };
+const builders = { lab: labPage, arrival: arrivalPage, ruinsoul: ruinsoulPage, wanli: wanliPage, contact: contactPage };
 
 async function main() {
   await rm(out, { recursive: true, force: true });
@@ -752,9 +736,10 @@ async function main() {
   await write('play/ruinsoul/index.html', playRuinsoulPage());
   for (const lang of LANGS) {
     for (const p of PAGES) {
-      await write(fileFor(pagePath(lang, p.slug)), builders[p.key](lang));
+      const html = p.key === 'home' ? newsHomePage(lang, days, today) : builders[p.key](lang);
+      await write(fileFor(pagePath(lang, p.slug)), html);
     }
-    await write(fileFor(pagePath(lang, 'news')), newsPage(lang, days, today));
+    await write(fileFor(pagePath(lang, 'news')), newsArchivePage(lang, days));
     for (const d of days) await write(fileFor(pagePath(lang, `news/${d.date}`)), newsDayPage(lang, d));
   }
   for (const [from, to] of Object.entries(REDIRECTS)) await write(fileFor(from), redirectPage(from, to));

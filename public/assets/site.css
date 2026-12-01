@@ -232,3 +232,8 @@ h1 .status { font-size: .8rem; vertical-align: .55em; }
 .archive-list { list-style: none; padding: 0; margin: 0 0 1.5em; border-top: 1px solid var(--line); }
 .archive-list li { padding: 8px 0; border-bottom: 1px solid var(--line); display: flex; gap: 14px; align-items: baseline; }
 .archive-list time { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* one line on the news homepage: what AgiDuet is for */
+.mission { font-size: .95rem; color: var(--ink-2); margin-bottom: 1.2em; }
+.mission a { display: inline-flex; align-items: center; gap: .3em; text-decoration: none; margin-left: .4em; white-space: nowrap; }
+.mission a:hover { text-decoration: underline; }
