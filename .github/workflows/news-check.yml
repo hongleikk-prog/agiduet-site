@@ -2,11 +2,17 @@ name: News check
 
 # Validates a daily-news PR (branch news/YYYY-MM-DD → main).
 # Read-only token. The checking script is always taken from main ("trusted/");
-# the PR checkout ("pr/") is only read as data, never executed.
+# the PR checkout ("pr/") is only read as data, never executed. Note that this
+# YAML itself comes from the PR (pull_request event); what keeps a PR from
+# changing it is news-merge.mjs, which only merges PRs that touch exactly one
+# news/YYYY-MM-DD.json file.
+# Third-party actions are pinned to a full commit SHA (tag in the comment).
+# `edited` is not a trigger: a title change only produced a warning, and a second
+# run for the same commit could race the first one's merge.
 on:
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened, edited]
+    types: [opened, synchronize, reopened]
 
 # Read-only on purpose: this job looks at a PR. Writing happens only in news-merge.yml.
 permissions:
@@ -24,18 +30,18 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Check out trusted scripts (main)
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: main
           path: trusted
           persist-credentials: false
       - name: Check out PR (data only)
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           path: pr
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
       - name: Validate news file and links
