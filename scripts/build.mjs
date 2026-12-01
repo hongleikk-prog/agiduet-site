@@ -43,7 +43,6 @@ function extLink(href, label, t, cls = '', icon = icons.external) {
 // Phone screenshots, 390-px viewport rendered at 2x then scaled to 600 px wide.
 const SHOTS = {
   arrivalTool: { src: '/assets/shots/arrival-tool.webp', w: 600, h: 1000 },
-  arrivalShop: { src: '/assets/shots/arrival-shop.webp', w: 600, h: 1298 },
   wanliTitle: { src: '/assets/shots/wanli-title.webp', w: 600, h: 1298 },
   wanliStory: { src: '/assets/shots/wanli-story.webp', w: 600, h: 1298 },
   wanliKb: { src: '/assets/shots/wanli-kb.webp', w: 600, h: 1298 },
@@ -70,28 +69,23 @@ const PAGES = [
 ];
 
 // ── layout ─────────────────────────────────────────────────
-function layout({ lang, key, slug, title, description, body, ogImage, jsonLd, navMode = 'site' }) {
+function layout({ lang, key, slug, title, description, body, ogImage, jsonLd }) {
   const t = content[lang];
   const other = lang === 'zh' ? 'en' : 'zh';
   const url = abs(pagePath(lang, slug));
   const og = abs(`/og/${ogImage || 'home'}-${lang}.png`);
 
-  // News pages keep the header minimal (the lab is linked once, quietly, in the
-  // footer). Lab and contact pages get the full nav.
-  const navItems = navMode === 'news'
-    ? [
-        { key: 'home', href: pagePath(lang), label: t.nav.news },
-        { key: 'archive', href: pagePath(lang, 'news'), label: t.nav.archive },
-      ]
-    : [
-        { key: 'home', href: pagePath(lang), label: t.nav.news },
-        { key: 'lab', href: pagePath(lang, 'lab'), label: t.nav.lab },
-        ...PRODUCT_KEYS.map((k) => ({ key: k, href: pagePath(lang, t.products[k].slug), label: t.products[k].short })),
-        { key: 'contact', href: pagePath(lang, 'contact'), label: t.nav.contact },
-      ];
+  // One short nav everywhere. Product pages mark "lab" as current.
+  const navItems = [
+    { key: 'home', href: pagePath(lang), label: t.nav.news },
+    { key: 'archive', href: pagePath(lang, 'news'), label: t.nav.archive },
+    { key: 'lab', href: pagePath(lang, 'lab'), label: t.nav.lab },
+    { key: 'contact', href: pagePath(lang, 'contact'), label: t.nav.contact },
+  ];
+  const current = PRODUCT_KEYS.includes(key) ? 'lab' : key;
 
   const nav = navItems
-    .map((n) => `<li><a href="${n.href}"${n.key === key ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`)
+    .map((n) => `<li><a href="${n.href}"${n.key === current ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`)
     .join('');
 
   const alternates = LANGS.map(
@@ -170,7 +164,8 @@ function productRow(lang, k, { firstShot = false } = {}) {
           <div class="product-text">
             <h3><a href="${href}">${esc(p.name)}</a> ${statusTag(lang, p)}</h3>
             <p>${esc(p.row)}</p>
-            <p class="muted">${esc(p.rowNote)}</p>
+${p.rowNote ? `
+            <p class="muted">${esc(p.rowNote)}</p>` : ''}
             <p><a class="text-link" href="${href}">${t.more}${icons.arrow}</a></p>
           </div>
         </li>`;
@@ -195,7 +190,13 @@ function labPage(lang) {
   const log = t.changelog || [];
   const body = `    <section class="intro wrap">
       <h1>${esc(h.h1)}</h1>
-      <p class="lead">${esc(h.lead)}</p>
+      ${h.lead.map((x) => `<p class="lead">${esc(x)}</p>`).join('\n      ')}
+    </section>
+    <section class="section wrap" aria-labelledby="building-h">
+      <h2 id="building-h">${esc(h.buildingTitle)}</h2>
+      <h3>${esc(h.greetings.name)} <span class="status status--dev">${esc(t.status.dev)}</span></h3>
+      ${h.greetings.text.map((x) => `<p>${esc(x)}</p>`).join('\n      ')}
+      <p class="muted">${esc(h.greetings.note).replace('{email}', `<a href="mailto:${site.email}">${site.email}</a>`)}</p>
     </section>
     <section class="section wrap wrap-wide" id="products" aria-labelledby="products-h" tabindex="-1">
       <h2 id="products-h">${h.productsTitle}</h2>
@@ -270,19 +271,11 @@ function arrivalPage(lang) {
       <h2 id="options-h">${p.optionsTitle}</h2>
       ${dl(p.options)}
     </section>
-    <section class="section wrap wrap-wide" aria-labelledby="steps-h">
-      <div class="split">
-        <div>
-          <h2 id="steps-h">${p.stepsTitle}</h2>
-          <ol class="plain-steps">
-            ${p.steps.map((s) => `<li>${esc(s)}</li>`).join('\n            ')}
-          </ol>
-        </div>
-        <figure class="split-shot">
-          ${shotImg('arrivalShop', p.shopShotAlt)}
-          <figcaption>${esc(p.shopCaption)}</figcaption>
-        </figure>
-      </div>
+    <section class="section wrap" aria-labelledby="steps-h">
+      <h2 id="steps-h">${p.stepsTitle}</h2>
+      <ol class="plain-steps">
+        ${p.steps.map((s) => `<li>${esc(s)}</li>`).join('\n        ')}
+      </ol>
     </section>
     <section class="section wrap" aria-labelledby="visa-h">
       <h2 id="visa-h">${p.visaTitle}</h2>
@@ -477,6 +470,7 @@ function newsHomePage(lang, days, today) {
   } else {
     const stale = latest.date !== today;
     main = `    <section class="intro wrap news-head">
+      <p class="mission"><span>${esc(t.home.h1)}</span> <a href="${pagePath(lang, 'lab')}">${esc(t.home.missionLink)}${icons.arrow}</a></p>
       <h1>${n.h1}</h1>
       ${dateLine(lang, latest)}${stale ? `
       <p class="news-stale" role="status">${esc(fill(n.stale, { date: latest.date }))}</p>` : ''}
@@ -495,7 +489,7 @@ ${newsSections(lang, latest)}`;
       { '@type': 'WebSite', name: site.name, url: abs(pagePath(lang)), inLanguage: t.htmlLang },
     ],
   };
-  return layout({ lang, key: 'home', slug: '', title: n.title, description: n.description, body, jsonLd, ogImage: 'news', navMode: 'news' });
+  return layout({ lang, key: 'home', slug: '', title: n.title, description: n.description, body, jsonLd, ogImage: 'news' });
 }
 
 function newsDayPage(lang, day) {
@@ -511,7 +505,7 @@ ${newsSections(lang, day)}
       <p class="muted">${n.note}</p>
       <p><a href="${pagePath(lang)}">${n.back}${icons.arrow}</a></p>
     </section>`;
-  return layout({ lang, key: 'archive', slug: `news/${day.date}`, title: fill(n.dayTitle, { date: day.date }), description: fill(n.dayDescription, { date: day.date }), body, ogImage: 'news', navMode: 'news' });
+  return layout({ lang, key: 'archive', slug: `news/${day.date}`, title: fill(n.dayTitle, { date: day.date }), description: fill(n.dayDescription, { date: day.date }), body, ogImage: 'news' });
 }
 
 function newsArchivePage(lang, days) {
@@ -526,7 +520,7 @@ function newsArchivePage(lang, days) {
       </ul>` : `<p class="muted">${n.archiveEmpty}</p>`}
       <p><a href="${pagePath(lang)}">${n.back}${icons.arrow}</a></p>
     </section>`;
-  return layout({ lang, key: 'archive', slug: 'news', title: n.archiveTitle, description: n.archiveDescription, body, ogImage: 'news', navMode: 'news' });
+  return layout({ lang, key: 'archive', slug: 'news', title: n.archiveTitle, description: n.archiveDescription, body, ogImage: 'news' });
 }
 
 // Old URLs (before the news homepage) → static redirect pages, so nothing 404s.
