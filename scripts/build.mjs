@@ -36,7 +36,7 @@ const securityMetas = `  <meta http-equiv="Content-Security-Policy" content="${C
 
 
 function extLink(href, label, t, cls = '', icon = icons.external) {
-  return `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${label}${icon}<span class="sr-only"> ${t.external}</span></a>`;
+  return `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}${icon}<span class="sr-only"> ${t.external}</span></a>`;
 }
 
 // Real product screenshots (decoded from assets/bin/shots at build time).
@@ -243,8 +243,7 @@ function arrivalPage(lang) {
   const p = t.products.arrival;
   const L = links.arrival;
   const btns = [
-    L.order && extLink(L.order, p.ctaPrimary, t, 'btn btn-primary'),
-    L.tool && extLink(L.tool, p.ctaSecondary, t, 'btn'),
+    L.tool && extLink(L.tool, p.ctaPrimary, t, 'btn btn-primary'),
     L.xiaohongshu && extLink(L.xiaohongshu, p.ctaXhs, t, 'btn'),
   ].filter(Boolean).join('\n          ');
 

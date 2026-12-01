@@ -22,7 +22,6 @@ export const social = {
 export const products = {
   arrival: {
     tool: 'https://arrival-helper.honglei-1990-4b0nb1.workers.dev',
-    order: 'https://arrival-helper.honglei-1990-4b0nb1.workers.dev/shop',
     xiaohongshu: social.xiaohongshu.url,
   },
   ruinsoul: {
