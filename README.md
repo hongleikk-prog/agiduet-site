@@ -28,7 +28,7 @@ npm run preview   # serves dist/ at http://localhost:4321
 
 | File | What to edit |
 |---|---|
-| `src/config.mjs` | **All external links** (tool, order page, Xiaohongshu, web game play link) and the contact email. The Ruinsoul page links only to the self-hosted web build at `/play/ruinsoul/` — no store or download links. |
+| `src/config.mjs` | **All external links** (tool, Xiaohongshu, web game play link) and the contact email. The Ruinsoul page links only to the self-hosted web build at `/play/ruinsoul/` — no store or download links. |
 | `src/content.mjs` | All page copy, Chinese and English. |
 | `src/art.mjs` | Logo, favicon and two small line icons (inline SVG). No illustrations. |
 | `public/assets/site.css` | Styles (light + dark mode). |
