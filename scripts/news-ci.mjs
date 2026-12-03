@@ -4,6 +4,7 @@
 //   • head branch is news/YYYY-MM-DD (same date), base is main
 //   • the file passes news-lib validation (schema, https, lengths, no HTML,
 //     date field == file name, exactly ai/world/sg × 3, no china section,
+//     title_en + summary_en present, non-empty and English (no Chinese),
 //     no personal or team names)
 //   • the date is not in the future and at most 7 days old (SGT)
 //   • no source link is dead: 404/410 (after HEAD and GET) or DNS failure

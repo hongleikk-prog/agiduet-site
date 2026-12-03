@@ -8,6 +8,8 @@
         {
           "title": "亚马逊发布开放权重模型Ergo，主打编程与智能体",
           "summary": "亚马逊推出可自行部署的开放权重模型Ergo，称其在多项编程与智能体基准上居美国开放模型前列。",
+          "title_en": "Amazon releases Ergo, an open-weights model built for coding and agents",
+          "summary_en": "Amazon launched Ergo, a self-hostable open-weights model it says ranks among the leading US open models on several coding and agent benchmarks.",
           "source_name": "About Amazon",
           "source_url": "https://www.aboutamazon.com/amazon-ergo",
           "published_at": "2026-12-01T00:00:00-08:00"
@@ -15,6 +17,8 @@
         {
           "title": "英伟达与Cerebras合作加速AI智能体推理",
           "summary": "双方让英伟达GB300与Cerebras芯片分工处理输入与生成，服务年内上线Cerebras云，其股价当日涨约17%。",
+          "title_en": "Nvidia and Cerebras team up to speed up AI agent inference",
+          "summary_en": "The partners will split prefill and generation between Nvidia GB300 and Cerebras chips. The service is due on Cerebras Cloud this year; Cerebras shares rose about 17% that day.",
           "source_name": "CNBC",
           "source_url": "https://www.cnbc.com/2026/12/01/cerebras-stock-nvidia-partnership.html",
           "published_at": "2026-12-01T13:23:00-05:00"
@@ -22,6 +26,8 @@
         {
           "title": "加拿大政府网络遭AI辅助黑客入侵",
           "summary": "加拿大政府称近几周发现借助AI工具的未授权访问，部分公共网页可能临时下线以修补漏洞。",
+          "title_en": "Canadian government networks hit by AI-assisted hacking",
+          "summary_en": "Canada said it has detected unauthorised access aided by AI tools in recent weeks, and some public webpages may go offline temporarily while fixes are applied.",
           "source_name": "Reuters",
           "source_url": "https://www.reuters.com/5f374b32b07b/world/canada-detects-unauthorized-network-activity-linked-ai-enabled-actors-2026-12-01/",
           "published_at": "2026-12-01T01:36:00Z"
@@ -34,6 +40,8 @@
         {
           "title": "霍尔木兹航运遇袭推高油价，美元续涨",
           "summary": "受霍尔木兹海峡航运遇袭和需求回暖影响，油价单日涨近5%，美元指数升至近21个月高位。",
+          "title_en": "Hormuz shipping attacks lift oil prices as the dollar extends gains",
+          "summary_en": "After attacks on shipping in the Strait of Hormuz and a pickup in demand, oil jumped nearly 5% in a day and the dollar index hit a nearly 21-month high.",
           "source_name": "Reuters",
           "source_url": "https://www.reuters.com/5f374b32b07b/world/africa/dollar-hovers-near-20-month-high-ahead-us-labour-data-2026-12-01/",
           "published_at": "2026-12-01T01:19:00Z"
@@ -41,6 +49,8 @@
         {
           "title": "俄军空袭基辅，英国大使官邸受损",
           "summary": "俄罗斯对乌克兰发动新一轮袭击，弹片击中英国驻基辅大使官邸，造成轻微损坏，无人受伤。",
+          "title_en": "Russian strike on Kyiv damages the British ambassador's residence",
+          "summary_en": "In a new wave of Russian attacks on Ukraine, shrapnel hit the British ambassador's residence in Kyiv, causing minor damage and no injuries.",
           "source_name": "Reuters",
           "source_url": "https://www.reuters.com/3fec1b0a85a0/world/russian-attack-damages-uk-ambassadors-residence-kyiv-no-injuries-2026-12-01/",
           "published_at": "2026-12-01T12:40:00Z"
@@ -48,6 +58,8 @@
         {
           "title": "北约秘书长称俄罗斯对联盟的攻势不会得逞",
           "summary": "吕特在北约外长会前表示，俄方破坏、网络攻击等挑衅增多，但联盟更强大并在持续应对。",
+          "title_en": "NATO secretary general says Russia's campaign against the alliance will fail",
+          "summary_en": "Before a NATO foreign ministers' meeting, Mark Rutte said Russian sabotage, cyberattacks and other provocations are rising, but the alliance is stronger and continues to respond.",
           "source_name": "Reuters",
           "source_url": "https://www.reuters.com/3fec1b0a85a0/world/rutte-says-desperate-russias-aggression-against-nato-will-not-succeed-2026-12-01/",
           "published_at": "2026-12-01T12:53:00Z"
@@ -60,6 +72,8 @@
         {
           "title": "大型组屋购买与改建门槛提高",
           "summary": "建屋局自12月1日起规定，新改建的114平方米以上大型组屋须至少五名有亲属关系的屋主或住户。",
+          "title_en": "Eligibility tightened for buying and converting jumbo HDB flats",
+          "summary_en": "From 1 December, HDB requires newly converted jumbo flats larger than 114 square metres to have at least five related owners or occupants.",
           "source_name": "CNA",
           "source_url": "https://www.channelnewsasia.com/singapore/jumbo-flat-eligibility-household-size-requirement-hdb-6593106",
           "published_at": "2026-11-30T23:59:00+08:00"
@@ -67,6 +81,8 @@
         {
           "title": "人力部调查已关闭的Crystal Jade中央厨房涉嫌欠薪",
           "summary": "人力部自10月起调查该公司可能的薪资违规，34名前员工曾提出索赔，部分已转交雇佣索赔庭。",
+          "title_en": "MOM investigates closed Crystal Jade central kitchen over alleged unpaid wages",
+          "summary_en": "The Ministry of Manpower has been investigating possible pay breaches since October. Thirty-four former staff filed claims, some of which have gone to the Employment Claims Tribunals.",
           "source_name": "CNA",
           "source_url": "https://www.channelnewsasia.com/singapore/crystal-jade-kitchen-shut-mom-investigation-6595161",
           "published_at": "2026-12-01T12:57:00+08:00"
@@ -74,6 +90,8 @@
         {
           "title": "美方希望新加坡为可信AI数据中心立标准",
           "summary": "美国副国务卿赫尔伯格称赞新加坡配合新的AI芯片出口管制，希望其为可信AI数据中心树立标准。",
+          "title_en": "US wants Singapore to set standards for trusted AI data centres",
+          "summary_en": "The US deputy secretary of state praised Singapore's cooperation with new AI-chip export controls and said he hopes it will set a standard for trusted AI data centres.",
           "source_name": "CNA",
           "source_url": "https://www.channelnewsasia.com/world/us-singapore-ai-data-centre-standard-6595496",
           "published_at": "2026-12-01T16:54:00+08:00"

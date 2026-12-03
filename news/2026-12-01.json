@@ -8,6 +8,8 @@
         {
           "title": "Anthropic推迟下一代前沿模型预训练至明年1月",
           "summary": "公司表示推迟至少六周，用于加强对齐研究和模型权重安全，并呼吁立法放缓前沿AI发展。",
+          "title_en": "Anthropic delays next-generation frontier model pretraining until January",
+          "summary_en": "The company said it is delaying pretraining by at least six weeks to strengthen alignment research and model-weight security, and called for legislation to slow frontier AI development.",
           "source_name": "CNBC",
           "source_url": "https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html",
           "published_at": "2026-11-30T10:32:00-05:00"
@@ -15,6 +17,8 @@
         {
           "title": "英国首相警告AI能力或超出人类监管能力",
           "summary": "英国首相表示，人工智能进步速度可能快于人类监督和控制它的能力。",
+          "title_en": "UK prime minister warns AI capabilities could outpace human control",
+          "summary_en": "The UK prime minister said artificial intelligence may be advancing faster than humans can oversee and control it.",
           "source_name": "Reuters",
           "source_url": "https://www.reuters.com/5f374b32b07b/technology/uk-pm-cites-warning-ai-capabilities-could-outpace-human-control-2026-11-30/",
           "published_at": "2026-11-30T14:53:00Z"
@@ -22,6 +26,8 @@
         {
           "title": "英伟达扩大出口管制合规计划",
           "summary": "英伟达要求部分海外算力云服务商核验GPU身份与位置，并设立合规与国家安全相关高管职位。",
+          "title_en": "Nvidia expands its export-control compliance programme",
+          "summary_en": "Nvidia is requiring some overseas cloud GPU providers to verify the identity and location of chips, and has created executive roles for compliance and national security.",
           "source_name": "NVIDIA Newsroom",
           "source_url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
           "published_at": "2026-11-30T00:00:00-08:00"
@@ -34,6 +40,8 @@
         {
           "title": "金正恩乘专列启程赴华进行国事访问",
           "summary": "朝中社称金正恩11月30日晚离开平壤，外相崔善姬等随行，为其首次对华国事访问。",
+          "title_en": "Kim Jong Un leaves by train for a state visit to China",
+          "summary_en": "KCNA said Kim Jong Un left Pyongyang on the evening of 30 November, accompanied by Foreign Minister Choe Son Hui, on his first state visit to China.",
           "source_name": "Yonhap News Agency",
           "source_url": "https://en.yna.co.kr/view/AEN20261201000351315",
           "published_at": "2026-12-01T06:36:00+09:00"
@@ -41,6 +49,8 @@
         {
           "title": "俄军夜袭乌克兰六个州能源设施",
           "summary": "俄方袭击多地高压变电站，造成多个地区停电，乌方称另有平民受伤。",
+          "title_en": "Russia strikes energy facilities in six Ukrainian regions overnight",
+          "summary_en": "Attacks on high-voltage substations caused outages in several areas, and Ukraine said civilians were also injured.",
           "source_name": "RBC-Ukraine",
           "source_url": "https://newsukraine.rbc.ua/news/russia-attacks-energy-infrastructure-in-six-1796042623.html",
           "published_at": "2026-11-30T15:05:00+02:00"
@@ -48,6 +58,8 @@
         {
           "title": "国际油价涨跌互现",
           "summary": "11月30日纽约WTI原油期货收跌0.82%至每桶82.4美元，布伦特原油小涨0.23%至95.66美元。",
+          "title_en": "International oil prices end mixed",
+          "summary_en": "On 30 November, New York WTI crude settled down 0.82% at $82.40 a barrel, while Brent rose 0.23% to $95.66.",
           "source_name": "新华社",
           "source_url": "https://english.news.cn/20261201/e1614f41f5864fa890e3cdcec03d7e4e/c.html",
           "published_at": "2026-12-01T04:14:00+08:00"
@@ -60,6 +72,8 @@
         {
           "title": "黄循财：新加坡将据理力争反对美国加征关税",
           "summary": "美方拟将对新加坡关税提高至最高20%，总理称其理由错误，承诺协助企业和员工适应。",
+          "title_en": "Lawrence Wong: Singapore will contest US tariff increases",
+          "summary_en": "The US plans to raise tariffs on Singapore to as high as 20%. The prime minister called the rationale wrong and pledged help for firms and workers.",
           "source_name": "CNA",
           "source_url": "https://www.channelnewsasia.com/singapore/us-tariffs-singapore-rejects-claims-lawrence-wong-6592371",
           "published_at": "2026-11-30T17:30:00+08:00"
@@ -67,6 +81,8 @@
         {
           "title": "建屋局12月1日起收紧大型组屋购买资格",
           "summary": "面积114平方米及以上的新大型组屋须至少五名家庭成员购买或改建，优先照顾大家庭。",
+          "title_en": "HDB tightens eligibility for jumbo flats from 1 December",
+          "summary_en": "New jumbo flats of 114 square metres or more must be bought or converted by households of at least five, giving priority to larger families.",
           "source_name": "CNA",
           "source_url": "https://www.channelnewsasia.com/singapore/jumbo-flat-eligibility-household-size-requirement-hdb-6593106",
           "published_at": "2026-11-30T23:59:00+08:00"
@@ -74,6 +90,8 @@
         {
           "title": "金管局提前实施投资联结保单标准化披露",
           "summary": "自2027年6月1日起，保险公司须为投资联结保单提供产品要点说明，列明风险和费用。",
+          "title_en": "MAS brings forward standardised disclosures for investment-linked policies",
+          "summary_en": "From 1 June 2027, insurers must issue a product highlights sheet for investment-linked policies, setting out risks and fees.",
           "source_name": "MAS",
           "source_url": "https://www.mas.gov.sg/news/media-releases/2026/mas-brings-forward-implementation-of-standardised-disclosures-for-ilps",
           "published_at": "2026-11-30T00:00:00+08:00"
