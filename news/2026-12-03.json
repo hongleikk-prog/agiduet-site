@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-03",
+  "updated_at": "2026-12-03T08:15:00+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "谷歌拟投资170亿美元在美国佐治亚州建数据中心园区",
+          "summary": "谷歌称将在哥伦比亚县新建数据中心园区，以满足快速增长的算力需求，预计带来约450个长期岗位。",
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/02/google-to-invest-17-billion-in-new-georgia-data-center-campus.html",
+          "published_at": "2026-12-02T14:58:00-05:00"
+        },
+        {
+          "title": "美国国安局敦促企业加快升级抗量子加密",
+          "summary": "NSA称AI实验室的密码学新发现带来潜在风险，要求企业尽快向后量子密码迁移，但目前无直接广泛威胁。",
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/02/nsa-post-quantum-cryptography-ai-risk.html",
+          "published_at": "2026-12-02T15:37:00-05:00"
+        },
+        {
+          "title": "亚马逊发布开放权重模型Ergo",
+          "summary": "Ergo面向编程与智能体任务，可在亚马逊云或其他环境运行，并借助自研芯片提速。",
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+          "published_at": "2026-12-01T12:45:00-05:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "“股神”巴菲特去世，享年96岁",
+          "summary": "伯克希尔·哈撒韦掌舵人巴菲特辞世，他以长期持有的价值投资闻名，并承诺捐出绝大部分财富。",
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
+          "published_at": "2026-12-01T18:01:00-05:00"
+        },
+        {
+          "title": "俄罗斯无人机袭击乌克兰多地，德国驻基辅使馆受损",
+          "summary": "乌方称袭击造成至少25人死亡，其中基辅至少10人，泽连斯基谴责这是蓄意恐怖袭击。",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cx7v2m90p87qo",
+          "published_at": "2026-12-03T06:00:00+08:00"
+        },
+        {
+          "title": "鲁比奥警告俄乌战争有外溢风险",
+          "summary": "美国国务卿在北约外长会前表示，无人机使用增多和对非交战国的袭击，令战火有蔓延到他国的危险。",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cqe85n2mmkg3o",
+          "published_at": "2026-12-03T07:45:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "黄循财总理今日访问越南",
+          "summary": "总理将赴胡志明市会见越南总理，纪念越新工业园合作30周年，这是他任总理后首次到访该市。",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/vietnam-lawrence-wong-anniversary-industrial-park-6598176",
+          "published_at": "2026-12-02T15:00:00+08:00"
+        },
+        {
+          "title": "新航批准向印度航空注资最多约9.36亿美元",
+          "summary": "新加坡航空同意按持股比例参与印航增资，此前该融资请求在印度引发关于淡马锡风险敞口的讨论。",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/business/singapore-airlines-backs-air-india-capital-injection-6596331",
+          "published_at": "2026-12-02T07:29:00+08:00"
+        },
+        {
+          "title": "新加坡放宽建筑面积计算规则",
+          "summary": "六层以下屋檐和遮阳板可伸出3米而不计入建筑面积，有望带来更多有盖走道和更凉爽的建筑。",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/ura-gross-floor-area-gfa-rules-eased-sheltered-walkways-cooler-buildings-6598656",
+          "published_at": "2026-12-02T15:06:00+08:00"
+        }
+      ]
+    }
+  ]
+}
