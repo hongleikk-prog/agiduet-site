@@ -9,7 +9,7 @@ export const SECTION_IDS = ['ai', 'world', 'sg'];
 export const ITEMS_PER_SECTION = 3;
 export const FILE_RE = /^news\/(\d{4}-\d{2}-\d{2})\.json$/;
 export const NAME_RE = /^(\d{4}-\d{2}-\d{2})\.json$/;
-export const LIMITS = { title: 80, summary: 80, source_name: 30, source_url: 2000, fileBytes: 64 * 1024 };
+export const LIMITS = { title: 80, summary: 80, title_en: 120, summary_en: 220, source_name: 30, source_url: 2000, fileBytes: 64 * 1024 };
 
 // Names and team labels that must never appear in a daily news JSON file
 // (titles, summaries, source names/URLs, or any other field). Media source
@@ -50,6 +50,9 @@ const ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 // Control chars (except none — summaries are single-line) and bidi overrides.
 const BAD_CHARS = /[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/;
+const CJK_RE = /[\u3400-\u9fff\uf900-\ufaff]/;
+const ITEM_FIELDS = ['title', 'summary', 'title_en', 'summary_en', 'source_name', 'source_url', 'published_at'];
+const EN_FIELD_HINT = 'each item needs title_en and summary_en (English title and summary). See news/README.md';
 
 const chars = (s) => [...s].length; // count code points, so 80 字 means 80 characters
 
@@ -67,6 +70,15 @@ function checkText(errors, path, v, max) {
   if (chars(s) > max) errors.push(`${path}: ${chars(s)} chars, max ${max}`);
   if (BAD_CHARS.test(s)) errors.push(`${path}: control or bidi characters not allowed`);
   if (/<[a-z!/]/i.test(s)) errors.push(`${path}: looks like HTML — plain text only`);
+}
+
+/** English title/summary: same plain-text rules, plus must look like English (Latin letters, no Chinese). */
+function checkEnglish(errors, path, v, max) {
+  const before = errors.length;
+  checkText(errors, path, v, max);
+  if (errors.length > before) return; // avoid stacking a language error on an empty/invalid string
+  if (CJK_RE.test(v)) errors.push(`${path}: must be English and must not contain Chinese characters. ${EN_FIELD_HINT}`);
+  else if (!/[A-Za-z]/.test(v)) errors.push(`${path}: must contain English letters. ${EN_FIELD_HINT}`);
 }
 
 function checkUrl(errors, path, v) {
@@ -113,9 +125,14 @@ export function validateNews(obj, fileDate) {
       s.items.forEach((it, j) => {
         const q = `${p}.items[${j}]`;
         if (!it || typeof it !== 'object') return errors.push(`${q}: must be an object`);
-        for (const k of Object.keys(it)) if (!['title', 'summary', 'source_name', 'source_url', 'published_at'].includes(k)) errors.push(`${q}: unknown field "${k}"`);
+        for (const k of Object.keys(it)) if (!ITEM_FIELDS.includes(k)) errors.push(`${q}: unknown field "${k}"`);
+        if (!Object.prototype.hasOwnProperty.call(it, 'title_en') || !Object.prototype.hasOwnProperty.call(it, 'summary_en')) {
+          errors.push(`${q}: missing English fields — ${EN_FIELD_HINT}`);
+        }
         checkText(errors, `${q}.title`, it.title, LIMITS.title);
         checkText(errors, `${q}.summary`, it.summary, LIMITS.summary);
+        checkEnglish(errors, `${q}.title_en`, it.title_en, LIMITS.title_en);
+        checkEnglish(errors, `${q}.summary_en`, it.summary_en, LIMITS.summary_en);
         checkText(errors, `${q}.source_name`, it.source_name, LIMITS.source_name);
         checkUrl(errors, `${q}.source_url`, it.source_url);
         checkIso(errors, `${q}.published_at`, it.published_at);
@@ -129,7 +146,7 @@ export function validateNews(obj, fileDate) {
     updated_at: obj.updated_at,
     sections: SECTION_IDS.map((id) => ({
       id,
-      items: byId[id].items.map((it) => ({ title: it.title, summary: it.summary, source_name: it.source_name, source_url: it.source_url, published_at: it.published_at })),
+      items: byId[id].items.map((it) => ({ title: it.title, summary: it.summary, title_en: it.title_en, summary_en: it.summary_en, source_name: it.source_name, source_url: it.source_url, published_at: it.published_at })),
     })),
   };
   return { ok: true, errors: [], data };

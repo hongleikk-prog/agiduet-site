@@ -12,6 +12,8 @@ function item(n, extra = {}) {
   return {
     title: `标题 ${n}`,
     summary: `这是第 ${n} 条自己写的摘要，不超过八十字。`,
+    title_en: `Headline ${n}`,
+    summary_en: `This is a short English summary for item ${n}.`,
     source_name: '路透社',
     source_url: `https://www.reuters.com/world/example-${n}`,
     published_at: '2026-12-01T07:15:00+08:00',
@@ -129,6 +131,55 @@ describe('validateNewsText: personal and team information', () => {
   it('lists every disallowed term so the suite stays in sync', () => {
     const listed = cases.map(([term]) => term);
     assert.deepEqual([...PERSONAL_INFO_TERMS].sort(), [...listed].sort());
+  });
+});
+
+describe('validateNews: English fields', () => {
+  it('keeps title_en and summary_en on the cleaned data', () => {
+    const res = validateNews(validNews(), '2026-12-01');
+    assert.equal(res.ok, true);
+    const it = res.data.sections[0].items[0];
+    assert.equal(it.title_en, 'Headline 1');
+    assert.equal(it.summary_en, 'This is a short English summary for item 1.');
+  });
+
+  it('rejects an item missing title_en or summary_en with a clear hint', () => {
+    const res = validateNews(validNews((d) => {
+      delete d.sections[0].items[0].title_en;
+      delete d.sections[0].items[0].summary_en;
+    }), '2026-12-01');
+    assert.equal(res.ok, false);
+    const msg = res.errors.join('\n');
+    assert.match(msg, /missing English fields/);
+    assert.match(msg, /title_en and summary_en/);
+    assert.match(msg, /news\/README\.md/);
+  });
+
+  it('rejects empty English fields', () => {
+    const res = validateNews(validNews((d) => {
+      d.sections[0].items[0].title_en = '';
+      d.sections[0].items[0].summary_en = '   ';
+    }), '2026-12-01');
+    assert.equal(res.ok, false);
+    assert.match(res.errors.join('\n'), /title_en: empty/);
+    assert.match(res.errors.join('\n'), /summary_en/);
+  });
+
+  it('rejects Chinese in title_en or summary_en', () => {
+    const res = validateNews(validNews((d) => {
+      d.sections[0].items[0].title_en = 'Anthropic推迟预训练';
+      d.sections[1].items[0].summary_en = 'A short English lead, 但后面是中文摘要。';
+    }), '2026-12-01');
+    assert.equal(res.ok, false);
+    const msg = res.errors.join('\n');
+    assert.match(msg, /title_en: must be English/);
+    assert.match(msg, /summary_en: must be English/);
+  });
+
+  it('rejects English fields with no Latin letters', () => {
+    const res = validateNews(validNews((d) => { d.sections[0].items[0].title_en = '12345'; }), '2026-12-01');
+    assert.equal(res.ok, false);
+    assert.match(res.errors.join('\n'), /title_en: must contain English letters/);
   });
 });
 

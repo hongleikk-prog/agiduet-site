@@ -12,7 +12,7 @@ const SHA = 'a'.repeat(40);
 const OTHER = 'b'.repeat(40);
 
 function newsText() {
-  const item = (n) => ({ title: `Title ${n}`, summary: `Summary ${n}`, source_name: 'Reuters', source_url: `https://www.reuters.com/x/${n}`, published_at: `${DATE}T07:00:00+08:00` });
+  const item = (n) => ({ title: `标题 ${n}`, summary: `摘要 ${n}`, title_en: `Title ${n}`, summary_en: `Summary ${n}`, source_name: 'Reuters', source_url: `https://www.reuters.com/x/${n}`, published_at: `${DATE}T07:00:00+08:00` });
   return JSON.stringify({ date: DATE, updated_at: `${DATE}T08:00:00+08:00`, sections: ['ai', 'world', 'sg'].map((id) => ({ id, items: [1, 2, 3].map((n) => item(`${id}${n}`)) })) });
 }
 

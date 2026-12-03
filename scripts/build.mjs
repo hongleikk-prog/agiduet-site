@@ -462,12 +462,14 @@ function newsSections(lang, day, headingTag = 'h2') {
       <${headingTag} id="sec-${id}">${esc(n.sections[id])}</${headingTag}>
       <ol class="news-list">
         ${sec.items.map((it) => {
-          const itemLang = hasCJK(it.title + it.summary) ? 'zh-CN' : 'en';
+          const title = lang === 'en' ? it.title_en : it.title;
+          const summary = lang === 'en' ? it.summary_en : it.summary;
+          const itemLang = hasCJK(title + summary) ? 'zh-CN' : 'en';
           const langAttr = itemLang === t.htmlLang ? '' : ` lang="${itemLang}"`;
           const pub = sgtParts(it.published_at);
           return `<li class="news-item"${langAttr}>
-          <h3>${esc(it.title)}</h3>
-          <p>${esc(it.summary)}</p>
+          <h3>${esc(title)}</h3>
+          <p>${esc(summary)}</p>
           <p class="news-meta"><span${langAttr ? ` lang="${t.htmlLang}"` : ''}>${n.source}</span> ${newsLink(it.source_url, it.source_name, t)} · <time datetime="${esc(it.published_at)}">${pub.slice(5, 10)} ${pub.slice(11, 16)}</time></p>
         </li>`;
         }).join('\n        ')}
