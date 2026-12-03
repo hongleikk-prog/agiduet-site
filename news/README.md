@@ -19,20 +19,39 @@ agiduet.com 的主页（`/` 中文界面，`/en/` 英文界面）每天显示这
   ]
 }
 ```
-每条 item：
+每条 item（中英文都要写，缺英文会无法通过检查、不能自动合并）：
 ```json
 {
   "title": "标题（自己写，≤80 字）",
   "summary": "一到两句自己写的摘要，≤80 字，不复制原文",
+  "title_en": "English headline (plain text, ≤120 characters)",
+  "summary_en": "One or two sentences in your own words, ≤220 characters, do not paste the article.",
   "source_name": "新华社",
   "source_url": "https://…",
   "published_at": "2026-12-01T07:15:00+08:00"
 }
 ```
+
+示例一条（字段名以此为准）：
+```json
+{
+  "title": "谷歌拟投资170亿美元在美国佐治亚州建数据中心园区",
+  "summary": "谷歌称将在哥伦比亚县新建数据中心园区，以满足快速增长的算力需求，预计带来约450个长期岗位。",
+  "title_en": "Google plans a US$17 billion data-centre campus in Georgia",
+  "summary_en": "Google said it will build a new campus in Columbia County to meet rapidly growing compute demand, expecting about 450 long-term jobs.",
+  "source_name": "CNBC",
+  "source_url": "https://www.cnbc.com/2026/12/02/google-to-invest-17-billion-in-new-georgia-data-center-campus.html",
+  "published_at": "2026-12-02T14:58:00-05:00"
+}
+```
+
 规则：
 - 板块只有 `ai`（AI）、`world`（全球局势）、`sg`（新加坡动态）三个，每个正好出现一次、正好 3 条，共 9 条。**出现 `china` 板块直接判失败。**
 - 所有字段必填、非空、首尾不带空格。不允许出现其他字段。
-- `title` ≤ 80 字，`summary` ≤ 80 字，`source_name` ≤ 30 字（按字符数算）。只能是纯文本，不能有 HTML、换行或控制字符。
+- `title` ≤ 80 字，`summary` ≤ 80 字，`title_en` ≤ 120 字符，`summary_en` ≤ 220 字符，`source_name` ≤ 30 字（按字符数算）。只能是纯文本，不能有 HTML、换行或控制字符。
+- `title` / `summary` 供中文页（`/`、`/news/…`）使用；`title_en` / `summary_en` 供英文页（`/en/`、`/en/news/…`）使用。英文必须是自然、准确的英文，不能整段照搬中文，也不得含汉字。专名可用通行英文写法（如 Lawrence Wong、HDB、MAS）。
+- `source_name`、`source_url`、`published_at` 中英文共用，不要为英文另写链接。
+- 缺 `title_en` / `summary_en`、或英文字段为空、或英文字段里出现汉字：校验直接失败，并提示查阅本说明。当天稿件因此无法自动合并时，主页会暂时显示最近一期已通过的新闻。
 - `source_url` 必须是 `https://` 开头的公网地址。
 - `updated_at`、`published_at` 用带时区的 ISO 8601 格式，比如 `2026-12-01T08:30:00+08:00`。
 - 文件不超过 64 KB。网站上的所有文字都会经过 HTML 转义，外链统一加 `rel="noopener nofollow"`。

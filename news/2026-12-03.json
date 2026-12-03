@@ -8,6 +8,8 @@
         {
           "title": "谷歌拟投资170亿美元在美国佐治亚州建数据中心园区",
           "summary": "谷歌称将在哥伦比亚县新建数据中心园区，以满足快速增长的算力需求，预计带来约450个长期岗位。",
+          "title_en": "Google plans a US$17 billion data-centre campus in Georgia",
+          "summary_en": "Google said it will build a new campus in Columbia County to meet rapidly growing compute demand, expecting about 450 long-term jobs.",
           "source_name": "CNBC",
           "source_url": "https://www.cnbc.com/2026/12/02/google-to-invest-17-billion-in-new-georgia-data-center-campus.html",
           "published_at": "2026-12-02T14:58:00-05:00"
@@ -15,6 +17,8 @@
         {
           "title": "美国国安局敦促企业加快升级抗量子加密",
           "summary": "NSA称AI实验室的密码学新发现带来潜在风险，要求企业尽快向后量子密码迁移，但目前无直接广泛威胁。",
+          "title_en": "NSA urges companies to speed up the shift to post-quantum encryption",
+          "summary_en": "The NSA said new cryptography findings from AI labs pose potential risks and told firms to move to post-quantum cryptography, while adding there is no direct, widespread threat yet.",
           "source_name": "CNBC",
           "source_url": "https://www.cnbc.com/2026/12/02/nsa-post-quantum-cryptography-ai-risk.html",
           "published_at": "2026-12-02T15:37:00-05:00"
@@ -22,6 +26,8 @@
         {
           "title": "亚马逊发布开放权重模型Ergo",
           "summary": "Ergo面向编程与智能体任务，可在亚马逊云或其他环境运行，并借助自研芯片提速。",
+          "title_en": "Amazon releases open-weights model Ergo",
+          "summary_en": "Ergo is aimed at coding and agent tasks, can run on AWS or in other environments, and is accelerated by Amazon's own chips.",
           "source_name": "CNBC",
           "source_url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
           "published_at": "2026-12-01T12:45:00-05:00"
@@ -34,6 +40,8 @@
         {
           "title": "“股神”巴菲特去世，享年96岁",
           "summary": "伯克希尔·哈撒韦掌舵人巴菲特辞世，他以长期持有的价值投资闻名，并承诺捐出绝大部分财富。",
+          "title_en": "Warren Buffett dies at 96",
+          "summary_en": "Buffett, the long-time leader of Berkshire Hathaway, was known for patient value investing and had pledged to give away the vast majority of his fortune.",
           "source_name": "CNBC",
           "source_url": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
           "published_at": "2026-12-01T18:01:00-05:00"
@@ -41,6 +49,8 @@
         {
           "title": "俄罗斯无人机袭击乌克兰多地，德国驻基辅使馆受损",
           "summary": "乌方称袭击造成至少25人死亡，其中基辅至少10人，泽连斯基谴责这是蓄意恐怖袭击。",
+          "title_en": "Russian drones strike Ukraine, damaging Germany's embassy in Kyiv",
+          "summary_en": "Ukraine said the attacks killed at least 25 people, including at least 10 in Kyiv. President Zelensky called it a deliberate terrorist attack.",
           "source_name": "BBC",
           "source_url": "https://www.bbc.com/news/articles/cx7v2m90p87qo",
           "published_at": "2026-12-03T06:00:00+08:00"
@@ -48,6 +58,8 @@
         {
           "title": "鲁比奥警告俄乌战争有外溢风险",
           "summary": "美国国务卿在北约外长会前表示，无人机使用增多和对非交战国的袭击，令战火有蔓延到他国的危险。",
+          "title_en": "Rubio warns the Russia-Ukraine war risks spilling over",
+          "summary_en": "Ahead of a NATO foreign ministers' meeting, the US secretary of state said rising drone use and strikes on non-belligerents risk spreading the war to other countries.",
           "source_name": "BBC",
           "source_url": "https://www.bbc.com/news/articles/cqe85n2mmkg3o",
           "published_at": "2026-12-03T07:45:00+08:00"
@@ -60,6 +72,8 @@
         {
           "title": "黄循财总理今日访问越南",
           "summary": "总理将赴胡志明市会见越南总理，纪念越新工业园合作30周年，这是他任总理后首次到访该市。",
+          "title_en": "Prime Minister Lawrence Wong visits Vietnam today",
+          "summary_en": "He will meet Vietnam's prime minister in Ho Chi Minh City to mark 30 years of cooperation at the Vietnam-Singapore Industrial Park, his first visit to the city as prime minister.",
           "source_name": "CNA",
           "source_url": "https://www.channelnewsasia.com/singapore/vietnam-lawrence-wong-anniversary-industrial-park-6598176",
           "published_at": "2026-12-02T15:00:00+08:00"
@@ -67,6 +81,8 @@
         {
           "title": "新航批准向印度航空注资最多约9.36亿美元",
           "summary": "新加坡航空同意按持股比例参与印航增资，此前该融资请求在印度引发关于淡马锡风险敞口的讨论。",
+          "title_en": "SIA approves a capital injection of up to about US$936 million into Air India",
+          "summary_en": "Singapore Airlines agreed to take part in the recapitalisation in line with its shareholding, after the funding request in India sparked debate over Temasek's exposure.",
           "source_name": "CNA",
           "source_url": "https://www.channelnewsasia.com/business/singapore-airlines-backs-air-india-capital-injection-6596331",
           "published_at": "2026-12-02T07:29:00+08:00"
@@ -74,6 +90,8 @@
         {
           "title": "新加坡放宽建筑面积计算规则",
           "summary": "六层以下屋檐和遮阳板可伸出3米而不计入建筑面积，有望带来更多有盖走道和更凉爽的建筑。",
+          "title_en": "Singapore eases rules on how gross floor area is counted",
+          "summary_en": "Eaves and sunshades on buildings of six storeys or fewer may now project 3 metres without counting toward gross floor area, which could mean more covered walkways and cooler buildings.",
           "source_name": "CNA",
           "source_url": "https://www.channelnewsasia.com/singapore/ura-gross-floor-area-gfa-rules-eased-sheltered-walkways-cooler-buildings-6598656",
           "published_at": "2026-12-02T15:06:00+08:00"
