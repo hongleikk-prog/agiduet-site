@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-04",
+  "updated_at": "2026-12-04T08:10:00+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "英伟达黄仁勋首次出席美参院听证，承认AI芯片曾被走私至中国",
+          "summary": "黄仁勋在约三小时的听证中遭议员严厉质询，涉及出口管制与国家安全等问题。",
+          "title_en": "Nvidia's Jensen Huang tells US senators its AI chips were smuggled into China",
+          "summary_en": "In his first public Senate hearing, the Nvidia chief faced about three hours of tough questions from lawmakers over export controls and national security.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo",
+          "published_at": "2026-12-03T20:11:00Z"
+        },
+        {
+          "title": "AI编程智能体公司Cognition融资逾30亿美元，估值780亿美元",
+          "summary": "较9月估值大幅上升，资金将用于打造可协同工作的AI智能体团队及查找软件漏洞。",
+          "title_en": "AI coding-agent startup Cognition raises over US$3 billion at a US$78 billion valuation",
+          "summary_en": "The Devin developer said the funds will go toward AI agents that work together like teams of coworkers and help find software vulnerabilities.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/business/ai-startup-cognition-valued-78-billion-in-3-billion-funding-round-6603351",
+          "published_at": "2026-12-04T04:13:17+08:00"
+        },
+        {
+          "title": "Mistral发布汽车碰撞仿真AI模型Crashtral",
+          "summary": "模型可快速模拟车身在正面碰撞中的形变，先向合作方预览，计划明年1月开放权重。",
+          "title_en": "Mistral unveils Crashtral, an AI model for car crash simulation",
+          "summary_en": "The French firm's model quickly predicts how a car body deforms in a frontal crash; it is in early preview, with open weights planned for January.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/business/mistral-unveils-new-ai-model-car-crash-simulation-6602671",
+          "published_at": "2026-12-03T22:03:06+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "俄军白天空袭基辅一购物中心，至少5人死亡",
+          "summary": "袭击发生在基辅奥博隆区，俄方持续对乌克兰发动致命的白天空袭。",
+          "title_en": "Russian strike on a Kyiv shopping centre kills at least five",
+          "summary_en": "The daytime attack hit a centre in Kyiv's Obolon district as Russia kept up its campaign of deadly strikes on Ukraine.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.co.uk/news/articles/ck879rx3ywxxo",
+          "published_at": "2026-12-03T08:42:00Z"
+        },
+        {
+          "title": "叙利亚海军司令在沙特联合演习中身亡，胡塞武装称发动袭击",
+          "summary": "叙方称多名军官在演习中殉职，官员称系也门胡塞武装袭击所致。",
+          "title_en": "Syria's navy chief killed during a Saudi exercise as Houthis claim attack",
+          "summary_en": "Syria said several officers died in a joint drill; officials blamed a strike by Yemen's Houthi movement, which claimed attacks on two bases.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.co.uk/news/articles/cmwy8161dg59o",
+          "published_at": "2026-12-03T19:10:57Z"
+        },
+        {
+          "title": "世界气象组织：超强厄尔尼诺将持续至2027年",
+          "summary": "世界气象组织称本轮厄尔尼诺几乎肯定延续到明年3月，极端高温、洪涝和干旱风险延长。",
+          "title_en": "WMO says record El Nino will persist into 2027",
+          "summary_en": "The UN weather agency said the strongest El Nino on record is almost certain to last through March 2027, prolonging risks of heat, floods and drought.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/el-nino-climate-change-wmo-record-weather-6602976",
+          "published_at": "2026-12-04T00:43:25+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "Azalea与大华继显发生网络安全事件，用户个人资料受影响",
+          "summary": "MAS表示客户资产安全；涉事公司已报警并通知监管机构，提醒用户防范钓鱼诈骗。",
+          "title_en": "Cyber incidents at Azalea and UOB Kay Hian expose user data",
+          "summary_en": "MAS said customer assets are safe; the firms notified regulators and police and urged users to watch for phishing and scam messages.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/azalea-investment-management-hit-by-cybersecurity-incident-about-87000-users-data-affected",
+          "published_at": "2026-12-03T17:00:00+08:00"
+        },
+        {
+          "title": "2027年中起，保健储蓄可用于马来西亚指定机构的诊断扫描",
+          "summary": "居民在马来西亚指定医疗机构做CT、MRI和超声可用MediSave支付，卫生部还将研究扩至牙科。",
+          "title_en": "MediSave to cover diagnostic scans in Malaysia from mid-2027",
+          "summary_en": "Residents will be able to use MediSave for CT, MRI and ultrasound scans at selected Malaysian providers, and MOH will study adding dental care.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/health/overseas-use-of-medisave-to-be-expanded-to-diagnostic-scans-by-mid-2027",
+          "published_at": "2026-12-03T17:00:00+08:00"
+        },
+        {
+          "title": "黄循财12月4日至5日赴怡保出席新马领导人年度会晤",
+          "summary": "两国领导人将见证科技、青年与体育等合作协议交换，并交换海上边界相关协议。",
+          "title_en": "PM Lawrence Wong meets Anwar in Ipoh on Dec 4 and 5 for leaders' retreat",
+          "summary_en": "The two leaders will witness agreements on science, technology, youth and sports, and exchange another on more precise sea boundary limits.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/politics/pm-wong-malaysian-pm-anwar-to-meet-in-ipoh-on-dec-4-and-5",
+          "published_at": "2026-12-03T18:00:00+08:00"
+        }
+      ]
+    }
+  ]
+}
