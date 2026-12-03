@@ -8,6 +8,8 @@
         {
           "title": "【示例】AI标题 1（不是真实新闻）",
           "summary": "这里写一到两句自己的话概括要点，不超过 80 个字，不要复制原文。",
+          "title_en": "[Example] AI headline 1 (not a real story)",
+          "summary_en": "Write one or two sentences in your own words, at most 220 characters, and do not paste the article.",
           "source_name": "示例来源",
           "source_url": "https://example.com/ai/1",
           "published_at": "2026-01-01T07:30:00+08:00"
@@ -15,6 +17,8 @@
         {
           "title": "【示例】AI标题 2（不是真实新闻）",
           "summary": "这里写一到两句自己的话概括要点，不超过 80 个字，不要复制原文。",
+          "title_en": "[Example] AI headline 2 (not a real story)",
+          "summary_en": "Write one or two sentences in your own words, at most 220 characters, and do not paste the article.",
           "source_name": "示例来源",
           "source_url": "https://example.com/ai/2",
           "published_at": "2026-01-01T07:30:00+08:00"
@@ -22,6 +26,8 @@
         {
           "title": "【示例】AI标题 3（不是真实新闻）",
           "summary": "这里写一到两句自己的话概括要点，不超过 80 个字，不要复制原文。",
+          "title_en": "[Example] AI headline 3 (not a real story)",
+          "summary_en": "Write one or two sentences in your own words, at most 220 characters, and do not paste the article.",
           "source_name": "示例来源",
           "source_url": "https://example.com/ai/3",
           "published_at": "2026-01-01T07:30:00+08:00"
@@ -34,6 +40,8 @@
         {
           "title": "【示例】全球局势标题 1（不是真实新闻）",
           "summary": "这里写一到两句自己的话概括要点，不超过 80 个字，不要复制原文。",
+          "title_en": "[Example] world headline 1 (not a real story)",
+          "summary_en": "Write one or two sentences in your own words, at most 220 characters, and do not paste the article.",
           "source_name": "示例来源",
           "source_url": "https://example.com/world/1",
           "published_at": "2026-01-01T07:30:00+08:00"
@@ -41,6 +49,8 @@
         {
           "title": "【示例】全球局势标题 2（不是真实新闻）",
           "summary": "这里写一到两句自己的话概括要点，不超过 80 个字，不要复制原文。",
+          "title_en": "[Example] world headline 2 (not a real story)",
+          "summary_en": "Write one or two sentences in your own words, at most 220 characters, and do not paste the article.",
           "source_name": "示例来源",
           "source_url": "https://example.com/world/2",
           "published_at": "2026-01-01T07:30:00+08:00"
@@ -48,6 +58,8 @@
         {
           "title": "【示例】全球局势标题 3（不是真实新闻）",
           "summary": "这里写一到两句自己的话概括要点，不超过 80 个字，不要复制原文。",
+          "title_en": "[Example] world headline 3 (not a real story)",
+          "summary_en": "Write one or two sentences in your own words, at most 220 characters, and do not paste the article.",
           "source_name": "示例来源",
           "source_url": "https://example.com/world/3",
           "published_at": "2026-01-01T07:30:00+08:00"
@@ -60,6 +72,8 @@
         {
           "title": "【示例】新加坡动态标题 1（不是真实新闻）",
           "summary": "这里写一到两句自己的话概括要点，不超过 80 个字，不要复制原文。",
+          "title_en": "[Example] Singapore headline 1 (not a real story)",
+          "summary_en": "Write one or two sentences in your own words, at most 220 characters, and do not paste the article.",
           "source_name": "示例来源",
           "source_url": "https://example.com/sg/1",
           "published_at": "2026-01-01T07:30:00+08:00"
@@ -67,6 +81,8 @@
         {
           "title": "【示例】新加坡动态标题 2（不是真实新闻）",
           "summary": "这里写一到两句自己的话概括要点，不超过 80 个字，不要复制原文。",
+          "title_en": "[Example] Singapore headline 2 (not a real story)",
+          "summary_en": "Write one or two sentences in your own words, at most 220 characters, and do not paste the article.",
           "source_name": "示例来源",
           "source_url": "https://example.com/sg/2",
           "published_at": "2026-01-01T07:30:00+08:00"
@@ -74,6 +90,8 @@
         {
           "title": "【示例】新加坡动态标题 3（不是真实新闻）",
           "summary": "这里写一到两句自己的话概括要点，不超过 80 个字，不要复制原文。",
+          "title_en": "[Example] Singapore headline 3 (not a real story)",
+          "summary_en": "Write one or two sentences in your own words, at most 220 characters, and do not paste the article.",
           "source_name": "示例来源",
           "source_url": "https://example.com/sg/3",
           "published_at": "2026-01-01T07:30:00+08:00"

@@ -149,6 +149,20 @@ for (const [rel, p] of pages) {
 }
 
 
+// English news pages (/en/ and /en/news/…) must render English titles and
+// summaries, not the Chinese fields. source_name may still be in Chinese.
+for (const [rel, p] of pages) {
+  if (!/^\/en\/(index\.html|news\/)/.test(rel)) continue;
+  for (const m of p.html.matchAll(/<li class="news-item"[^>]*>[\s\S]*?<\/li>/g)) {
+    const h3 = /<h3>([\s\S]*?)<\/h3>/.exec(m[0]);
+    const sum = /<h3>[\s\S]*?<\/h3>\s*<p>([\s\S]*?)<\/p>/.exec(m[0]);
+    const text = `${h3 ? h3[1] : ''} ${sum ? sum[1] : ''}`;
+    if (/[\u3400-\u9fff\uf900-\ufaff]/.test(text)) {
+      errors.push(`${rel}: English news title/summary still contains Chinese: ${text.trim().slice(0, 80)}`);
+    }
+  }
+}
+
 // Never publish per-assistant MCP or dashboard addresses (agents.agiduet.com/mcp/… or /o/…).
 const FORBIDDEN_AGENT_PATH = /agents\.agiduet\.com\/(?:mcp|o)(?:\/|$|\?|#)/i;
 for (const file of files) {
