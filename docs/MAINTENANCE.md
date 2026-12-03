@@ -12,7 +12,7 @@ agiduet.com 的分工、日常维护清单和出问题时的处理办法。这�
 
 ## 每天
 
-1. **新加坡时间 08:30 前交当天新闻。** 格式、规则和提交流程见 [`news/README.md`](../news/README.md)。一个分支 `news/YYYY-MM-DD`，只改一个文件 `news/YYYY-MM-DD.json`，PR 标题 `news: YYYY-MM-DD`。
+1. **新加坡时间 08:30 前交当天新闻。** 格式、规则和提交流程见 [`news/README.md`](../news/README.md)。每条必须同时有中文 `title` / `summary` 和英文 `title_en` / `summary_en`，否则检查失败、不能自动合并。一个分支 `news/YYYY-MM-DD`，只改一个文件 `news/YYYY-MM-DD.json`，PR 标题 `news: YYYY-MM-DD`。
 2. **09:00 左右确认上线：**
    - 新闻 PR 已经自动合并，分支已删除；
    - Actions 里 "Deploy GitHub Pages" 最新一次是绿的；
