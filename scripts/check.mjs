@@ -46,7 +46,7 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
   }
   // Outbound links to news sources must not pass referrer-based trust or SEO weight.
   if (rel === '/index.html' || /^\/(en\/)?news\//.test(rel)) {
-    for (const m of html.matchAll(/<a\s[^>]*href="https?:\/\/(?!agiduet\.com)[^"]*"[^>]*>/g)) {
+    for (const m of html.matchAll(/<a\s[^>]*href="https?:\/\/(?!(?:www\.)?agiduet\.com)[^"]*"[^>]*>/g)) {
       if (/xiaohongshu\.com|\/\/agents\.agiduet\.com\//.test(m[0])) continue; // own subdomain (nav) and our social account
       if (!/rel="[^"]*\bnoopener\b[^"]*\bnofollow\b[^"]*"/.test(m[0])) errors.push(`${rel}: news link without rel="noopener nofollow": ${m[0].slice(0, 120)}`);
       if (!/href="https:/.test(m[0])) errors.push(`${rel}: non-https news link`);
@@ -80,7 +80,7 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
   } else if (!hasGoat) {
     errors.push(`${rel}: missing self-hosted GoatCounter snippet`);
   }
-  if (/fonts\.googleapis|fonts\.gstatic|<link[^>]+href="https?:\/\/(?!agiduet\.com)[^"]+\.(css|js)"/.test(html)) errors.push(`${rel}: external font/stylesheet/script`);
+  if (/fonts\.googleapis|fonts\.gstatic|<link[^>]+href="https?:\/\/(?!(?:www\.)?agiduet\.com)[^"]+\.(css|js)"/.test(html)) errors.push(`${rel}: external font/stylesheet/script`);
   if (!html.includes('<meta name="referrer" content="strict-origin-when-cross-origin">')) {
     errors.push(`${rel}: missing referrer meta`);
   }
