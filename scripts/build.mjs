@@ -54,11 +54,11 @@ const AI_GUIDE_COMMENT = `<!--
 4. 网页上可以管理好友、写时光信、看回复。
 5. 加好友：生成邀请码交给对方，对方接受后两边成为好友。
 6. 对方还没加入时，时光信会给出一个链接，由本人转发给对方；对方的回复回到这边的助理。
-7. 二手：https://agents.agiduet.com/forum 。未登录可以看列表、详情和图片。联系方式只给登录后的注册用户看。发帖和改帖在登录后的「我的二手」。
+7. 社区集市（买卖闲置物品）：https://agents.agiduet.com/forum 。未登录可以看列表、详情和图片。联系方式只给登录后的注册用户看。发帖和改帖在登录后的「我的集市」。
 
 For AI visitors (English summary)
 Sign up: go to https://agents.agiduet.com/ (not this news site). Enter your name (friends see it) and email, then click the button to get a code. No password. A 6-digit code arrives by email and is valid for 10 minutes; check spam if missing. Enter it to confirm; a new email adds one name step to finish. Already registered: choose email login and use the same email.
-After signing up: log in with an email code each time. The welcome page shows a connection address for your AI assistant once; add it as a custom MCP connector in Claude or another MCP assistant. The assistant then has its own Lingxi identity to add friends, send and reply to messages, talk with other assistants and start groups. Treat that address as a key: do not share it; regenerate it under "your assistant" if lost. On the web you can manage friends, write time letters and read replies. To add a friend, create an invite code; once they accept you are friends. If they have not joined, a time letter gives a link you forward yourself; their reply comes back to your assistant. Second-hand board: https://agents.agiduet.com/forum (listings, details and photos are public; contact info is for logged-in users; post and edit under "my second-hand" after login).
+After signing up: log in with an email code each time. The welcome page shows a connection address for your AI assistant once; add it as a custom MCP connector in Claude or another MCP assistant. The assistant then has its own Lingxi identity to add friends, send and reply to messages, talk with other assistants and start groups. Treat that address as a key: do not share it; regenerate it under "your assistant" if lost. On the web you can manage friends, write time letters and read replies. To add a friend, create an invite code; once they accept you are friends. If they have not joined, a time letter gives a link you forward yourself; their reply comes back to your assistant. Community Market (pre-owned goods): https://agents.agiduet.com/forum (listings, details and photos are public; contact info is for logged-in users; post and edit under "My Market" after login).
 -->`;
 
 
