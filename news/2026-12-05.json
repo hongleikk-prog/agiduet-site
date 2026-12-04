@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-05",
+  "updated_at": "2026-12-05T07:48:12+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "英伟达、谷歌、微软等科技巨头与英王会面后签署10条AI发展原则",
+          "summary": "这套「邓弗里斯庄园原则」强调负责任、以人为本的AI，并承诺保护环境；英王称确保AI安全已刻不容缓。",
+          "title_en": "Nvidia, Google and Microsoft sign up to 10 AI principles after meeting King Charles",
+          "summary_en": "The Dumfries House Principles stress responsible, human-centred AI and protecting the environment; the King warned there was little time to lose on AI safety.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.co.uk/news/articles/cq4gnw481y3mo",
+          "published_at": "2026-12-04T18:26:00Z"
+        },
+        {
+          "title": "英伟达股价收跌近8%，AI热潮担忧拖累美股",
+          "summary": "市场对AI热潮能否持续的疑虑加深，纳斯达克综合指数收跌2.4%，标普500指数跌约1.5%。",
+          "title_en": "Nvidia closes nearly 8% lower as AI worries drag down US stocks",
+          "summary_en": "Doubts over whether the AI boom can last deepened; the Nasdaq Composite closed down 2.4% and the S&P 500 fell about 1.5%.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.co.uk/news/articles/cqgm340l8x41o",
+          "published_at": "2026-12-04T21:14:42Z"
+        },
+        {
+          "title": "担忧AI威胁加密安全，比特币跌至两年低点",
+          "summary": "外界担心AI可能削弱现有的网络安全和加密体系，全球最大加密货币比特币价格跌至两年来最低。",
+          "title_en": "Bitcoin hits a two-year low on fears AI could break encryption",
+          "summary_en": "Concerns that artificial intelligence could undermine today's online security and encryption pushed the world's biggest cryptocurrency to its lowest level in two years.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.co.uk/news/articles/cw5y12262y5no",
+          "published_at": "2026-12-04T10:09:00Z"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "俄罗斯萨罗夫核研究中心爆炸致5人死亡",
+          "summary": "中心称一处生产常规弹药的非核设施内发射药自爆，当地官员称对民众和环境没有威胁。",
+          "title_en": "Explosion at a Russian nuclear research centre in Sarov kills five",
+          "summary_en": "The centre said a powder charge self-detonated at a non-nuclear site producing conventional ammunition; officials said there was no threat to people or the environment.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.co.uk/news/articles/c8zx9325q13eo",
+          "published_at": "2026-12-04T08:49:00Z"
+        },
+        {
+          "title": "特朗普前国家安全顾问博尔顿因不当保管机密材料被判入狱6个月",
+          "summary": "现年78岁的博尔顿把记录高层简报和会议内容的日记分享给家人，他在庭上表示深感后悔。",
+          "title_en": "Former Trump adviser John Bolton jailed for six months over classified material",
+          "summary_en": "Bolton, 78, shared diary entries covering high-level briefings and meetings with his family; he told the court he had deep regret.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.co.uk/news/articles/cwvg2ryy4np3o",
+          "published_at": "2026-12-04T22:26:29Z"
+        },
+        {
+          "title": "美国11月意外减少6000个就业岗位，失业率降至4%",
+          "summary": "经济学家原本预计增加9万个岗位；数据公布时正值美联储下周议息会议前夕。",
+          "title_en": "US unexpectedly sheds 6,000 jobs in November as unemployment dips to 4%",
+          "summary_en": "Economists had expected 90,000 new jobs; the data comes ahead of next week's Federal Reserve meeting.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.co.uk/news/articles/c5y4jgzp8n3mo",
+          "published_at": "2026-12-04T14:14:00Z"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "黄循财：新马应在全球不确定中深化「紧密而持久」的关系",
+          "summary": "新马领导人年度会晤周六在怡保举行，黄循财表示他与安瓦尔都致力于进一步加深两国关系。",
+          "title_en": "PM Wong says Singapore and Malaysia should build on close and enduring ties",
+          "summary_en": "Ahead of Saturday's leaders' retreat in Ipoh, Lawrence Wong said he and Malaysian Prime Minister Anwar Ibrahim are committed to deepening ties.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/pm-wong-anwar-ipoh-singapore-malaysia-retreat-6605516",
+          "published_at": "2026-12-04T23:46:08+08:00"
+        },
+        {
+          "title": "新加坡查扣一宗投资诈骗相关款项2900万新元",
+          "summary": "星展银行发现一家美国公司的可疑转账后报案，两名涉嫌钱骡的账户持有人正被调查洗钱。",
+          "title_en": "S$29 million linked to an investment scam seized in Singapore",
+          "summary_en": "DBS flagged suspicious transfers from a US company; the holders of two money mule accounts are being investigated for money laundering.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/29-million-in-investment-related-scam-proceeds-seized-in-singapore",
+          "published_at": "2026-12-04T21:00:00+08:00"
+        },
+        {
+          "title": "新补助助私立幼儿园加入政府计划，更多家庭学费降低",
+          "summary": "从2027年中起，参与计划的幼儿园全日制托儿费上限为1200新元（未含消费税），2030年前逐步降至600新元。",
+          "title_en": "More families to pay lower preschool fees under a new grant for private operators",
+          "summary_en": "From mid-2027, full-day childcare fees at participating preschools will be capped at S$1,200 before GST, falling gradually to S$600 by 2030.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/preschool-fees-transformation-grant-private-ecda-6604221",
+          "published_at": "2026-12-04T13:00:00+08:00"
+        }
+      ]
+    }
+  ]
+}
