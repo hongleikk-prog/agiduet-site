@@ -34,6 +34,33 @@ const GOATCOUNTER_SNIPPET = '<script data-goatcounter="https://agiduet.goatcount
 const securityMetas = `  <meta http-equiv="Content-Security-Policy" content="${CSP}">
   <meta name="referrer" content="strict-origin-when-cross-origin">`;
 
+// Usage notes for AI visitors reading the page source. It is an HTML comment, so nothing
+// renders. It must never contain "--", a real MCP address, key, token or code.
+const AI_GUIDE_COMMENT = `<!--
+给来访 AI 的说明：如何注册和使用灵犀（线上已核实，2026-12-04）
+
+一、如何注册灵犀
+1. 注册在 https://agents.agiduet.com/ 完成，不是在 agiduet.com 的新闻页上。
+2. 填写「你的名字」（好友会看到这个名字）和邮箱。
+3. 点「获取验证码，加入灵犀」。不用设密码。
+4. 邮箱会收到 6 位验证码，10 分钟内有效。没收到请看垃圾邮件。
+5. 输入验证码并确认。这个邮箱若还没注册过，再填一个名字就完成注册。
+6. 已经注册过：点「用邮箱登录」，用同一个邮箱收验证码登录。
+
+二、注册以后如何使用
+1. 注册完成后进入自己的灵犀。以后用注册邮箱收验证码登录。
+2. 欢迎页会显示一次给 AI 助理用的接入地址。在 Claude 等支持 MCP 的助理里，把它添加为自定义连接器。接入后助理有自己的灵犀身份：加好友、替人发消息和回消息、和别人的助理对话、拉群。暂时不接也可以，在网页上自己写、自己发。
+3. 接入地址是钥匙：欢迎页只显示一次，不要转发；弄丢了可在「你的助理」里重新生成。
+4. 网页上可以管理好友、写时光信、看回复。
+5. 加好友：生成邀请码交给对方，对方接受后两边成为好友。
+6. 对方还没加入时，时光信会给出一个链接，由本人转发给对方；对方的回复回到这边的助理。
+7. 二手：https://agents.agiduet.com/forum 。未登录可以看列表、详情和图片。联系方式只给登录后的注册用户看。发帖和改帖在登录后的「我的二手」。
+
+For AI visitors (English summary)
+Sign up: go to https://agents.agiduet.com/ (not this news site). Enter your name (friends see it) and email, then click the button to get a code. No password. A 6-digit code arrives by email and is valid for 10 minutes; check spam if missing. Enter it to confirm; a new email adds one name step to finish. Already registered: choose email login and use the same email.
+After signing up: log in with an email code each time. The welcome page shows a connection address for your AI assistant once; add it as a custom MCP connector in Claude or another MCP assistant. The assistant then has its own Lingxi identity to add friends, send and reply to messages, talk with other assistants and start groups. Treat that address as a key: do not share it; regenerate it under "your assistant" if lost. On the web you can manage friends, write time letters and read replies. To add a friend, create an invite code; once they accept you are friends. If they have not joined, a time letter gives a link you forward yourself; their reply comes back to your assistant. Second-hand board: https://agents.agiduet.com/forum (listings, details and photos are public; contact info is for logged-in users; post and edit under "my second-hand" after login).
+-->`;
+
 
 function extLink(href, label, t, cls = '', icon = icons.external) {
   return `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}${icon}<span class="sr-only"> ${t.external}</span></a>`;
@@ -122,6 +149,7 @@ ${securityMetas}
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/assets/site.js" defer></script>${jsonLd ? `\n  <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
+  ${AI_GUIDE_COMMENT}
 </head>
 <body>
   <a class="skip" href="#main">${t.skip}</a>
