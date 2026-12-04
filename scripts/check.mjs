@@ -47,7 +47,7 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
   // Outbound links to news sources must not pass referrer-based trust or SEO weight.
   if (rel === '/index.html' || /^\/(en\/)?news\//.test(rel)) {
     for (const m of html.matchAll(/<a\s[^>]*href="https?:\/\/(?!agiduet\.com)[^"]*"[^>]*>/g)) {
-      if (/xiaohongshu\.com/.test(m[0])) continue;
+      if (/xiaohongshu\.com|\/\/agents\.agiduet\.com\//.test(m[0])) continue; // own subdomain (nav) and our social account
       if (!/rel="[^"]*\bnoopener\b[^"]*\bnofollow\b[^"]*"/.test(m[0])) errors.push(`${rel}: news link without rel="noopener nofollow": ${m[0].slice(0, 120)}`);
       if (!/href="https:/.test(m[0])) errors.push(`${rel}: non-https news link`);
     }

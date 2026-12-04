@@ -79,6 +79,7 @@ function layout({ lang, key, slug, title, description, body, ogImage, jsonLd }) 
   const navItems = [
     { key: 'home', href: pagePath(lang), label: t.nav.news },
     { key: 'archive', href: pagePath(lang, 'news'), label: t.nav.archive },
+    { key: 'market', href: links.lingxi.market, label: t.nav.market },
     { key: 'lab', href: pagePath(lang, 'lab'), label: t.nav.lab },
     { key: 'contact', href: pagePath(lang, 'contact'), label: t.nav.contact },
   ];
@@ -140,6 +141,7 @@ ${body}
       <ul class="footer-links">
         <li><a href="${pagePath(lang)}">${t.nav.news}</a></li>
         <li><a href="${pagePath(lang, 'news')}">${t.nav.archive}</a></li>
+        <li><a href="${links.lingxi.market}">${t.nav.market}</a></li>
         <li><a href="${pagePath(lang, 'lab')}">${t.nav.lab}</a></li>
         <li><a href="${pagePath(lang, 'contact')}">${t.nav.contact}</a></li>
         <li><a href="${pagePath(other, slug)}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" data-lang="${other}">${content[other].langName}</a></li>
