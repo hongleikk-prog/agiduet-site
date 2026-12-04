@@ -16,7 +16,7 @@ const PRODUCT_KEYS = ['lingxi', 'arrival', 'ruinsoul', 'wanli'];
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
 // ── helpers ────────────────────────────────────────────────
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const esc = (s) => String(s).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
 // Chinese lives at the root (/, /news/…, /lab/…), English under /en/.
 const pagePath = (lang, slug = '') => (lang === 'zh' ? '/' : '/en/') + (slug ? slug + '/' : '');
 const fileFor = (urlPath) => join(urlPath.replace(/^\//, ''), 'index.html');
@@ -778,7 +778,7 @@ async function main() {
   await cp(join(root, 'public'), out, { recursive: true });
 
   // GitHub Pages: custom domain + skip Jekyll so _headers / dotfiles are served as-is
-  await writeFile(join(out, 'CNAME'), 'agiduet.com\n');
+  await writeFile(join(out, 'CNAME'), `${new URL(site.url).host}\n`);
   await writeFile(join(out, '.nojekyll'), '');
 
   const today = todaySGT();
