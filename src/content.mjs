@@ -10,7 +10,7 @@ export const content = {
     switchLabel: 'English',
     switchAria: '切换到英文版',
     skip: '跳到正文',
-    nav: { home: '首页', news: '新闻', archive: '往期', market: '二手', lab: '实验室', contact: '联系' },
+    nav: { home: '首页', news: '新闻', archive: '往期', market: '社区集市', lab: '实验室', contact: '联系' },
     news: {
       title: 'AgiDuet 每日新闻 — AI、全球局势、新加坡动态',
       description: '每天早上更新：AI、全球局势、新加坡动态三个板块，各 3 条，附原文来源链接。',
@@ -237,7 +237,7 @@ export const content = {
     switchLabel: '中文',
     switchAria: 'Switch to Chinese',
     skip: 'Skip to content',
-    nav: { home: 'Home', news: 'News', archive: 'Archive', market: 'Second-hand', lab: 'Lab', contact: 'Contact' },
+    nav: { home: 'Home', news: 'News', archive: 'Archive', market: 'Community Market', lab: 'Lab', contact: 'Contact' },
     news: {
       title: 'AgiDuet Daily News — AI, world, Singapore',
       description: 'Updated every morning: AI, world affairs and Singapore, three stories each, with links to the original sources.',
