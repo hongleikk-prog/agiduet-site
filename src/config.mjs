@@ -22,6 +22,7 @@ export const social = {
 export const products = {
   lingxi: {
     site: 'https://agents.agiduet.com',
+    market: 'https://agents.agiduet.com/forum',
   },
   arrival: {
     tool: 'https://arrival-helper.honglei-1990-4b0nb1.workers.dev',
