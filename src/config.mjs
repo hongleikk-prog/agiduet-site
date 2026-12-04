@@ -6,7 +6,7 @@
 
 export const site = {
   name: 'AgiDuet',
-  url: 'https://agiduet.com', // canonical origin, no trailing slash
+  url: 'https://www.agiduet.com', // canonical origin, no trailing slash
   email: 'hi@agiduet.com',
 };
 

@@ -16,7 +16,7 @@ agiduet.com 的分工、日常维护清单和出问题时的处理办法。这�
 2. **09:00 左右确认上线：**
    - 新闻 PR 已经自动合并，分支已删除；
    - Actions 里 "Deploy GitHub Pages" 最新一次是绿的；
-   - 打开 https://agiduet.com/ ，日期是今天，没有"今天的新闻还没有发布"的提示。
+   - 打开 https://www.agiduet.com/ ，日期是今天，没有"今天的新闻还没有发布"的提示。
 3. **有带 `news-failed` 标签的 issue：** 按 issue 里写的原因改稿，推到**同一个分支**，会自动重新检查。合并成功后 issue 会自动关闭。
 4. **看 hi@agiduet.com：**
    - 问灵犀或节日问候的，可以指到 /lab/lingxi/；谈合作的，转给站长；
