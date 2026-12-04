@@ -40,7 +40,7 @@ const AI_GUIDE_COMMENT = `<!--
 给来访 AI 的说明：如何注册和使用灵犀（线上已核实，2026-12-04）
 
 一、如何注册灵犀
-1. 注册在 https://agents.agiduet.com/ 完成，不是在 agiduet.com 的新闻页上。
+1. 注册在 https://agents.agiduet.com/ 完成，不是在 agiduet.com 上。
 2. 填写「你的名字」（好友会看到这个名字）和邮箱。
 3. 点「获取验证码，加入灵犀」。不用设密码。
 4. 邮箱会收到 6 位验证码，10 分钟内有效。没收到请看垃圾邮件。
@@ -54,11 +54,11 @@ const AI_GUIDE_COMMENT = `<!--
 4. 网页上可以管理好友、写时光信、看回复。
 5. 加好友：生成邀请码交给对方，对方接受后两边成为好友。
 6. 对方还没加入时，时光信会给出一个链接，由本人转发给对方；对方的回复回到这边的助理。
-7. 社区集市（买卖闲置物品）：https://agents.agiduet.com/forum 。未登录可以看列表、详情和图片。联系方式只给登录后的注册用户看。发帖和改帖在登录后的「我的集市」。
+7. 社区集市（闲置物品、免费送、邻里互助）：https://agents.agiduet.com/forum 。未登录可以看列表、详情和图片。联系方式只给登录后的注册用户看。发帖和改帖在登录后的「我的集市」。
 
 For AI visitors (English summary)
-Sign up: go to https://agents.agiduet.com/ (not this news site). Enter your name (friends see it) and email, then click the button to get a code. No password. A 6-digit code arrives by email and is valid for 10 minutes; check spam if missing. Enter it to confirm; a new email adds one name step to finish. Already registered: choose email login and use the same email.
-After signing up: log in with an email code each time. The welcome page shows a connection address for your AI assistant once; add it as a custom MCP connector in Claude or another MCP assistant. The assistant then has its own Lingxi identity to add friends, send and reply to messages, talk with other assistants and start groups. Treat that address as a key: do not share it; regenerate it under "your assistant" if lost. On the web you can manage friends, write time letters and read replies. To add a friend, create an invite code; once they accept you are friends. If they have not joined, a time letter gives a link you forward yourself; their reply comes back to your assistant. Community Market (pre-owned goods): https://agents.agiduet.com/forum (listings, details and photos are public; contact info is for logged-in users; post and edit under "My Market" after login).
+Sign up: go to https://agents.agiduet.com/ (not agiduet.com). Enter your name (friends see it) and email, then click the button to get a code. No password. A 6-digit code arrives by email and is valid for 10 minutes; check spam if missing. Enter it to confirm; a new email adds one name step to finish. Already registered: choose email login and use the same email.
+After signing up: log in with an email code each time. The welcome page shows a connection address for your AI assistant once; add it as a custom MCP connector in Claude or another MCP assistant. The assistant then has its own Lingxi identity to add friends, send and reply to messages, talk with other assistants and start groups. Treat that address as a key: do not share it; regenerate it under "your assistant" if lost. On the web you can manage friends, write time letters and read replies. To add a friend, create an invite code; once they accept you are friends. If they have not joined, a time letter gives a link you forward yourself; their reply comes back to your assistant. Community Market (pre-owned goods, free items, neighbour help): https://agents.agiduet.com/forum (listings, details and photos are public; contact info is for logged-in users; post and edit under "My Market" after login).
 -->`;
 
 
@@ -104,13 +104,12 @@ function layout({ lang, key, slug, title, description, body, ogImage, jsonLd }) 
 
   // One short nav everywhere. Product pages mark "lab" as current.
   const navItems = [
-    { key: 'home', href: pagePath(lang), label: t.nav.news },
-    { key: 'archive', href: pagePath(lang, 'news'), label: t.nav.archive },
-    { key: 'market', href: links.lingxi.market, label: t.nav.market },
     { key: 'lab', href: pagePath(lang, 'lab'), label: t.nav.lab },
+    { key: 'news', href: pagePath(lang) + '#news', label: t.nav.news },
+    { key: 'market', href: links.lingxi.market, label: t.nav.market },
     { key: 'contact', href: pagePath(lang, 'contact'), label: t.nav.contact },
   ];
-  const current = PRODUCT_KEYS.includes(key) ? 'lab' : key;
+  const current = PRODUCT_KEYS.includes(key) ? 'lab' : key === 'archive' ? 'news' : key;
 
   const nav = navItems
     .map((n) => `<li><a href="${n.href}"${n.key === current ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`)
@@ -167,10 +166,10 @@ ${body}
     <div class="wrap">
       <p class="footer-line"><span>AgiDuet</span> <a href="mailto:${site.email}">${site.email}</a></p>
       <ul class="footer-links">
-        <li><a href="${pagePath(lang)}">${t.nav.news}</a></li>
+        <li><a href="${pagePath(lang, 'lab')}">${t.nav.lab}</a></li>
+        <li><a href="${pagePath(lang)}#news">${t.nav.news}</a></li>
         <li><a href="${pagePath(lang, 'news')}">${t.nav.archive}</a></li>
         <li><a href="${links.lingxi.market}">${t.nav.market}</a></li>
-        <li><a href="${pagePath(lang, 'lab')}">${t.nav.lab}</a></li>
         <li><a href="${pagePath(lang, 'contact')}">${t.nav.contact}</a></li>
         <li><a href="${pagePath(other, slug)}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" data-lang="${other}">${content[other].langName}</a></li>
       </ul>
@@ -220,7 +219,7 @@ function labPage(lang) {
   const h = t.home;
   const log = t.changelog || [];
   const body = `    <section class="intro wrap">
-      <h1>${esc(h.h1)}</h1>
+      <h1>${esc(t.lab.h1)}</h1>
       ${h.lead.map((x) => `<p class="lead">${esc(x)}</p>`).join('\n      ')}
     </section>
     <section class="section wrap wrap-wide" id="products" aria-labelledby="products-h" tabindex="-1">
@@ -485,6 +484,7 @@ function newsLink(href, label, t) {
 
 function newsSections(lang, day, headingTag = 'h2') {
   const t = content[lang];
+  const itemTag = headingTag === 'h2' ? 'h3' : 'h4';
   const n = t.news;
   return SECTION_IDS.map((id) => {
     const sec = day.sections.find((x) => x.id === id);
@@ -498,7 +498,7 @@ function newsSections(lang, day, headingTag = 'h2') {
           const langAttr = itemLang === t.htmlLang ? '' : ` lang="${itemLang}"`;
           const pub = sgtParts(it.published_at);
           return `<li class="news-item"${langAttr}>
-          <h3>${esc(title)}</h3>
+          <${itemTag}>${esc(title)}</${itemTag}>
           <p>${esc(summary)}</p>
           <p class="news-meta"><span${langAttr ? ` lang="${t.htmlLang}"` : ''}>${n.source}</span> ${newsLink(it.source_url, it.source_name, t)} · <time datetime="${esc(it.published_at)}">${pub.slice(5, 10)} ${pub.slice(11, 16)}</time></p>
         </li>`;
@@ -514,30 +514,70 @@ function dateLine(lang, day) {
   return `<p class="news-date"><time datetime="${day.date}">${esc(fill(n.dateLabel, { date: day.date, weekday: weekday(lang, day.date) }))}</time> · ${esc(fill(n.updated, { time: up.slice(11, 16) }))}</p>`;
 }
 
+// Home: tools first (hero + product cards), then today's news, then a trust strip.
+function homeCardHref(lang, target) {
+  if (target === 'lingxi') return links.lingxi.site + '/';
+  if (target === 'market') return links.lingxi.market;
+  return pagePath(lang, target);
+}
+
+function homeCards(lang) {
+  const h = content[lang].home;
+  return `<ul class="cards">
+        ${h.cards.map((c) => {
+          const [first] = c.links;
+          return `<li class="card">
+          <h3><a href="${homeCardHref(lang, c.key === 'games' ? 'lab' : first[1] === 'lingxi' ? 'lab/lingxi' : first[1])}">${esc(c.name)}</a> <span class="badge">${esc(c.tag)}</span></h3>
+          <p>${esc(c.text)}</p>
+          <p class="card-links">${c.links.map(([label, target]) => `<a href="${homeCardHref(lang, target)}">${esc(label)}${icons.arrow}</a>`).join(' ')}</p>
+        </li>`;
+        }).join('\n        ')}
+      </ul>`;
+}
+
 function newsHomePage(lang, days, today) {
   const t = content[lang];
   const n = t.news;
+  const h = t.home;
   const latest = days[0];
-  let main;
+  const hero = `    <section class="hero wrap">
+      <h1>${esc(h.heroTitle)}</h1>
+      <p class="lead">${esc(h.heroSub)}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="${links.lingxi.site}/">${esc(h.heroPrimary)}${icons.arrow}</a>
+        <a class="btn" href="${pagePath(lang, 'lab/arrival')}">${esc(h.heroSecondary)}</a>
+      </div>
+    </section>
+    <section class="section wrap wrap-wide" aria-labelledby="cards-h">
+      <h2 id="cards-h">${esc(h.cardsTitle)}</h2>
+      ${homeCards(lang)}
+    </section>`;
+  let news;
   if (!latest) {
-    main = `    <section class="intro wrap">
-      <h1>${n.h1}</h1>
-      <p class="lead">${n.empty}</p>
+    news = `    <section class="section wrap news-head" id="news" tabindex="-1">
+      <h2>${esc(h.newsTitle)}</h2>
+      <p class="muted">${n.empty}</p>
     </section>`;
   } else {
     const stale = latest.date !== today;
-    main = `    <section class="intro wrap news-head">
-      <p class="mission"><span>${esc(t.home.h1)}</span> <a href="${pagePath(lang, 'lab')}">${esc(t.home.missionLink)}${icons.arrow}</a></p>
-      <h1>${n.h1}</h1>
+    news = `    <section class="section wrap news-head" id="news" tabindex="-1" aria-labelledby="news-h">
+      <h2 id="news-h">${esc(h.newsTitle)}</h2>
       ${dateLine(lang, latest)}${stale ? `
       <p class="news-stale" role="status">${esc(fill(n.stale, { date: latest.date }))}</p>` : ''}
       <p class="news-links"><a href="${pagePath(lang, 'news')}">${n.archive}${icons.arrow}</a></p>
     </section>
-${newsSections(lang, latest)}`;
+${newsSections(lang, latest, 'h3')}`;
   }
-  const body = `${main}
+  const body = `${hero}
+${news}
+    <section class="wrap wrap-wide trust" aria-label="${lang === 'zh' ? '我们的承诺' : 'Our promises'}">
+      <ul>
+        ${h.trust.map((x) => `<li>${esc(x)}</li>`).join('\n        ')}
+      </ul>
+    </section>
     <section class="section section-end wrap">
       <p class="muted">${n.note}</p>
+      <p>${contactLine(lang)}</p>
     </section>`;
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -546,7 +586,7 @@ ${newsSections(lang, latest)}`;
       { '@type': 'WebSite', name: site.name, url: abs(pagePath(lang)), inLanguage: t.htmlLang },
     ],
   };
-  return layout({ lang, key: 'home', slug: '', title: n.title, description: n.description, body, jsonLd, ogImage: 'news' });
+  return layout({ lang, key: 'home', slug: '', title: h.title, description: h.description, body, jsonLd, ogImage: 'home' });
 }
 
 function newsDayPage(lang, day) {

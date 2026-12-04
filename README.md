@@ -38,7 +38,7 @@ npm run preview   # serves dist/ at http://localhost:4321
 
 ## URLs
 
-- `/` — the Chinese daily-news homepage; `/en/` is the English one. There is no automatic language redirect; `/zh/` is a redirect page to `/`. The switcher stores the chosen language in `localStorage` (`agiduet-lang`), which nothing reads yet.
+- `/` — the Chinese homepage (since 2026-12-04: hero, four product cards, today's news, trust strip); `/en/` is the English one. There is no automatic language redirect; `/zh/` is a redirect page to `/`. The switcher stores the chosen language in `localStorage` (`agiduet-lang`), which nothing reads yet.
 - Chinese pages at the root, English under `/en/`: news home, `news/`, `lab/` (+ `lab/lingxi/`, `lab/arrival/`, `lab/ruinsoul/`, `lab/wanli/`), `contact/`. `/about/` and `/en/about/` (removed 2026-12) are redirect pages to `/` and `/en/`.
 - Every page has a title, meta description, canonical, Open Graph tags, `hreflang` alternates (+ `x-default` → zh), and an entry in `sitemap.xml`.
 

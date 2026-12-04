@@ -223,7 +223,7 @@ h1 .status { font-size: .8rem; vertical-align: .55em; }
 .news-list { list-style: none; padding: 0; margin: 0; }
 .news-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
 .news-item:last-child { border-bottom: 0; }
-.news-item h3 { font-size: 1.05rem; margin: 0 0 .3em; line-height: 1.5; }
+.news-item h3, .news-item h4 { font-size: 1.05rem; margin: 0 0 .3em; line-height: 1.5; }
 .news-item p { margin: 0 0 .3em; color: var(--ink-2); }
 .news-meta { font-size: .88rem; color: var(--ink-3) !important; font-variant-numeric: tabular-nums; }
 .news-meta a { color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: .2em; }
@@ -237,3 +237,23 @@ h1 .status { font-size: .8rem; vertical-align: .55em; }
 .mission { font-size: .95rem; color: var(--ink-2); margin-bottom: 1.2em; }
 .mission a { display: inline-flex; align-items: center; gap: .3em; text-decoration: none; margin-left: .4em; white-space: nowrap; }
 .mission a:hover { text-decoration: underline; }
+
+/* home (2026-12): hero, product cards, trust strip */
+.hero { padding-top: 48px; padding-bottom: 4px; }
+.hero h1 { margin-bottom: .35em; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; background: var(--paper); }
+.card h3 { font-size: 1.15rem; margin: 0 0 .45em; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2em .8em; }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.badge { font-size: .78rem; font-weight: normal; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 0 .65em; line-height: 1.6; white-space: nowrap; }
+.card p { color: var(--ink-2); margin: 0 0 .8em; }
+.card .card-links { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.card-links a { display: inline-flex; align-items: center; gap: .3em; text-decoration: none; }
+.card-links a:hover { text-decoration: underline; }
+.trust ul { list-style: none; margin: 40px 0 0; padding: 14px 18px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 6px; display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: .9rem; color: var(--ink-2); }
+.trust li::before { content: "✓"; color: var(--accent); margin-right: .45em; }
+@media (max-width: 720px) {
+  .hero { padding-top: 32px; }
+  .cards { grid-template-columns: 1fr; }
+}
