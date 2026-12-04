@@ -10,9 +10,9 @@ The site is deployed with GitHub Pages from the `dist/` folder, using [`.github/
 - **Trigger:** a push to `main`, or a manual **Run workflow** (`workflow_dispatch`).
 - **Build:** Node 20, then `npm ci || npm install` and `npm run build`.
 - **Publish:** `actions/configure-pages`, `actions/upload-pages-artifact` (`path: dist`), `actions/deploy-pages`.
-- **Custom domain:** `agiduet.com` (written to `dist/CNAME` at build time). `dist/.nojekyll` is also emitted so GitHub does not run Jekyll.
+- **Custom domain:** `www.agiduet.com` (written to `dist/CNAME` at build time from `site.url` in `src/config.mjs`). `dist/.nojekyll` is also emitted so GitHub does not run Jekyll.
 
-Pages → Source is **GitHub Actions** (already set; the site deploys from `pages.yml`). DNS for agiduet.com already points at GitHub Pages.
+Pages → Source is **GitHub Actions** (already set; the site deploys from `pages.yml`). DNS already points both `agiduet.com` and `www.agiduet.com` at GitHub Pages; the apex redirects to `www`.
 
 ## Local commands
 
