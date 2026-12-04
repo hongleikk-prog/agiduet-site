@@ -67,7 +67,7 @@ async function checkLink(url) {
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 12000);
     try {
-      return await fetch(url, { method, redirect: 'follow', signal: ctl.signal, headers: { 'user-agent': 'Mozilla/5.0 (compatible; agiduet-news-linkcheck/1.0; +https://agiduet.com/)', accept: 'text/html,*/*' } });
+      return await fetch(url, { method, redirect: 'follow', signal: ctl.signal, headers: { 'user-agent': 'Mozilla/5.0 (compatible; agiduet-news-linkcheck/1.0; +https://www.agiduet.com/)', accept: 'text/html,*/*' } });
     } finally { clearTimeout(timer); }
   };
   const once = async () => {
