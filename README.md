@@ -31,7 +31,7 @@ npm run preview   # serves dist/ at http://localhost:4321
 | `src/config.mjs` | **All external links** (tool, Xiaohongshu, web game play link) and the contact email. The Ruinsoul page links only to the self-hosted web build at `/play/ruinsoul/` — no store or download links. |
 | `src/content.mjs` | All page copy, Chinese and English. |
 | `src/art.mjs` | Logo, favicon and two small line icons (inline SVG). No illustrations. |
-| `public/assets/site.css` | Styles (light + dark mode). |
+| `public/assets/site.css` | Styles (one dark theme, shared with 灵犀). |
 | `public/` | Copied as-is into `dist/` (`CNAME`, `.nojekyll`, `_headers`, icons, OG images, manifest). GitHub Pages ignores `_headers` (only Cloudflare Pages / Netlify read it), so its security and cache headers are not sent today; the CSP and referrer policy are set per page with `<meta>` instead. |
 | `scripts/build.mjs` | Page templates, sitemap.xml, robots.txt, 404 page, and the `CNAME` / `.nojekyll` files. |
 | `scripts/make-assets.mjs` | Dev-only: regenerates OG images (`public/og/*.png`) and PNG/ICO icons with local headless Chrome (`CHROME=/path/to/chrome node scripts/make-assets.mjs`). Not part of the build. |
@@ -58,7 +58,7 @@ Binary icons, OG images and product screenshots (`assets/bin/shots/*.webp.b64` �
 ## Design rules (2026-11 redesign)
 
 - Off-white paper (`#FAF9F6`), ink text, one cinnabar accent (`#A8322A`) for links, the primary button and the current nav item.
-- Left-aligned, mostly single column (720px text, 1040px for product rows). No hero banners, cards, shadows, gradients, blur, glow or pill buttons; radius ≤ 6px.
+- Same look as 灵犀 (agents.agiduet.com): dark night-blue ground with a faint grid, warm (people) and cool (AI) light, cards with thin borders, "aurora hairline" buttons (dark fill, 1px warm→cool gradient border). Mostly single column (720px text, 1040px for product rows).
 - Real product screenshots only (fake sample data if a passport or name is visible). Products without screenshots get text only.
 - Copy states facts. Unconfirmed numbers or dates are left out — the home page `changelog` in `src/content.mjs` stays empty (and hidden) until real entries are confirmed.
 
