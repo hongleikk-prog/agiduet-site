@@ -142,7 +142,7 @@ export const content = {
           '照着生成的对照卡在官网填写。',
           '如果选择代提交，提交成功后我们把官方确认结果发给你。',
         ],
-        toolShotAlt: '入境卡填写助手手机界面',
+        toolShotAlt: '入境卡填写助手手机界面：按官网顺序逐项填写泰国入境卡',
         faqTitle: '常见问题',
         faq: [
           { q: '入境卡不是免费的吗？', a: '是的，大多数官方申报本身免费，你可以自己填。我们的填写工具、人工核对和代提交也免费。' },
@@ -381,7 +381,7 @@ export const content = {
           'Copy the reference card into the official site.',
           'If you chose “We submit”, we send you the official confirmation once it is filed.',
         ],
-        toolShotAlt: 'Arrival Card Helper on a phone',
+        toolShotAlt: 'Arrival Card Helper on a phone: filling the Thailand arrival card field by field',
         faqTitle: 'FAQ',
         faq: [
           { q: 'Aren’t arrival cards free?', a: 'Yes, most official declarations are free and you can file them yourself. Our filling tool, review and filing are free too.' },
