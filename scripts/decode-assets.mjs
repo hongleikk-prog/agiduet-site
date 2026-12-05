@@ -27,6 +27,11 @@ const assets = [
   ['assets/bin/shots/wanli-story.webp.b64', 'public/assets/shots/wanli-story.webp'],
   ['assets/bin/shots/wanli-kb.webp.b64', 'public/assets/shots/wanli-kb.webp'],
   ['assets/bin/shots/ruinsoul-home.webp.b64', 'public/assets/shots/ruinsoul-home.webp'],
+  // 两个游戏「添加到主屏幕」用的图标
+  ['assets/bin/icons/wanli-512.png.b64', 'public/play/wanli/icon-512.png'],
+  ['assets/bin/icons/wanli-180.png.b64', 'public/play/wanli/apple-touch-icon.png'],
+  ['assets/bin/icons/ruinsoul-512.png.b64', 'public/play/ruinsoul/icon-512.png'],
+  ['assets/bin/icons/ruinsoul-180.png.b64', 'public/play/ruinsoul/apple-touch-icon.png'],
 ];
 
 for (const [src, dest] of assets) {

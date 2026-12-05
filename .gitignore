@@ -9,6 +9,8 @@ public/icon-512.png
 public/og/*.png
 public/assets/shots/*.webp
 public/play/ruinsoul/art/
+public/play/*/icon-512.png
+public/play/*/apple-touch-icon.png
 public/play/ruinsoul/config/
 public/play/ruinsoul/assets/web-*.js
 assets/bin/ruinsoul/.web.tgz
