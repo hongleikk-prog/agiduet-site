@@ -67,6 +67,12 @@ Binary icons, OG images and product screenshots (`assets/bin/shots/*.webp.b64` �
 - Real product screenshots only (fake sample data if a passport or name is visible). Products without screenshots get text only.
 - Copy states facts. Unconfirmed numbers or dates are left out — the home page `changelog` in `src/content.mjs` stays empty (and hidden) until real entries are confirmed.
 
+## Games: add to home screen and offline
+
+- `scripts/build.mjs` → `writeGameOffline()` writes `manifest.webmanifest`, `pwa.js` (service-worker registration) and `sw.js` into `dist/play/wanli/` and `dist/play/ruinsoul/`. Each worker's scope is only its own game directory.
+- The page, scripts, styles and config are cached on install, under a cache named with a hash of those files. Ruinsoul art (`art/`, ~35 MB) is not pre-downloaded: each image is cached the first time it is used, in a cache named with a hash of all art. New versions wait until the game's pages are closed (no `skipWaiting`), so a running game never mixes old scripts with new config.
+- Home-screen icons: `assets/bin/icons/*.png.b64`, decoded into `public/play/<game>/icon-512.png` and `apple-touch-icon.png`. Saves stay in `localStorage`, as before.
+
 ## Self-hosted game: /play/wanli/
 
 - `public/play/wanli/game.js` and `game.css` are the script and styles of the 万历种田录 single-file build (live workers.dev version of 2026-11-30, archived in the game's private source repo), moved out of the HTML. The Google Fonts link was removed (the game falls back to system Songti).

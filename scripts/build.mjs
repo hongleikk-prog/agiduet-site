@@ -709,11 +709,15 @@ function playWanliPage() {
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${abs('/og/wanli-zh.png')}">
   <meta name="theme-color" content="#f3ead8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="万历种田录">
+  <link rel="manifest" href="/play/wanli/manifest.webmanifest">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/play/wanli/apple-touch-icon.png">
   <link rel="stylesheet" href="/play/wanli/game.css">
   <script type="module" src="/play/wanli/game.js"></script>
+  <script type="module" src="pwa.js"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -802,11 +806,15 @@ function playRuinsoulPage() {
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${abs('/og/ruinsoul-zh.png')}">
   <meta name="theme-color" content="#14131a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="墟界仙踪">
+  <link rel="manifest" href="/play/ruinsoul/manifest.webmanifest">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/play/ruinsoul/apple-touch-icon.png">
   <link rel="stylesheet" href="/play/ruinsoul/assets/game.css">
   <script type="module" src="/play/ruinsoul/assets/game.js"></script>
+  <script type="module" src="pwa.js"></script>
 </head>
 <body>
 <div id="app"><div class="loading">载入中……</div></div>
@@ -870,6 +878,124 @@ async function stampToolWorker() {
   await writeFile(sw, (await readFile(sw, 'utf8')).replace('__BUILD__', h.digest('hex').slice(0, 12)));
 }
 
+// 两个游戏的「添加到主屏幕」和离线打开。
+// 每个游戏有自己的 manifest.webmanifest 和 sw.js（作用范围只在自己的目录）。
+// 页面和脚本在安装时整体缓存，版本号 = 这些文件内容的哈希；墟界仙踪的图片（约 35 MB）
+// 不预先下载，用到哪张存哪张，图片内容一变就换一个缓存。
+// 新版本不抢着接管：等这个游戏的页面都关掉后再换，免得玩到一半脚本和配置对不上。
+const GAMES = {
+  wanli: {
+    name: '万历种田录', short: '万历种田录', color: '#f3ead8',
+    description: '明朝万历年间的种田经营游戏，在浏览器里玩，存档保存在本机。',
+    shell: (files) => files.filter((f) => !f.startsWith('icon-') && f !== 'sw.js'),
+  },
+  ruinsoul: {
+    name: '墟界仙踪：挂机修仙', short: '墟界仙踪', color: '#14131a',
+    description: '挂机修仙小游戏，在浏览器里玩，存档保存在本机。',
+    shell: (files) => files.filter((f) => (!f.startsWith('art/') || f === 'art/manifest.json') && f !== 'sw.js' && !f.startsWith('icon-')),
+    lazy: 'art/',
+  },
+};
+
+async function listFiles(dir, base = '') {
+  const out2 = [];
+  for (const e of await readdir(join(dir, base), { withFileTypes: true })) {
+    const rel = base ? `${base}/${e.name}` : e.name;
+    if (e.isDirectory()) out2.push(...await listFiles(dir, rel));
+    else out2.push(rel);
+  }
+  return out2.sort();
+}
+
+async function hashFiles(dir, files) {
+  const h = createHash('sha256');
+  for (const f of files) h.update(f).update(await readFile(join(dir, f)));
+  return h.digest('hex').slice(0, 12);
+}
+
+// 放在每个游戏自己的目录里，这样它也在离线缓存的范围内。
+const PWA_JS = `// 离线缓存：打开过一次以后，没网也能打开（存档本来就在本机浏览器里）。由 scripts/build.mjs 生成。
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register(new URL('sw.js', location.href)).catch(() => { /* 不能离线也照样能玩 */ });
+}
+`;
+
+function gameManifest(key, g) {
+  return `${JSON.stringify({
+    name: `${g.name} · AgiDuet`,
+    short_name: g.short,
+    description: g.description,
+    lang: 'zh-CN',
+    start_url: './',
+    scope: './',
+    display: 'standalone',
+    background_color: g.color,
+    theme_color: g.color,
+    icons: [
+      { src: `/play/${key}/icon-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: `/play/${key}/apple-touch-icon.png`, sizes: '180x180', type: 'image/png' },
+    ],
+  }, null, 2)}\n`;
+}
+
+function gameWorker(key, shellFiles, version, lazy, lazyVersion) {
+  const files = ['./', ...shellFiles.filter((f) => f !== 'index.html')];
+  return `// ${GAMES[key].name}：离线缓存（由 scripts/build.mjs 生成，不要手改）。
+const SHELL = '${key}-shell-${version}';
+const LAZY = ${lazy ? `'${key}-art-${lazyVersion}'` : 'null'};
+const LAZY_PREFIX = ${lazy ? `'${lazy}'` : 'null'};
+const FILES = ${JSON.stringify(files)};
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)));
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys
+    .filter((k) => k.startsWith('${key}-') && k !== SHELL && k !== LAZY)
+    .map((k) => caches.delete(k)))));
+});
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  const scope = new URL(self.registration.scope);
+  if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
+  const rel = url.pathname.slice(scope.pathname.length);
+  // 页面：先联网拿最新的，没网用缓存。
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).catch(() => caches.match('./', { cacheName: SHELL })));
+    return;
+  }
+  // 图片：用到时才下载，存起来下次直接用。
+  if (LAZY && rel.startsWith(LAZY_PREFIX) && rel !== LAZY_PREFIX + 'manifest.json') {
+    e.respondWith(caches.open(LAZY).then(async (c) => {
+      const hit = await c.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      const res = await fetch(req);
+      if (res.ok) c.put(req, res.clone());
+      return res;
+    }));
+    return;
+  }
+  // 脚本、样式、配置：用这个版本缓存好的，缓存里没有再联网。
+  e.respondWith(caches.match(req, { cacheName: SHELL, ignoreSearch: true }).then((hit) => hit || fetch(req)));
+});
+`;
+}
+
+async function writeGameOffline() {
+  for (const [key, g] of Object.entries(GAMES)) {
+    const dir = join(out, 'play', key);
+    await writeFile(join(dir, 'manifest.webmanifest'), gameManifest(key, g));
+    await writeFile(join(dir, 'pwa.js'), PWA_JS);
+    const all = await listFiles(dir);
+    const shell = g.shell(all);
+    const version = await hashFiles(dir, shell);
+    const lazyVersion = g.lazy ? await hashFiles(dir, all.filter((f) => f.startsWith(g.lazy))) : '';
+    await writeFile(join(dir, 'sw.js'), gameWorker(key, shell, version, g.lazy, lazyVersion));
+  }
+}
+
 async function write(rel, data) {
   const file = join(out, rel);
   await mkdir(dirname(file), { recursive: true });
@@ -901,6 +1027,7 @@ async function main() {
   await write('play/ruinsoul/index.html', playRuinsoulPage());
   await write('tool/arrival/index.html', arrivalToolPage());
   await stampToolWorker();
+  await writeGameOffline();
   for (const lang of LANGS) {
     for (const p of PAGES) {
       const html = p.key === 'home' ? newsHomePage(lang, days, today) : builders[p.key](lang);
