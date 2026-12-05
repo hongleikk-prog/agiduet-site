@@ -1,0 +1,15 @@
+{
+  "name": "入境卡填写助手 · AgiDuet",
+  "short_name": "入境卡",
+  "description": "拍护照在手机本地识别，生成对照卡，照着官网填泰国、马来西亚、新加坡、印尼、韩国电子入境卡。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070B18",
+  "theme_color": "#070B18",
+  "icons": [
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

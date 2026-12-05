@@ -1,6 +1,7 @@
 // Zero-dependency static site generator for agiduet.com.
 // Usage: node scripts/build.mjs   →   writes the site to ./dist
-import { mkdir, rm, writeFile, cp, readdir, stat } from 'node:fs/promises';
+import { mkdir, rm, writeFile, readFile, cp, readdir, stat } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -297,7 +298,7 @@ function arrivalPage(lang) {
   const p = t.products.arrival;
   const L = links.arrival;
   const btns = [
-    L.tool && extLink(L.tool, p.ctaPrimary, t, 'btn btn-primary'),
+    L.tool && `<a class="btn btn-primary" href="${L.tool}"${lang === 'zh' ? '' : ' hreflang="zh-CN"'}>${p.ctaPrimary}${icons.arrow}</a>`,
     L.xiaohongshu && extLink(L.xiaohongshu, p.ctaXhs, t, 'btn'),
   ].filter(Boolean).join('\n          ');
 
@@ -718,6 +719,60 @@ function playWanliPage() {
 `;
 }
 
+// 入境卡填写助手 /tool/arrival/：纯前端，识别在手机本地完成（Tesseract.js 放在 ocr/ 目录）。
+// 它自己的 CSP：识别用 WebAssembly（'wasm-unsafe-eval'），后台识别线程和离线缓存要 worker-src 'self'，
+// 相机画面和截图预览是 blob:。不加统计脚本，不连任何第三方。
+const TOOL_CSP = "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
+function arrivalToolPage() {
+  const zh = content.zh.products.arrival;
+  const url = abs(links.arrival.tool);
+  return `<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="${TOOL_CSP}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>入境卡填写助手 — AgiDuet</title>
+  <meta name="description" content="${esc(zh.description)}">
+  <link rel="canonical" href="${url}">
+  <link rel="alternate" hreflang="zh-CN" href="${url}">
+  <link rel="alternate" hreflang="x-default" href="${url}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${site.name}">
+  <meta property="og:title" content="入境卡填写助手">
+  <meta property="og:description" content="${esc(zh.description)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${abs('/og/arrival-zh.png')}">
+  <meta name="theme-color" content="#070B18">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="入境卡">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="/lab/arrival/">← AgiDuet</a><h1 id="title">入境卡填写助手</h1><button class="ghost sm" id="clear" type="button">清除</button></header>
+<div class="prog" id="prog"><i></i><i></i><i></i><i></i><i></i></div>
+<p class="stepname" id="stepname"></p>
+<main id="app"><noscript><h2>入境卡填写助手</h2><p>这个工具需要开启 JavaScript。<a href="/lab/arrival/">返回介绍页</a></p></noscript></main>
+<div class="foot"><div class="in"><button class="ghost" id="back" type="button">← 上一步</button><button id="next" type="button">下一步 →</button></div></div>
+<input type="file" id="fPass" accept="image/*" aria-label="选择护照照片">
+<input type="file" id="fTicket" accept="image/*" aria-label="选择机票截图">
+<input type="file" id="fHotel" accept="image/*" aria-label="选择酒店截图">
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="modal" class="modal" hidden><div class="in">
+  <p><b>对照卡图片</b>　苹果手机：按住图片 → 存储到照片。</p>
+  <img id="cardImg" alt="对照卡图片">
+  <div class="row"><a id="dlLink" class="btn" href="#">下载图片</a><button id="shareBtn" type="button" hidden>发送给别人</button><button id="closeModal" class="ghost" type="button">关闭</button></div>
+</div></div>
+</body>
+</html>
+`;
+}
+
 // 墟界仙踪：挂机修仙, self-hosted. Built from the game's private source repo
 // (`npm run build:web`); game.js/game.css are committed as-is, config + art are decoded
 // from assets/bin/ruinsoul/*.b64 at build time (see scripts/decode-assets.mjs).
@@ -787,7 +842,7 @@ ${pair(slug)}
   </url>`);
     }
   }
-  for (const game of ['/play/wanli/', '/play/ruinsoul/']) {
+  for (const game of ['/play/wanli/', '/play/ruinsoul/', links.arrival.tool]) {
     urls.push(`  <url>
     <loc>${abs(game)}</loc>
     <lastmod>${BUILD_DATE}</lastmod>
@@ -801,6 +856,16 @@ ${urls.join('\n')}
 }
 
 // ── write ──────────────────────────────────────────────────
+// 离线缓存的版本号 = 工具页面和脚本内容的哈希；内容一变，手机上的缓存就会更新。
+async function stampToolWorker() {
+  const dir = join(out, 'tool', 'arrival');
+  const names = (await readdir(dir)).filter((f) => /\.(js|css|html|webmanifest)$/.test(f) && f !== 'sw.js').sort();
+  const h = createHash('sha256');
+  for (const f of names) h.update(f).update(await readFile(join(dir, f)));
+  const sw = join(dir, 'sw.js');
+  await writeFile(sw, (await readFile(sw, 'utf8')).replace('__BUILD__', h.digest('hex').slice(0, 12)));
+}
+
 async function write(rel, data) {
   const file = join(out, rel);
   await mkdir(dirname(file), { recursive: true });
@@ -830,6 +895,8 @@ async function main() {
   await write('404.html', notFoundPage());
   await write('play/wanli/index.html', playWanliPage());
   await write('play/ruinsoul/index.html', playRuinsoulPage());
+  await write('tool/arrival/index.html', arrivalToolPage());
+  await stampToolWorker();
   for (const lang of LANGS) {
     for (const p of PAGES) {
       const html = p.key === 'home' ? newsHomePage(lang, days, today) : builders[p.key](lang);

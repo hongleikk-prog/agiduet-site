@@ -51,7 +51,12 @@ Roles, the daily and weekly checklist, and what to do when something breaks: [`d
 - Cookie-free visit stats via GoatCounter (no consent banner). `count.js` is vendored at `public/assets/count.js` (copied from https://gc.zgo.at/count.js on 2026-12-01; upstream Last-Modified 2026-07-28, sha256 `792b7abd26c1fb6ae62906833e09a301251e2641816e69e4f95aba518f3fe3f0`) and loaded from `'self'`. The page CSP adds `https://agiduet.goatcounter.com` only to `img-src` and `connect-src` (sendBeacon, with an image fallback). `/play/wanli/` and `/play/ruinsoul/` keep their own CSP and do not load the script. Redirect stubs such as `/about/` also omit it.
 - No cookies, web fonts or other third-party scripts.
 - This is the brand site and says clearly that it is not an official government or visa site. Never add phone numbers, addresses or ID info.
-- The product links currently point to the temporary `workers.dev` addresses. When official addresses exist, update `src/config.mjs`.
+- Product links live in `src/config.mjs`.
+- The arrival card helper is self-hosted at `/tool/arrival/` (`public/tool/arrival/`, page shell from `arrivalToolPage()` in `scripts/build.mjs`). It is plain ES modules, no build step:
+  - `mrz.js` (passport MRZ parsing, ICAO 9303 check digits and corrections), `countries.js` (the five official forms: field order, labels, submission window; update `CHECKED` when re-verified), `model.js` (checks, submission window, calendar reminder), `parse.js` (ticket/hotel screenshots): pure, tested by `scripts/arrival.test.mjs`.
+  - `image.js`, `ocr.js`, `camera.js` (viewfinder with auto-capture), `store.js` (AES-GCM encrypted IndexedDB, non-extractable key), `app.js` (UI), `sw.js` (offline cache; `__BUILD__` is stamped with a content hash at build time).
+  - OCR is Tesseract.js 5.1.1 (Apache-2.0), vendored in `ocr/`: `tesseract.min.js`, `worker.min.js`, the two LSTM cores from tesseract.js-core 5.1.1, and `eng`/`chi_sim` 4.0.0_best_int traineddata from `@tesseract.js-data`. Nothing is loaded from a CDN, so it works where CDNs are blocked.
+  - Its own CSP (`TOOL_CSP`, also checked in `scripts/check.mjs`) adds `'wasm-unsafe-eval'`, `worker-src 'self'` and `blob:` images/media. No analytics on this page.
 
 Binary icons, OG images and product screenshots (`assets/bin/shots/*.webp.b64` → `public/assets/shots/`) live as base64 text in `assets/bin/` and are decoded into `public/` automatically at the start of `npm run build`. The GitHub Pages build does not need Chrome. To redraw them, run `CHROME=/path/to/chrome node scripts/make-assets.mjs`, then refresh the `.b64` files in `assets/bin/`.
 
