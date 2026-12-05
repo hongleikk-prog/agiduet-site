@@ -140,8 +140,7 @@ ${securityMetas}
   <meta property="og:locale" content="${t.ogLocale}">
   <meta property="og:locale:alternate" content="${content[other].ogLocale}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#070B18">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
