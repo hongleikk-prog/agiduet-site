@@ -2,6 +2,7 @@
 // Usage: node scripts/build.mjs   →   writes the site to ./dist
 import { mkdir, rm, writeFile, readFile, cp, readdir, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -76,9 +77,12 @@ const SHOTS = {
   wanliKb: { src: '/assets/shots/wanli-kb.webp', w: 600, h: 1298 },
   ruinsoulHome: { src: '/assets/shots/ruinsoul-home.webp', w: 600, h: 1298 },
 };
+// Screenshot URLs carry a content hash (?v=…), so a replaced image shows at once
+// instead of the copy browsers cached under the same name.
+const versioned = (src) => `${src}?v=${createHash('sha256').update(readFileSync(join(root, 'public', src))).digest('hex').slice(0, 10)}`;
 function shotImg(key, alt, { lazy = true, cls = 'shot' } = {}) {
   const s = SHOTS[key];
-  return `<img class="${cls}" src="${s.src}" width="${s.w}" height="${s.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
+  return `<img class="${cls}" src="${versioned(s.src)}" width="${s.w}" height="${s.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 }
 const PRODUCT_SHOT = { arrival: 'arrivalTool', wanli: 'wanliTitle', ruinsoul: 'ruinsoulHome' };
 
