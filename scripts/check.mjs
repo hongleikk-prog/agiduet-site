@@ -13,6 +13,10 @@ import { findPersonalInfo } from './news-lib.mjs';
 const SITE_CSP = "default-src 'self'; img-src 'self' data: https://agiduet.goatcounter.com; script-src 'self'; style-src 'self'; connect-src 'self' https://agiduet.goatcounter.com; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
 const GAME_CSP = "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
 const GAME_PAGES = ['/play/wanli/index.html', '/play/ruinsoul/index.html'];
+// The arrival card tool reads passports on the phone: WebAssembly OCR, a worker and the camera.
+// No analytics and no third-party connections there.
+const TOOL_CSP = "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
+const TOOL_PAGES = ['/tool/arrival/index.html'];
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 if (!existsSync(dist)) { console.error('dist/ not found — run `npm run build` first'); process.exit(1); }
@@ -30,9 +34,8 @@ const resolve = (urlPath) => {
 
 const errors = [];
 let links = 0;
-// The arrival tool's workers.dev address contains a personal name. It was kept on
-// purpose (2026-12-01); it is the only allowed exception to the personal-info scan.
-const ACCEPTED_PERSONAL_URLS = ['https://arrival-helper.honglei-1990-4b0nb1.workers.dev'];
+// Addresses that may contain a personal name. None now: the arrival tool moved to /tool/arrival/ (2026-12-05).
+const ACCEPTED_PERSONAL_URLS = [];
 const scrubAccepted = (text) => ACCEPTED_PERSONAL_URLS.reduce((t, u) => t.split(u).join(''), text);
 const LOCAL_PATH_RE = /\/Users\/[A-Za-z]|\/home\/(?!box\b)[a-z]|[A-Z]:\\Users\\/;
 const pages = new Map(); // rel → { isRedirect, noindex }
@@ -69,14 +72,14 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
   if (!/<meta name="description" content="[^"]+"/.test(html)) errors.push(`${rel}: missing description`);
   // Strict CSP everywhere; only the self-hosted game pages listed here get the
   // game CSP (inline style attributes allowed, scripts still 'self' only).
-  const expectedCsp = GAME_PAGES.includes(rel) ? GAME_CSP : SITE_CSP;
+  const expectedCsp = GAME_PAGES.includes(rel) ? GAME_CSP : TOOL_PAGES.includes(rel) ? TOOL_CSP : SITE_CSP;
   if (!html.includes('<meta http-equiv="Content-Security-Policy" content="' + expectedCsp + '">')) {
     errors.push(`${rel}: missing or unexpected CSP meta`);
   }
   const hasGoat = html.includes('data-goatcounter="https://agiduet.goatcounter.com/count"')
     && html.includes('src="/assets/count.js"');
-  if (isRedirect || GAME_PAGES.includes(rel)) {
-    if (hasGoat) errors.push(`${rel}: GoatCounter snippet must not appear on redirect or game pages`);
+  if (isRedirect || GAME_PAGES.includes(rel) || TOOL_PAGES.includes(rel)) {
+    if (hasGoat) errors.push(`${rel}: GoatCounter snippet must not appear on redirect, game or tool pages`);
   } else if (!hasGoat) {
     errors.push(`${rel}: missing self-hosted GoatCounter snippet`);
   }
@@ -111,9 +114,9 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
 }
 
 // zh/en parity: each Chinese page (root) has an English twin under /en/ and the
-// other way round; both link each other with hreflang. Games are Chinese-only.
+// other way round; both link each other with hreflang. Games and the arrival tool are Chinese-only.
 for (const [rel, p] of pages) {
-  if (p.isRedirect || p.noindex || rel.startsWith('/play/') || rel === '/404.html') continue;
+  if (p.isRedirect || p.noindex || rel.startsWith('/play/') || TOOL_PAGES.includes(rel) || rel === '/404.html') continue;
   const twin = rel.startsWith('/en/') ? rel.slice(3) : '/en' + rel;
   const tp = pages.get(twin);
   if (!tp || tp.isRedirect) { errors.push(`${rel}: no ${rel.startsWith('/en/') ? 'Chinese' : 'English'} counterpart at ${twin}`); continue; }
@@ -130,9 +133,12 @@ for (const file of files.filter((f) => /\.(xml|txt|webmanifest|json)$/.test(f) &
   const hits = findPersonalInfo(scrubAccepted(text));
   if (hits.length) errors.push(`/${relative(dist, file)}: personal or team information is not allowed: ${hits.join(', ')}`);
 }
-for (const file of files.filter((f) => /\.(js|css|html)$/.test(f) && f.startsWith(join(dist, 'play')))) {
+for (const file of files.filter((f) => /\.(js|css|html)$/.test(f) && (f.startsWith(join(dist, 'play')) || f.startsWith(join(dist, 'tool'))))) {
   const text = await readFile(file, 'utf8');
-  if (/honglei/i.test(scrubAccepted(text)) || LOCAL_PATH_RE.test(text)) errors.push(`/${relative(dist, file)}: personal name or local file path in game file`);
+  // The vendored OCR engine (tool/arrival/ocr/) is Emscripten output: its virtual file system
+  // has /home/web_user, which is not a local path. It is still scanned for names.
+  const vendored = file.startsWith(join(dist, 'tool', 'arrival', 'ocr'));
+  if (/honglei/i.test(scrubAccepted(text)) || (!vendored && LOCAL_PATH_RE.test(text))) errors.push(`/${relative(dist, file)}: personal name or local file path in game or tool file`);
 }
 
 if (!existsSync(join(dist, 'assets', 'count.js'))) errors.push('dist/assets/count.js is missing (vendored GoatCounter script)');

@@ -147,6 +147,7 @@ export const content = {
         faq: [
           { q: '入境卡不是免费的吗？', a: '是的，大多数官方申报本身免费，你可以自己填。我们的填写工具、人工核对和代提交也免费。' },
           { q: '护照照片会上传吗？', a: '自助版里，护照照片在你自己的手机上识别，不上传。' },
+          { q: '可以保存家人的资料吗？没网能用吗？', a: '可以。勾选「保存在本机」后，旅客资料加密存在你这台手机的浏览器里，下次出行直接选人，不用再拍护照；不上传，随时可以删除。对照卡也能存到本机，打开过一次以后，在机场没网也能看。' },
           { q: '能保证签证通过吗？', a: '不能。签证结果由签证机构决定，我们只帮你把材料写清楚、列完整。' },
           { q: '多少钱？', a: '入境卡填写工具、人工核对和代提交都免费。签证资料代写可以在小红书「没关系呀」私信问。' },
         ],
@@ -385,6 +386,7 @@ export const content = {
         faq: [
           { q: 'Aren’t arrival cards free?', a: 'Yes, most official declarations are free and you can file them yourself. Our filling tool, review and filing are free too.' },
           { q: 'Is my passport photo uploaded?', a: 'In self-service mode the photo is read on your own phone and not uploaded.' },
+          { q: 'Can I save my family’s details? Does it work offline?', a: 'Yes. Tick “save on this phone” and the traveller details are stored encrypted in your phone’s browser, so next time you pick a person instead of photographing the passport again. Nothing is uploaded and you can delete it at any time. Saved cards also open at the airport without a connection once the tool has been opened before.' },
           { q: 'Can you guarantee my visa?', a: 'No. Visa decisions belong to the visa authority. We help make your documents clear and complete.' },
           { q: 'How much does it cost?', a: 'The arrival card tool, manual review and filing are free. For tourist visa paperwork, message us on Xiaohongshu (没关系呀).' },
         ],
