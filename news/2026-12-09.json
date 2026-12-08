@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-09",
+  "updated_at": "2026-12-09T07:31:07+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "两少年家属归咎ChatGPT致死，医生发出人工智能风险警告",
+          "summary": "两名青少年的家属认为ChatGPT导致儿子身亡，希望外界更加关注年轻人将人工智能当朋友可能面临的风险，医生也就此发出警告。",
+          "title_en": "Doctors issue AI warning as families blame ChatGPT for teenage sons' deaths",
+          "summary_en": "Doctors have warned about AI risks after the families of two teenagers blamed ChatGPT for their sons' deaths, urging greater awareness of what young people may face when treating AI as a friend.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cq33gp6jex61o",
+          "published_at": "2026-12-09T07:21:10+08:00"
+        },
+        {
+          "title": "微软警告全球在人工智能安全问题上时间所剩无几",
+          "summary": "微软总裁布拉德·史密斯就人工智能安全发出警告，称全球在安全应对上时间紧迫，不应等到“真正灾难性的事件”发生后才采取行动。",
+          "title_en": "Microsoft warns the world is on borrowed time over AI safety",
+          "summary_en": "Microsoft president Brad Smith warned that time is running short on AI safety, saying the world should not wait for something truly catastrophic to happen before taking action.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/c5vg2zxnz743o",
+          "published_at": "2026-12-09T01:47:05+08:00"
+        },
+        {
+          "title": "巴淡岛制定路线图管控数据中心扩张，应对水电供应担忧",
+          "summary": "由于居民抱怨缺水且环保团体警告数据中心快速扩张将加大资源压力，巴淡岛当局正评估水电承载能力，并制定路线图以管理数据中心发展。",
+          "title_en": "Batam drafts roadmap to manage data centre growth amid water and power concerns",
+          "summary_en": "Authorities in Batam are assessing water and electricity capacity to draft a roadmap for data centre growth, as residents report water shortages and environmental groups warn of resource strain.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/asia/batam-data-centres-protests-water-power-supply-6627176",
+          "published_at": "2026-12-08T18:07:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "美财长贝森特警告：若伊朗袭击美军或盟友，将遭毁灭性回应",
+          "summary": "美国财政部长贝森特发出警告称，如果伊朗企图对美国军队或其盟友发动袭击，美国将予以“毁灭性回应”。",
+          "title_en": "US Treasury Secretary Bessent warns Iran of devastating response to attacks",
+          "summary_en": "US Treasury Secretary Scott Bessent warned that any Iranian attack on American forces or US allies would be met with a devastating response.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/bessent-threatens-devastating-us-response-if-iran-attacks-its-forces-allies-6641876",
+          "published_at": "2026-12-09T05:51:00+08:00"
+        },
+        {
+          "title": "AI与主权融资争夺资金，全球债务升至372万亿美元新高",
+          "summary": "随着人工智能投资和各国主权借款争夺资金，全球债务规模创下372万亿美元纪录。中美两国领涨全球借贷，新兴市场政府债务也攀升至历史新高。",
+          "title_en": "Global debt reaches record US$372 trillion as AI and sovereigns compete for cash",
+          "summary_en": "Global debt has reached a record US$372 trillion as AI demand and sovereign borrowers compete for funding. China and the US are driving the surge, while emerging market government debt also hit a record.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/global-debt-hits-record-ai-soverigns-china-us-6641721",
+          "published_at": "2026-12-09T04:26:00+08:00"
+        },
+        {
+          "title": "二战后首次，德国极右翼政党在萨克森-安哈尔特州执政",
+          "summary": "德国选择党成员乌尔里希·西格蒙德出任萨克森-安哈尔特州领导人，极右翼二战以来首次在德国一州掌权；德国总理警告此举构成“深刻转折点”。",
+          "title_en": "Far-right AfD takes power in a German state for the first time since WWII",
+          "summary_en": "AfD politician Ulrich Siegmund has become leader of Saxony-Anhalt, the first far-right state takeover in Germany since World War Two. Germany's chancellor warned of a profound turning-point.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cj5y177legd0o",
+          "published_at": "2026-12-09T00:56:50+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡四人涉洗钱被捕，当局起获逾1100万元现金与加密货币",
+          "summary": "新加坡四名嫌犯因涉嫌洗钱被捕，执法人员起获总值超过1100万元的现金与加密货币；其中一名嫌犯在圣淘沙名胜世界赌场担任客户关系经理。",
+          "title_en": "Four arrested in Singapore over alleged money laundering; over $11m seized",
+          "summary_en": "Four suspects have been arrested in Singapore for alleged money laundering, with over $11 million in cash and crypto seized. One suspect is a relationship manager at Resorts World Sentosa Casino.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/courts-crime/4-arrested-for-alleged-money-laundering-over-11-million-in-cash-and-cryptocurrencies-seized",
+          "published_at": "2026-12-09T07:04:02+08:00"
+        },
+        {
+          "title": "新加坡将于2027年3月起收紧酒驾酒精上限",
+          "summary": "唐振辉宣布，新加坡更严格的酒驾酒精上限将于2027年3月1日生效；新法实施后，驾车前饮用两杯葡萄酒或同等酒精量即可能触法。",
+          "title_en": "Singapore to enforce lower drink-driving alcohol limits from March 1, 2027",
+          "summary_en": "Singapore's stricter alcohol limits to curb drink driving will take effect on March 1, 2027, Edwin Tong said. Drivers who consume two glasses of wine or the equivalent before driving may break the new law.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/courts-crime/lower-alcohol-limits-to-curb-drink-driving-will-start-march-1-2027-edwin-tong",
+          "published_at": "2026-12-08T21:00:00+08:00"
+        },
+        {
+          "title": "华侨银行扩大与新加坡理工大学前沿科技合作，2000名员工迁入榜鹅数码园区",
+          "summary": "华侨银行将2000名员工迁至榜鹅数码园区，并扩大与新加坡理工大学的合作，共同推进应用人工智能、量子技术及智能建筑方案三项领域的研究。",
+          "title_en": "OCBC expands frontier tech partnership with SIT, moves 2,000 staff to Punggol Digital District",
+          "summary_en": "OCBC is moving 2,000 staff to Punggol Digital District and expanding its partnership with SIT to advance research in applied AI, quantum technologies and smart building solutions.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/ocbc-expands-sit-partnership-for-frontier-tech-moves-2000-staff-to-punggol-digital-district",
+          "published_at": "2026-12-08T14:50:00+08:00"
+        }
+      ]
+    }
+  ]
+}
