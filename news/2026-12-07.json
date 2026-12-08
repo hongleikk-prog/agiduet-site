@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-07",
+  "updated_at": "2026-12-08T16:41:27+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "奥尔特曼：美国政府希望监督AI公司的密码学研究",
+          "summary": "奥尔特曼在播客中说，这项工作需要政府与企业建立“新的密切程度”；此前OpenAI和Anthropic称，其未发布的AI模型发现部分加密系统存在弱点。",
+          "title_en": "Sam Altman says the US government wants to oversee AI firms' cryptography work",
+          "summary_en": "Altman said on a podcast that the work would require \"a new level of closeness\" between government and companies, after OpenAI and Anthropic said unreleased AI models found weaknesses in encryption systems.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/c60mdjxzvrero",
+          "published_at": "2026-12-07T10:47:52Z"
+        },
+        {
+          "title": "Meta在欧盟推出个人AI代理Muse",
+          "summary": "Meta周一在欧盟推出个人AI代理Muse，面向18岁及以上用户，可在iOS、安卓和网页使用；基本功能免费，需要更多用量的用户可选择订阅方案。",
+          "title_en": "Meta launches its Muse personal AI agent in the European Union",
+          "summary_en": "Meta launched its Muse personal AI agent in the EU on Monday for users aged 18 and over on iOS, Android and the web; it is free to use, with subscription plans for those who want more usage.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/business/meta-launches-muse-ai-agent-in-eu-6618021",
+          "published_at": "2026-12-07T22:29:33+08:00"
+        },
+        {
+          "title": "报道：美国国安局考虑限制AI驱动的密码学研究",
+          "summary": "据两名知情人士，美国国安局正考虑限制AI公司的密码学研究，包括要求从事敏感工作的人员取得安全许可；谷歌、OpenAI和Anthropic已暂停相关AI研究。",
+          "title_en": "US NSA weighing restrictions on AI-powered cryptography research, sources say",
+          "summary_en": "The NSA is weighing restrictions on AI companies' cryptography research, including security clearances for sensitive work, two people said; Google, OpenAI and Anthropic have paused such AI research.",
+          "source_name": "The Business Times",
+          "source_url": "https://www.businesstimes.com.sg/international/us-nsa-weighing-restrictions-ai-powered-cryptography-work",
+          "published_at": "2026-12-06T22:47:14Z"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "特斯拉与SpaceX终止合并谈判，估值分歧是主因",
+          "summary": "特斯拉周一结束与SpaceX的合并谈判，双方未能就估值等条款达成一致，可能打击马斯克整合旗下商业帝国、加快AI布局的计划。",
+          "title_en": "Tesla and SpaceX end merger talks after failing to agree on valuation",
+          "summary_en": "Tesla ended merger talks with SpaceX on Monday after the companies failed to agree on terms including valuation, potentially dealing a blow to Elon Musk's bid to unify his business empire and fast-track his AI ambitions.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/business/tesla-spacex-elon-musk-merger-ends-6617781",
+          "published_at": "2026-12-07T20:37:00+08:00"
+        },
+        {
+          "title": "以色列前军方首长艾森科特宣布已组建新政府",
+          "summary": "艾森科特周日告知以色列总统他已组建政府，议会将在一周内举行信任投票，决定他能否取代内塔尼亚胡出任总理；他押注组建少数派政府。",
+          "title_en": "Israel's Gadi Eisenkot says he has formed a new government",
+          "summary_en": "Eisenkot told Israel's president on Sunday that he has formed a government, with a confidence vote due within a week to decide whether he unseats Benjamin Netanyahu; he is betting on a minority government.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/gadi-eisonkot-new-government-unseat-netanyahu-6608166",
+          "published_at": "2026-12-07T03:35:00+08:00"
+        },
+        {
+          "title": "美军初步评估：另一架美军飞机误锁定导致霍尔木兹附近F-16坠机",
+          "summary": "美军中央司令部说，初步评估显示一架美国空军F-16于12月4日因另一架美军飞机“错误锁定”而坠毁，飞行员紧急弹射并已获救；全面调查仍在进行。",
+          "title_en": "US military says another US aircraft's 'incorrect targeting' downed an F-16 near Hormuz",
+          "summary_en": "US Central Command said a preliminary assessment indicates a US Air Force F-16 pilot ejected on December 4 due to incorrect targeting by another US aircraft; the pilot was rescued and a full investigation is ongoing.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/american-f16-jet-brought-down-strait-hormuz-6608216",
+          "published_at": "2026-12-07T05:15:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "ERP 2明年1月1日实施前，仍有8000辆车未安装车载装置",
+          "summary": "陆路交通管理局说，截至12月1日，99%符合条件的新加坡注册车辆已安装车载装置；1月1日起安装将成为法定要求，违者最高可罚2万新元。",
+          "title_en": "8,000 vehicles still lack on-board units ahead of ERP 2 launch on January 1",
+          "summary_en": "The Land Transport Authority said 99% of eligible Singapore-registered vehicles had on-board units as of December 1; installation becomes mandatory by law from January 1, with fines of up to S$20,000.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/lta-erp-2-obu-8000-vehicles-6608666",
+          "published_at": "2026-12-07T10:57:46+08:00"
+        },
+        {
+          "title": "今年前10个月近3.5万名旅客未申报应税物品，同比增47%",
+          "summary": "新加坡关税局说，1月至10月共有34,936名旅客在各口岸被查获未妥善申报应税或应课税物品，被处以共830万新元罚款。",
+          "title_en": "Nearly 35,000 travellers caught failing to declare taxable goods in first 10 months, up 47%",
+          "summary_en": "Singapore Customs said 34,936 travellers were caught at checkpoints from January to October for not properly declaring dutiable or taxable goods, with S$8.3 million in composition sums imposed.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/singapore-customs-ica-tax-evasion-taxable-goods-6608696",
+          "published_at": "2026-12-07T11:45:00+08:00"
+        },
+        {
+          "title": "新加坡10月零售销售同比增长1.5%，与9月持平",
+          "summary": "统计局数据显示，油价上涨带动加油站销售额同比增长20.8%，抵消了百货公司以及钟表珠宝零售的疲弱；10月零售销售总额约45亿新元。",
+          "title_en": "Singapore retail sales grow 1.5% year on year in October, same pace as September",
+          "summary_en": "Higher petrol prices lifted petrol station sales by 20.8% year on year, offsetting weakness at department stores and watch and jewellery retailers; total retail sales were about S$4.5 billion.",
+          "source_name": "The Business Times",
+          "source_url": "https://www.businesstimes.com.sg/singapore/economy-policy/singapore-retail-sales-grow-1-5-october-unchanged-september",
+          "published_at": "2026-12-07T05:00:14Z"
+        }
+      ]
+    }
+  ]
+}
