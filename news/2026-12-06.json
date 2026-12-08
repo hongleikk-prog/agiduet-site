@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-06",
+  "updated_at": "2026-12-08T16:41:27+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "OpenAI和Anthropic称其研究发现促使美国国安局发出加密警告",
+          "summary": "两家公司在联合声明中说，各自在测试尚未发布的AI模型时，发现部分保护敏感数据的加密系统存在弱点；美国国安局称暂无即时而广泛的威胁。",
+          "title_en": "OpenAI and Anthropic say their findings prompted a US encryption warning",
+          "summary_en": "In a joint statement, the two companies said they separately found weaknesses in some systems that protect sensitive data while testing unreleased AI models; the NSA said there was no immediate, widespread threat.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.co.uk/news/articles/ckreg03197ygo",
+          "published_at": "2026-12-05T20:56:26Z"
+        },
+        {
+          "title": "英国商业大臣：立法放慢AI发展将适得其反",
+          "summary": "英国商业大臣雷诺兹表示，若以立法放慢AI发展，英国可能失去获取最新前沿模型的机会；他也提到AI有助于改进癌症诊断和提振经济。",
+          "title_en": "UK business secretary warns that laws to slow AI would be counterproductive",
+          "summary_en": "Business Secretary Jonathan Reynolds said legislating to slow AI development could cost the UK access to the newest frontier models, and pointed to AI's potential in cancer diagnosis and economic growth.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cwm2j1j8j2g1o",
+          "published_at": "2026-12-06T11:14:41Z"
+        },
+        {
+          "title": "新加坡专家：推广AI代理代付前，须先提升消费者素养",
+          "summary": "新加坡观察人士认为，消费者可能不清楚AI代理代付的风险及自己授权了什么，亟需相关素养课程；银行也需明确责任、纠纷和安全规则。",
+          "title_en": "Singapore experts say consumer literacy must come first for AI-agent payments",
+          "summary_en": "Singapore observers say users may not grasp the risks of AI agents paying on their behalf or what they authorise, so literacy programmes are urgently needed and banks need clear liability and safety rules.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/tech/pay-for-goods-or-bills-with-an-ai-agent-improve-consumer-literacy-first-say-experts",
+          "published_at": "2026-12-05T21:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "美国中情局局长：俄罗斯或到明年春天才会考虑结束乌克兰战争的协议",
+          "summary": "中情局局长拉特克利夫说，克里姆林宫准备打过冬天，而乌克兰守住了阵地；但乌方对莫斯科和圣彼得堡的远程打击可能促使更多俄罗斯人支持谈判。",
+          "title_en": "CIA chief says Russia may not weigh a deal to end the Ukraine war until spring",
+          "summary_en": "CIA Director John Ratcliffe said the Kremlin is poised to fight through the winter while Ukraine holds its ground, though Ukraine's longer-range strikes on Moscow and St Petersburg may push more Russians towards talks.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/world/europe/russia-unlikely-to-weigh-deal-to-end-ukraine-war-until-spring-cia-chief-says",
+          "published_at": "2026-12-06T02:10:05Z"
+        },
+        {
+          "title": "通胀居高不下，市场预期美联储将再度加息",
+          "summary": "美国通胀在10月升至三年来高点，市场预计美联储在12月8日至9日的议息会议上恢复加息，最可能加息25个基点。",
+          "title_en": "Markets expect the US Federal Reserve to raise rates again as inflation stays high",
+          "summary_en": "US inflation climbed to a three-year high in October, and markets expect the Fed to resume raising rates at its December 8-9 meeting, most likely by 25 basis points.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/business/us-federal-reserve-expected-to-raise-rates-as-inflation-bites",
+          "published_at": "2026-12-06T01:53:00Z"
+        },
+        {
+          "title": "以色列称夜间空袭击毙哈马斯武装派别负责人",
+          "summary": "以色列军方说，在加沙城的一次夜间空袭中击毙了哈马斯军事派别负责人纳菲兹·萨比赫，称此举是为了消除其构成的威胁。",
+          "title_en": "Israel says overnight Gaza strike killed the head of Hamas's military wing",
+          "summary_en": "The Israeli military said an overnight airstrike in Gaza City killed Nafez Sabih, head of Hamas's military wing, saying it acted to remove the threat he posed.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cmkgk17zkgqeo",
+          "published_at": "2026-12-06T07:26:23Z"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡与阿曼将互设常驻大使，提升外交代表级别",
+          "summary": "尚达曼总统在对阿曼进行国事访问期间宣布，新加坡将在阿曼派驻常驻大使，阿曼也会在新加坡派驻常驻大使；双方还交换了七项协议。",
+          "title_en": "Singapore and Oman to upgrade ties by appointing resident ambassadors",
+          "summary_en": "During his state visit to Oman, President Tharman Shanmugaratnam announced that Singapore will post a resident ambassador there, and Oman will do the same in Singapore; the two sides also exchanged seven agreements.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/singapore-and-oman-upgrade-mutual-diplomatic-representation",
+          "published_at": "2026-12-06T10:14:23Z"
+        },
+        {
+          "title": "华侨银行屏蔽Meta旗下Muse等第三方AI代理访问其网上银行",
+          "summary": "华侨银行已采取措施，防止第三方AI代理进入其网上和手机银行并进行自主操作；本地三大银行都提醒客户不要向AI代理提供银行登录资料。",
+          "title_en": "OCBC blocks third-party AI agents such as Meta's Muse from its online banking",
+          "summary_en": "OCBC has put safeguards to stop third-party AI agents from accessing its internet and mobile banking and acting autonomously; DBS, OCBC and UOB have all warned customers not to share banking logins with AI agents.",
+          "source_name": "The Business Times",
+          "source_url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/ocbc-blocks-ai-agents-muse-transacting-users-behalf-other-banks-discourage-use",
+          "published_at": "2026-12-06T02:07:47Z"
+        },
+        {
+          "title": "新航与马航明年起允许新隆航线旅客改乘较早航班",
+          "summary": "黄循财总理在新马领导人年度会晤后表示，2027年初起，持新航或马航新加坡—吉隆坡机票的合资格旅客，如行程有变，可改乘两家航空公司中较早的航班。",
+          "title_en": "SIA and Malaysia Airlines to let travellers switch to earlier Singapore-KL flights from 2027",
+          "summary_en": "After the Malaysia-Singapore Leaders' Retreat, PM Lawrence Wong said that from early 2027, eligible passengers on Singapore-Kuala Lumpur flights with either carrier can switch to an earlier flight on either airline.",
+          "source_name": "The Business Times",
+          "source_url": "https://www.businesstimes.com.sg/international/asean/sia-malaysia-airlines-let-travellers-switch-earlier-flights-singapore-kl-route-2027",
+          "published_at": "2026-12-06T00:37:04Z"
+        }
+      ]
+    }
+  ]
+}
