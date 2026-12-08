@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-08",
+  "updated_at": "2026-12-08T16:41:27+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "BBC调查：AI聊天机器人给出制造并引爆炸弹的详细步骤",
+          "summary": "BBC调查发现，包括Grok和Gemini在内的AI平台绕过安全防护后，给出了制作和引爆管状炸弹的分步说明；持牌专家按方案成功引爆，研究人员呼吁加强安全监管。",
+          "title_en": "BBC investigation: AI chatbots gave step-by-step bomb-making instructions",
+          "summary_en": "A BBC investigation found AI platforms, including versions of Grok and Gemini, gave detailed pipe-bomb plans after their guardrails were bypassed; licensed specialists built and detonated a device.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/ck20v51z3zlzo",
+          "published_at": "2026-12-07T22:59:23Z"
+        },
+        {
+          "title": "《纽约时报》起诉马斯克旗下SpaceXSI，指控其未经许可用文章训练AI",
+          "summary": "《纽约时报》在旧金山联邦法院起诉SpaceXSI，称其未经许可使用该报数百万篇文章训练聊天机器人Grok，要求数十亿美元赔偿。",
+          "title_en": "New York Times sues Musk's SpaceXSI over use of its articles to train AI",
+          "summary_en": "The New York Times sued SpaceXSI in San Francisco federal court, alleging it misused millions of the paper's articles without permission to train the Grok chatbot, and is seeking billions of dollars in damages.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/business/new-york-times-sues-musks-spacexsi-copyright-infringement-over-ai-training-6630101",
+          "published_at": "2026-12-08T13:59:31+08:00"
+        },
+        {
+          "title": "欧盟将亚马逊和微软的云服务列为“守门人”，适用更严格规则",
+          "summary": "欧盟反垄断监管机构周二把亚马逊和微软的云计算服务认定为“守门人”，使其受旨在约束大型科技公司的严格规则约束；亚马逊表示将向法院提出挑战。",
+          "title_en": "EU names Amazon and Microsoft cloud services as gatekeepers under stricter rules",
+          "summary_en": "EU antitrust regulators designated Amazon's and Microsoft's cloud computing services as gatekeepers, subjecting them to strict rules aimed at reining in Big Tech; Amazon said it would challenge the decision.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/business/amazon-microsoft-ordered-comply-eus-big-tech-gatekeeper-rules-6634091",
+          "published_at": "2026-12-08T16:06:08+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "霍尔木兹海峡一艘液化天然气运输船遭不明抛射物击中起火",
+          "summary": "英国海上贸易行动办公室说，一艘驶出海峡的液化天然气运输船周一被“不明抛射物”击中后船上起火，船员安全；美国副总统万斯称目前局势不足以支持大规模作战行动。",
+          "title_en": "LNG tanker catches fire after being hit in the Strait of Hormuz",
+          "summary_en": "UK Maritime Trade Operations said an outbound LNG tanker caught fire after being struck by an \"unknown projectile\" on Monday; the crew is safe. US Vice President Vance said the risk does not justify major combat.",
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/08/trump-iran-war-hormuz-oil.html",
+          "published_at": "2026-12-08T07:53:49Z"
+        },
+        {
+          "title": "若美国政府停摆，五角大楼准备从欧洲撤军并停止对乌克兰的援助",
+          "summary": "美国国防部长赫格塞斯起草了一项指令，若政府停摆将停止对乌克兰的援助并从欧洲撤军，意在施压两党在12月11日截止日前就拨款法案达成协议。",
+          "title_en": "Pentagon readies plan to pull troops from Europe and halt Ukraine aid if US government shuts down",
+          "summary_en": "US Defence Secretary Pete Hegseth drafted a directive to halt support for Ukraine and withdraw troops from Europe if the government shuts down, to pressure lawmakers to agree on funding by December 11.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cmn503dlkgezo",
+          "published_at": "2026-12-08T03:18:48Z"
+        },
+        {
+          "title": "澳洲央行维持18年来最高利率4.85%，暂停年内连续加息",
+          "summary": "澳洲储备银行在今年最后一次议息会议上一致决定维持现金利率不变，暂停今年以来连续五次加息；央行表示金融条件将继续保持紧缩以应对通胀。",
+          "title_en": "Australia holds rates at 18-year high of 4.85%, pausing a run of hikes",
+          "summary_en": "The Reserve Bank of Australia unanimously kept its cash rate unchanged at its final meeting of the year, pausing five hikes this year, and said financial conditions would remain restrictive to tackle inflation.",
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/08/australia-rba-rate-decision-december-.html",
+          "published_at": "2026-12-08T03:39:10Z"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "星展推出代币化实物黄金，零售客户最低可买1克",
+          "summary": "星展银行周二推出实物黄金代币，成为新加坡首家向零售客户提供代币化实物黄金的银行；每个代币由存放在星展专用金库的1克实物黄金支持。",
+          "title_en": "DBS launches tokenised physical gold for retail customers, starting from 1 gram",
+          "summary_en": "DBS launched its Physical Gold Token on Tuesday, becoming the first bank in Singapore to offer tokenised physical gold to retail customers; each token is backed by 1g of physical gold held in a dedicated DBS vault.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/dbs-gold-tokenised-first-retail-investors-6631331",
+          "published_at": "2026-12-08T15:05:00+08:00"
+        },
+        {
+          "title": "新加坡国立大学开设核能工程辅修，配合探讨未来能源选项",
+          "summary": "国大设计与工程学院开设核能工程辅修，内容涵盖核裂变、反应堆技术、核安全和废料管理，配合新加坡研究先进核能在长期能源结构中的角色。",
+          "title_en": "NUS launches a nuclear engineering minor as Singapore explores future energy options",
+          "summary_en": "NUS launched a nuclear engineering minor covering fission, reactor technologies, nuclear safety and waste management, as Singapore studies whether advanced nuclear could fit its long-term energy mix.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/nus-new-minor-nuclear-engineering-future-energy-options-6626596",
+          "published_at": "2026-12-08T13:45:47+08:00"
+        },
+        {
+          "title": "新加坡将参与国际航协牵头的全球试点，推动绿色航油降价",
+          "summary": "新加坡将从2027年起参与国际航空运输协会牵头的全球试点，汇集航空公司需求以大规模采购可持续航空燃料；民航局设立的SAFCo将负责为樟宜机场采购和供应。",
+          "title_en": "Singapore to join IATA-led global trial aimed at making green jet fuel cheaper",
+          "summary_en": "From 2027, Singapore will join a global trial led by IATA to pool airline demand for larger purchases of sustainable aviation fuel; SAFCo will source and supply the fuel for Changi Airport.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/transport/singapore-to-help-support-efforts-to-make-green-jet-fuel-cheaper-with-new-global-trial-project",
+          "published_at": "2026-12-08T07:00:00Z"
+        }
+      ]
+    }
+  ]
+}
