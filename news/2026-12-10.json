@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-10",
+  "updated_at": "2026-12-10T07:30:38+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "微软软件曝远程代码执行漏洞，企业受促尽快修补系统",
+          "summary": "微软软件被曝存在漏洞，企业已接获通知尽快修补系统。NCSC指出，该漏洞可能让恶意行为者在目标电脑上远程执行代码。",
+          "title_en": "Businesses urged to patch systems over Microsoft software vulnerability",
+          "summary_en": "Organisations have been told to patch their systems due to a flaw in Microsoft software. The NCSC warned that malicious actors could exploit the vulnerability to run code remotely on a computer.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/c6j9mpxz8e7go",
+          "published_at": "2026-12-10T03:05:08+08:00"
+        },
+        {
+          "title": "Anthropic采取措施，防止Claude被用于破解安全系统",
+          "summary": "Anthropic正设法阻止旗下Claude人工智能被用于破解安全系统。因担忧AI攻击风险，多家科技巨头已呼吁各类机构加强网络安全防护。",
+          "title_en": "Anthropic moves to stop Claude AI from being used to break security systems",
+          "summary_en": "Anthropic is working to stop its Claude AI from being used to breach security systems. Amid fears of AI attacks, tech giants have urged organisations to strengthen cyber-security measures.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cmg46px4gee7o",
+          "published_at": "2026-12-09T21:08:04+08:00"
+        },
+        {
+          "title": "TikTok成澳洲社交媒体禁令下首家被罚款公司",
+          "summary": "TikTok成为澳大利亚社交媒体禁令实施后首家遭罚款的企业。澳政府表示，该公司在当局调查违法行为期间未能按要求提交相关文件。",
+          "title_en": "TikTok becomes first company fined under Australia's social media ban",
+          "summary_en": "TikTok is the first firm fined under Australia's social media ban. The government said the company failed to hand over documents while authorities investigate breaches of the law.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/c64gn0jqnp09o",
+          "published_at": "2026-12-09T19:01:36+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "以色列反对派领袖艾森科特与极端正统派达成协议，扩大执政联盟",
+          "summary": "以色列反对派领袖艾森科特在信任投票前与极端正统派政党达成协议，扩大联盟阵营。他须在定于周四举行的投票中获得简单多数，方可接替内塔尼亚胡出任总理。",
+          "title_en": "Israel's Eisenkot widens coalition with ultra-Orthodox party ahead of confidence vote",
+          "summary_en": "Israeli opposition leader Eisenkot widened his coalition via a deal with an ultra-Orthodox party. He needs a simple majority in Thursday's confidence vote to succeed Prime Minister Benjamin Netanyahu.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/c54gn4yvp32jo",
+          "published_at": "2026-12-10T05:41:34+08:00"
+        },
+        {
+          "title": "美国务卿鲁比奥批泽连斯基“忘恩负义”，美乌因G20受邀问题生隙",
+          "summary": "乌克兰总统泽连斯基质疑乌克兰未受邀出席G20峰会而俄罗斯将派外长参会后，美国国务卿鲁比奥批评其质疑美方对乌立场是“忘恩负义”。",
+          "title_en": "US Secretary of State Rubio calls Zelenskyy 'ungrateful' over questioning US stance on Ukraine",
+          "summary_en": "US Secretary of State Rubio called Zelenskyy ungrateful for questioning the US stance on Ukraine, after Zelenskyy asked why Ukraine was not invited to the G20 summit while Russia sends its foreign minister.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/rubio-zelenskyy-trump-russia-ukraine-g20-6660056",
+          "published_at": "2026-12-10T05:30:00+08:00"
+        },
+        {
+          "title": "顶住特朗普降息施压，美联储加息0.25个百分点",
+          "summary": "尽管面临美国总统特朗普要求降息的巨大压力，美联储仍宣布将利率上调0.25个百分点至4.00%至4.25%区间，以遏制不断上升的通胀。",
+          "title_en": "US Federal Reserve hikes interest rates despite Trump's push for cuts",
+          "summary_en": "The US Federal Reserve lifted interest rates by 0.25 percentage points to a 4.00-4.25% range to rein in rising inflation, resisting extraordinary pressure from President Donald Trump to cut rates.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/us-fed-inflation-interest-rates-trump-pressure-6659911",
+          "published_at": "2026-12-10T03:25:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡A组拥车证成价微跌1%至12万8790元，B组小幅走高",
+          "summary": "新加坡最新拥车证成价出炉，A组成价下滑1%至12万8790元，B组成价微升，E组成价则下跌5.2%至12万8889元。",
+          "title_en": "Singapore Cat A COE premium slips 1% to $128,790 while Cat B edges higher",
+          "summary_en": "Singapore's Category A COE premium dipped 1% to $128,790 while Category B edged up. Category E vehicle premiums also dropped 5.2% to $128,889.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/transport/coe-premium-for-cat-a-dips-1-to-128790-cat-b-inches-up",
+          "published_at": "2026-12-09T16:51:40+08:00"
+        },
+        {
+          "title": "新加坡电动车充电运营商调整收费防占桩，并携手扩大充电网络",
+          "summary": "为遏制霸占充电车位现象，新加坡电动车充电运营商正调整收费机制，并合作拓展充电网络。截至10月31日，新加坡共有7万7376辆电动乘用车。",
+          "title_en": "Singapore EV charging operators adjust pricing to curb lot hogging and expand network",
+          "summary_en": "EV charging operators in Singapore are tweaking pricing to deter drivers from hogging charging spaces and teaming up to widen their network. As of Oct 31, Singapore had 77,376 electric passenger cars.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/transport/ev-charging-operators-tweak-pricing-to-curb-lot-hogging-team-up-with-each-other-to-expand-network",
+          "published_at": "2026-12-09T16:30:00+08:00"
+        },
+        {
+          "title": "新加坡卫生部：扩大保健储蓄海外使用范围旨在提供更多选择",
+          "summary": "新加坡卫生部表示，扩大保健储蓄的海外使用范围旨在为民众提供更多选择，与此同时，当局正持续大力扩充本地医疗服务容量。",
+          "title_en": "MOH says expanding overseas MediSave use offers more choice alongside local healthcare expansion",
+          "summary_en": "Singapore's Ministry of Health said broadening the overseas use of MediSave aims to give people more options, coming alongside significant ongoing efforts to expand local healthcare capacity.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/health/expanding-overseas-use-of-medisave-is-to-provide-more-choice-amid-strong-efforts-to-enhance-local",
+          "published_at": "2026-12-09T14:05:00+08:00"
+        }
+      ]
+    }
+  ]
+}
