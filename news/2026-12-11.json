@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-11",
+  "updated_at": "2026-12-11T07:31:48+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "AI企业促澳洲修改版权法，引发艺术界强烈反对",
+          "summary": "多家人工智能企业希望澳大利亚修订版权法，引发当地艺术家强烈不满。他们担忧修法将削弱版权保护，令澳大利亚陷入孤立境地。",
+          "title_en": "AI firms push Australia to revise copyright laws, drawing backlash from artists",
+          "summary_en": "AI companies are urging Australia to change its copyright laws, prompting strong objections from artists. Creators warn the move could weaken copyright protections and turn the country into a pariah.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cq9vwjr4mrgko",
+          "published_at": "2026-12-11T03:28:58+08:00"
+        },
+        {
+          "title": "《时代》杂志评选Anthropic总裁阿莫代伊为年度风云人物",
+          "summary": "《时代》杂志宣布将人工智能公司Anthropic总裁达里奥·阿莫代伊评为年度风云人物，赞扬他让外界看到人工智能迅速提升的能力。",
+          "title_en": "Time magazine names Anthropic CEO Dario Amodei Person of the Year",
+          "summary_en": "Time magazine has selected Anthropic chief executive Dario Amodei as its Person of the Year, commending him for highlighting the rapidly advancing capabilities of artificial intelligence.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/dario-amodei-time-magazine-anthropic-person-year-ai-6708571",
+          "published_at": "2026-12-11T01:40:52+08:00"
+        },
+        {
+          "title": "AI热潮令电网承压，马来西亚整顿数据中心“虚假”用电需求",
+          "summary": "由于人工智能热潮令电力供应承压，马来西亚计划收回未落实客户的数据中心开发商所获电力配额，以遏制虚假用电需求。",
+          "title_en": "Malaysia curbs phantom data centre demand as AI boom strains power grid",
+          "summary_en": "Malaysia plans to reclaim electricity allocations from data centre developers lacking confirmed customers, as surging AI demand raises concerns over strain on the country's power supply.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/asia/malaysia-targets-phantom-data-centre-demand-ai-boom-strains-power-grid-6682216",
+          "published_at": "2026-12-10T16:23:46+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "艾森科特赢得信任投票出任以色列总理，内塔尼亚胡下台",
+          "summary": "以色列前军方首长艾森科特赢得信任投票，取代该国在任最久的总理内塔尼亚胡，并誓言改变国家的发展方向。",
+          "title_en": "Gadi Eisenkot wins confidence vote to oust Netanyahu as Israeli PM",
+          "summary_en": "Former military chief Gadi Eisenkot has won a confidence vote to replace Israel's longest-serving prime minister, Netanyahu, pledging to change the course of the country.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cvj6lg1nk2p2o",
+          "published_at": "2026-12-11T07:23:00+08:00"
+        },
+        {
+          "title": "卡尼称加拿大正悄然筹建首个对外情报机构",
+          "summary": "卡尼透露，加拿大一直在悄然组建史上首个对外情报机构。作为七国集团中唯一缺乏专属对外情报机构的国家，加拿大此前主要依赖盟友情报。",
+          "title_en": "Canada quietly building its first foreign intelligence service, Carney says",
+          "summary_en": "Carney said Canada has been quietly establishing its first dedicated foreign spy agency. As the only G7 member without a service like the CIA or MI6, Canada has previously relied on allies for intelligence.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cmqj51yddq10o",
+          "published_at": "2026-12-11T02:01:01+08:00"
+        },
+        {
+          "title": "普京在年度问答节目重申对乌战事目标，夸耀俄核武库优势",
+          "summary": "俄罗斯总统普京在年度电视问答节目中回应民众对战事何时结束的关切，坚称俄军在战场取得进展，并宣称俄罗斯的核武库比西方更庞大且更先进。",
+          "title_en": "Putin reiterates Ukraine war aims in annual Q&A as citizens ask when fighting will end",
+          "summary_en": "During his annual televised Q&A session, Russian President Vladimir Putin doubled down on his Ukraine war goals, touting claimed battlefield gains and asserting Russia's nuclear arsenal surpasses the West's.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/vladimir-putin-russia-ukraine-war-annual-press-conference-6693831",
+          "published_at": "2026-12-10T21:10:27+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡国家环境局调查棕榈油商Bumitama Agri涉烟霾违例行为",
+          "summary": "新加坡国家环境局正就涉嫌烟霾相关违例行为，对棕榈油生产商Bumitama Agri展开调查，并要求该公司须在12月18日前补交先前要求的材料。",
+          "title_en": "Singapore's NEA investigates palm oil firm Bumitama Agri over possible haze offences",
+          "summary_en": "Singapore's National Environment Agency is probing palm oil producer Bumitama Agri for potential haze-related offences, requiring the company to submit outstanding requested materials by Dec 18.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/nea-investigating-bumitama-agri-for-possible-haze-related-offences",
+          "published_at": "2026-12-10T20:31:00+08:00"
+        },
+        {
+          "title": "新加坡2027年将推2万个预购组屋单位，二房式灵活单位创新高",
+          "summary": "新加坡2027年计划推出2万个预购组屋单位，其中面向单身人士与年长者的二房式灵活单位达创纪录的7400个，另有3800个单位等候期不到三年。",
+          "title_en": "Singapore to launch 20,000 BTO flats in 2027, including record 7,400 two-room flexi units",
+          "summary_en": "Singapore plans to release 20,000 BTO flats in 2027, featuring a record 7,400 two-room flexi units for singles and seniors. The supply will also include 3,800 shorter-wait flats ready in under three years.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/housing/about-20000-bto-flats-to-be-launched-in-2027-record-7400-two-room-flexi-units-for-singles-and",
+          "published_at": "2026-12-10T18:30:00+08:00"
+        },
+        {
+          "title": "樟宜机场集团遭网络攻击，170万名乘客护照资料外泄",
+          "summary": "樟宜机场集团遭遇网络攻击，导致170万名乘客的护照资料外泄。集团表示，机场关键系统未受这起事件影响。",
+          "title_en": "Cyberattack on Changi Airport Group exposes passport data of 1.7 million passengers",
+          "summary_en": "A cyberattack on Changi Airport Group has exposed the passport details of 1.7 million passengers. The airport operator stated that no critical airport systems were affected by the breach.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/changi-airport-group-probing-cyberattack-passport-info-of-1-7m-passengers-exposed",
+          "published_at": "2026-12-10T17:22:29+08:00"
+        }
+      ]
+    }
+  ]
+}
