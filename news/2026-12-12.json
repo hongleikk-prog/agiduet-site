@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-12",
+  "updated_at": "2026-12-12T07:33:22+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "黄仁勋称不确定是否拥有安全许可，英伟达应对国安方式再受质疑",
+          "summary": "英伟达掌门黄仁勋向美国议员作证时表示不确定自己是否持有安全许可，这番回应进一步引发外界对其处理国家安全问题方式的质疑。",
+          "title_en": "Nvidia CEO Jensen Huang's uncertainty over security clearance sparks questions",
+          "summary_en": "Nvidia chief Jensen Huang appeared unsure whether he held security clearance while testifying to US lawmakers, raising further questions about how he handles national security matters.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/c3qj51gwwv2eo",
+          "published_at": "2026-12-12T05:49:15+08:00"
+        },
+        {
+          "title": "白帽黑客揭露多处漏洞，凸显网络安全系统在AI时代日趋脆弱",
+          "summary": "安全研究者伊顿·兹维尔一直致力于赶在犯罪分子之前发现系统漏洞。他近期曝光的缺陷凸显网络安全系统愈发脆弱，而人工智能正改变攻防格局。",
+          "title_en": "Ethical hacker's findings highlight growing fragility of cyber systems in AI era",
+          "summary_en": "Flaws uncovered by ethical hacker Eaton Zveare underscore how vulnerable cyber systems appear today. While he works to spot weaknesses before criminals do, AI is rapidly reshaping the landscape.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/c6gm3dmwye4yo",
+          "published_at": "2026-12-12T00:21:44+08:00"
+        },
+        {
+          "title": "消息称DeepSeek考虑以2500亿美元估值上市，拟于2月初前递交申请",
+          "summary": "据知情人士透露，DeepSeek正考虑以2500亿美元估值在2月初前递交上市申请。若得以实现，其估值将增至数月前的近三倍，打破行业及算力芯片担忧。",
+          "title_en": "DeepSeek reportedly eyes US$250 billion IPO valuation with filing by early February",
+          "summary_en": "DeepSeek is reportedly weighing an IPO valued at US$250 billion, with a filing by early February. If achieved, its valuation would nearly triple from months ago despite sector and chip concerns.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/business/deepseek-ipo-filing-250-billion-valuation-february-2027-6688846",
+          "published_at": "2026-12-11T10:03:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "俄乌释放积极信号，支持特朗普力推的圣诞及新年停火倡议",
+          "summary": "俄罗斯总统普京与乌克兰总统泽连斯基分别同美国总统特朗普通话，讨论换俘计划及停火方案。俄乌双方均对特朗普支持的圣诞和新年假期停火表示支持。",
+          "title_en": "Russia and Ukraine signal backing for Trump-proposed holiday ceasefires",
+          "summary_en": "Russia and Ukraine have signalled backing for Trump-backed Christmas and New Year ceasefires. Putin and Zelensky held separate calls with Trump to discuss ceasefire plans and a prisoner swap.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/c6y80m73jd1go",
+          "published_at": "2026-12-12T06:08:16+08:00"
+        },
+        {
+          "title": "应对天然气短缺与流感蔓延，伊朗宣布周六再次停工停课",
+          "summary": "为应对天然气供应紧张及流感疫情扩散，伊朗宣布周六实施第二轮关闭措施。当地学校将继续线上授课至12月21日，部分大学生则对停课决定发起抗议。",
+          "title_en": "Iran orders second shutdown on Saturday amid gas shortages and flu outbreak",
+          "summary_en": "Iran has announced a second shutdown on Saturday to cope with gas shortages and spreading influenza. Schools will stay online until Dec 21, prompting protests from university students against the closures.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/iran-shutdown-gas-oil-shortage-influenza-flu-schools-6711226",
+          "published_at": "2026-12-12T02:31:19+08:00"
+        },
+        {
+          "title": "莫迪访问加拿大开启双边关系新篇章，两国谋求达成贸易协议",
+          "summary": "经历多年外交紧张后，印度与加拿大借总理莫迪访加之机推动贸易、能源与防务合作并寻求贸易协议，但双方在锡克教分离主义等问题上的分歧依然存在。",
+          "title_en": "Modi visits Canada to reset bilateral ties and pursue a trade agreement",
+          "summary_en": "After years of diplomatic strain, India and Canada are seeking stronger ties in trade, energy and defence during Modi's visit, though disputes over Sikh separatism and foreign interference allegations remain.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/asia/india-modi-canada-visit-mark-carney-trade-deal-6710086",
+          "published_at": "2026-12-11T17:13:42+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡国家环境局援引烟霾法，向10家本地公司发出新通知",
+          "summary": "新加坡国家环境局依据烟霾相关法律，于12月初向10家设在新加坡的公司发出新一轮通知，这也是当局展开的第二轮通知行动。",
+          "title_en": "Singapore's NEA serves fresh haze-law notices to 10 local-based companies",
+          "summary_en": "Singapore's National Environment Agency has issued a second round of notices under its haze law to 10 Singapore-based companies, with the latest notices sent out in early December.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/environment/nea-issues-fresh-notices-to-10-singapore-based-companies-under-haze-law",
+          "published_at": "2026-12-11T21:25:00+08:00"
+        },
+        {
+          "title": "新加坡2028年起强制实施加强版育儿假，公共部门明年7月率先推行",
+          "summary": "自2028年1月起，育有12岁及以下子女的新加坡在职父母每年将享有最多12天带薪育儿假；公共服务部门则将提前于2027年7月率先落实这项政策。",
+          "title_en": "Singapore to mandate enhanced childcare leave from Jan 2028, Public Service from July 2027",
+          "summary_en": "Working parents in Singapore with children aged 12 and below will receive up to 12 days of paid childcare leave a year from January 2028, while the Public Service will adopt the policy early in July 2027.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/parenting-education/enhanced-childcare-leave-to-be-mandatory-from-jan-2028-public-service-to-implement-it-from-july-2027",
+          "published_at": "2026-12-11T17:53:15+08:00"
+        },
+        {
+          "title": "新加坡榜鹅新设机器人区，2027年初将部署逾50台机器人巡逻清扫",
+          "summary": "新加坡榜鹅全新机器人区将于2027年初启用逾50台机器人，承担巡逻、清洁和引导等任务。同年稍晚，机器人还预计为周边组屋提供地面清洁服务。",
+          "title_en": "More than 50 robots to patrol, clean and guide in Punggol's Robot Precinct from early 2027",
+          "summary_en": "Punggol's new Robot Precinct in Singapore will deploy over 50 robots for patrolling, cleaning and guiding from early 2027, with estate-level ground cleaning at nearby HDB blocks expected later that year.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/tech/over-50-robots-to-patrol-clean-and-guide-in-punggols-new-robot-precinct-from-early-2027",
+          "published_at": "2026-12-11T12:00:00+08:00"
+        }
+      ]
+    }
+  ]
+}
