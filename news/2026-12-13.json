@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-13",
+  "updated_at": "2026-12-13T07:31:05+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "AI驱动网络攻击激增，新加坡网安人员取消年终休假延长工时",
+          "summary": "面对人工智能驱动的网络攻击激增，新加坡网络安全防御人员取消年终休假并延长工作时间。自今年10月前后起，新加坡境内的数据泄露事件持续升级。",
+          "title_en": "Singapore cyberdefenders cancel year-end leave as AI-fuelled attacks surge",
+          "summary_en": "Cybersecurity defenders in Singapore are cancelling year-end leave and working longer hours amid a surge in AI-fuelled attacks. Data breaches across the country began escalating around October.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/tech/singapore-cyber-defenders-cancel-year-end-leave-work-longer-as-ai-fueled-attacks-surge",
+          "published_at": "2026-12-13T05:00:00+08:00"
+        },
+        {
+          "title": "瑞安航空与Jet2遭遇数据泄露，共波及约57.5万名乘客",
+          "summary": "瑞安航空与Jet2遭遇数据泄露事件，合计波及57.5万名乘客。瑞安航空称约50万名乘客受影响，Jet2表示有7.5万名客户的部分个人数据受到波及。",
+          "title_en": "Ryanair and Jet2 hit by data breach affecting 575,000 passengers",
+          "summary_en": "Ryanair and Jet2 have been hit by a data breach affecting 575,000 passengers. Ryanair said about 500,000 passengers were affected, while Jet2 reported limited personal data exposure for 75,000 customers.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cwgkl47djn35o",
+          "published_at": "2026-12-12T19:14:55+08:00"
+        },
+        {
+          "title": "Acorn电脑联合创始人克里斯·柯里逝世，享年80岁",
+          "summary": "Acorn Computers联合创始人克里斯·柯里逝世，享年80岁。他曾开发BBC Micro电脑，让一代英国学童得以接触并学习信息技术。",
+          "title_en": "Acorn Computers co-founder Chris Curry dies at 80",
+          "summary_en": "Chris Curry, co-founder of Acorn Computers, has died at the age of 80. He developed the BBC Micro computers, which introduced a generation of British schoolchildren to information technology.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cw62p1pevy79o",
+          "published_at": "2026-12-12T00:02:35+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "塞尔维亚一炸药厂发生剧烈爆炸，已致11人死亡逾1700人受伤",
+          "summary": "塞尔维亚一家炸药厂发生爆炸事故，造成11人遇难、逾1700人受伤。塞尔维亚地震监测机构表示，当地在15分钟内记录到超过10次爆炸。",
+          "title_en": "Explosion at Serbia explosives factory kills 11 and injures over 1,700",
+          "summary_en": "An explosion at an explosives factory in Serbia has killed 11 people and injured more than 1,700. The country's Seismological Survey reported recording over 10 detonations in the area within 15 minutes.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/c6vg2xje8mz2o",
+          "published_at": "2026-12-13T05:08:28+08:00"
+        },
+        {
+          "title": "英媒称特朗普敦促泽连斯基赴莫斯科和谈，并呼吁尽快达成协议",
+          "summary": "据《金融时报》报道，美国总统特朗普敦促乌克兰总统泽连斯基前往莫斯科举行和平谈判。特朗普证实双方通话积极，并催促乌方尽快达成停战协议。",
+          "title_en": "Trump reportedly urges Zelenskyy to travel to Moscow for peace talks",
+          "summary_en": "Donald Trump reportedly urged Ukrainian leader Zelenskyy to go to Moscow for peace talks, the Financial Times said. Trump called their talk positive and pressed Ukraine to reach a deal to end the war.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/trump-urges-zelenskyy-moscow-peace-talks-6712381",
+          "published_at": "2026-12-13T03:11:08+08:00"
+        },
+        {
+          "title": "预算谈判历经数月破裂，比利时首相巴特·德韦弗宣布辞职",
+          "summary": "比利时首相巴特·德韦弗宣布辞职。此前，各方就该国国家预算展开了长达数月的谈判，但最终未能达成一致。",
+          "title_en": "Belgian Prime Minister Bart De Wever resigns after budget talks fail",
+          "summary_en": "Belgian Prime Minister Bart De Wever has stepped down after months of failed negotiations over the country's budget.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/c9772g3v4ng6o",
+          "published_at": "2026-12-13T03:03:04+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡保健促进局新款健康手环将增设久坐提醒功能",
+          "summary": "新加坡保健促进局推出的健身追踪手环将配备新功能，主动提醒久坐用户起身活动。该机构计划在未来两年内采购至少40万只手环。",
+          "title_en": "Singapore's HPB fitness trackers to add new feature nudging sedentary users to move",
+          "summary_en": "Fitness trackers issued by Singapore's Health Promotion Board will include a new function that prompts sedentary users to move. The board plans to procure at least 400,000 trackers over two years.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/health/hpb-fitness-trackers-will-sport-new-function-that-nudges-sedentary-users-to-move",
+          "published_at": "2026-12-13T05:00:00+08:00"
+        },
+        {
+          "title": "新加坡5000万新元社区项目新基金已收到500份申请",
+          "summary": "新加坡新设立的5000万新元“新加坡伙伴基金”已吸引500份申请，该基金为处于不同发展阶段的社区项目提供三个层级的资金支持。",
+          "title_en": "Singapore's new $50 million community project fund draws 500 applications",
+          "summary_en": "Singapore's new $50 million SG Partnerships Fund has attracted 500 applications. The fund provides three tiers of financial backing for community projects at different stages of development.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/new-50-million-fund-to-support-community-projects-received-500-applications",
+          "published_at": "2026-12-12T19:08:48+08:00"
+        },
+        {
+          "title": "新加坡2万个组屋与公寓信箱将支持投放小型电子垃圾",
+          "summary": "新加坡居民很快可在两万个组屋及公寓信箱处投放小型电子垃圾。专用回收袋最多可装5公斤旧手机、小型平板、数据线和耳机等物品。",
+          "title_en": "Small e-waste soon accepted at 20,000 HDB and condo letterboxes in Singapore",
+          "summary_en": "Singapore residents can soon drop off small e-waste at 20,000 HDB and condo letterboxes. The bag holds up to 5kg of small items including phones, compact tablets, cables and earphones.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/environment/small-e-waste-can-soon-be-dropped-off-at-20000-hdb-condo-letterboxes",
+          "published_at": "2026-12-12T14:29:39+08:00"
+        }
+      ]
+    }
+  ]
+}
