@@ -98,6 +98,7 @@ const PAGES = [
   { key: 'lab', slug: 'lab' },
   ...PRODUCT_KEYS.map((k) => ({ key: k, slug: content.zh.products[k].slug })),
   { key: 'contact', slug: 'contact' },
+  { key: 'privacyWanli', slug: 'privacy/wanli' },
 ];
 
 // ── layout ─────────────────────────────────────────────────
@@ -472,6 +473,39 @@ function contactPage(lang) {
   return layout({ lang, key: 'contact', slug: 'contact', title: c.title, description: c.description, body });
 }
 
+
+// 万历种田录 App 的隐私政策（App Store 要求填一个隐私政策网址）。游戏完全离线，不收集数据。
+function privacyWanliPage(lang) {
+  const zh = lang === 'zh';
+  const rows = zh
+    ? [
+        ['我们收集什么', '什么都不收集。本游戏不需要注册或登录，不含广告，不接入任何统计、分析或第三方追踪服务，也不会把任何数据发送到我们或任何第三方的服务器。'],
+        ['存档', '你的游戏进度和设置只保存在你自己的设备上（应用本地存储）。删除本游戏即会删除这些数据，也可以在游戏「菜单」里删除存档。'],
+        ['网络', '游戏的全部内容都打包在应用里，玩的时候不需要联网。'],
+        ['儿童', '本游戏不面向 13 岁以下儿童，也不会有意收集任何人的个人信息。'],
+        ['变更', '如果本政策有变化，我们会更新本页并修改生效日期。'],
+      ]
+    : [
+        ['What we collect', 'Nothing. The game has no accounts, no ads, and no analytics, tracking or third-party services. It does not send any data to our servers or anyone else\'s.'],
+        ['Saves', 'Your progress and settings are stored only on your device (app local storage). Deleting the game deletes them; you can also delete your save from the in-game menu.'],
+        ['Network', 'All content ships inside the app; the game works offline.'],
+        ['Children', 'The game is not directed at children under 13 and does not knowingly collect personal information from anyone.'],
+        ['Changes', 'If this policy changes, we will update this page and its effective date.'],
+      ];
+  const name = content[lang].products.wanli.name;
+  const title = zh ? `${name} 隐私政策` : `${name} — Privacy Policy`;
+  const body = `    <section class="intro wrap">
+      <h1>${esc(title)}</h1>
+      <p class="lead">${zh ? '生效日期：2026 年 12 月 13 日。本政策适用于《' + esc(name) + '》iOS 版和网页版。' : 'Effective December 13, 2026. Applies to the iOS and web versions of ' + esc(name) + '.'}</p>
+    </section>
+    <section class="section wrap">
+      <dl class="spec">
+${rows.map(([k, v]) => `        <div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n')}
+        <div><dt>${zh ? '联系我们' : 'Contact'}</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
+      </dl>
+    </section>`;
+  return layout({ lang, key: 'privacyWanli', slug: 'privacy/wanli', title, description: zh ? `${name}不收集任何个人数据，存档只保存在你的设备上。` : `${name} collects no personal data; saves stay on your device.`, body, ogImage: 'wanli' });
+}
 
 // ── daily news ─────────────────────────────────────────────
 // News comes from news/YYYY-MM-DD.json (validated by scripts/news-lib.mjs;
@@ -1002,7 +1036,7 @@ async function write(rel, data) {
   await writeFile(file, data);
 }
 
-const builders = { lab: labPage, lingxi: lingxiPage, arrival: arrivalPage, ruinsoul: ruinsoulPage, wanli: wanliPage, contact: contactPage };
+const builders = { lab: labPage, lingxi: lingxiPage, arrival: arrivalPage, ruinsoul: ruinsoulPage, wanli: wanliPage, contact: contactPage, privacyWanli: privacyWanliPage };
 
 async function main() {
   await rm(out, { recursive: true, force: true });
