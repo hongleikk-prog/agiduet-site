@@ -98,6 +98,7 @@ const PAGES = [
   { key: 'lab', slug: 'lab' },
   ...PRODUCT_KEYS.map((k) => ({ key: k, slug: content.zh.products[k].slug })),
   { key: 'contact', slug: 'contact' },
+  { key: 'privacyRuinsoul', slug: 'privacy' },
 ];
 
 // ── layout ─────────────────────────────────────────────────
@@ -472,6 +473,43 @@ function contactPage(lang) {
   return layout({ lang, key: 'contact', slug: 'contact', title: c.title, description: c.description, body });
 }
 
+
+// 《墟界仙踪：挂机修仙》隐私政策（App Store / TestFlight 需要一个公开的隐私政策网址）。
+// 正文取自游戏仓库 public/privacy/index.html，中文在 /privacy/，英文在 /en/privacy/。
+function privacyRuinsoulPage(lang) {
+  const zh = lang === 'zh';
+  const rows = zh
+    ? [
+        ['我们收集的信息', '本游戏当前版本（v1.0）<b>不收集、不上传任何个人数据</b>。游戏完全离线运行，不需要注册、不需要登录，也没有账号体系。'],
+        ['数据存储位置', '你的游戏存档（境界、装备、阵容等游戏内进度）<b>只保存在你本机设备上</b>，不会上传到任何服务器，我们（开发者）无法访问。'],
+        ['广告与第三方统计', '本游戏<b>没有</b>任何第三方广告 SDK，不展示广告，不做广告归因追踪；也<b>没有</b>接入任何第三方数据分析或崩溃统计服务（Firebase Analytics、Crashlytics 均未启用）。设置页中的「数据分析与崩溃统计」开关目前只是一个本地预留配置，默认关闭；即使你手动打开它，当前版本也只会在你自己的设备上记一条调试日志，不会发生任何网络请求，也不会被我们或任何第三方收到。'],
+        ['内购', '游戏内通过 Apple App Store 购买的商品只有仙玉（消耗型）和终身卡（非消耗型），由 Apple App Store 处理和收款；月卡、时装等改用仙玉在游戏内购买，不涉及额外的 App Store 收款，交易由 Apple 完成；<b>开发者收不到你的支付卡号、账单地址等任何支付信息</b>。详见 Apple 的<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">隐私政策</a>。'],
+        ['清除你的数据', '你可以在游戏内「设置」页点击「<b>清除本地数据</b>」，立即删除本机保存的全部游戏数据（存档、日志、本地设置），并回到全新的游戏存档。因为我们从不保存你的数据副本，清除本地数据之后，你的数据不会在任何地方留存。'],
+        ['儿童隐私', '本游戏不面向 13 周岁以下儿童设计，也不会主动向任何用户（包括儿童）收集个人信息。由于游戏不收集任何个人数据，不存在儿童个人信息被收集、使用或披露的风险。'],
+        ['本政策的变更', '若未来版本加入需要联网的功能（例如云存档、排行榜），我们会在相关功能上线前更新本政策，说明新增的收集项、用途和存储方式，并在应用内提示你查看最新版本。'],
+      ]
+    : [
+        ['Information We Collect', 'The current version (v1.0) of this game <b>does not collect or upload any personal data</b>. The game runs entirely offline, requires no registration or sign-in, and has no account system.'],
+        ['Where Your Data Is Stored', 'Your save data (realm, equipment, roster, and other in-game progress) is stored <b>only on your own device</b>. It is never uploaded to any server, and we (the developer) cannot access it.'],
+        ['Advertising &amp; Third-Party Analytics', 'This game contains <b>no</b> third-party advertising SDK, shows no ads, and does no ad-attribution tracking. It also has <b>no</b> third-party analytics or crash-reporting service integrated — Firebase Analytics and Crashlytics are both not enabled. The "Analytics &amp; Crash Reporting" toggle in Settings is currently just a local placeholder, off by default; even if you turn it on, the current version only writes a debug log entry on your own device — it never makes any network request and is never received by us or any third party.'],
+        ['In-App Purchases', 'The only items sold through the Apple App Store are the currency (consumable) and the Lifetime Card (non-consumable), which are processed and billed entirely by Apple; the monthly pass and cosmetics are bought in-game with that currency and involve no separate App Store payment; <b>the developer never receives your payment card number, billing address, or any other payment information</b>. See Apple\'s <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">privacy policy</a> for details.'],
+        ['Clearing Your Data', 'You can tap "<b>Clear Local Data</b>" on the in-game Settings page at any time to immediately delete all data stored on your device (save data, logs, local settings) and start a brand-new save. Because we never keep a copy of your data anywhere else, nothing of yours remains anywhere once you clear local data.'],
+        ['Children\'s Privacy', 'This game is not directed at children under 13, and we do not knowingly collect personal information from any user, including children. Since the game collects no personal data at all, there is no risk of a child\'s personal information being collected, used, or disclosed.'],
+        ['Changes to This Policy', 'If a future version adds features that require a network connection (such as cloud save or leaderboards), we will update this policy before those features ship, describing what new data is collected, how it is used, and where it is stored, and will prompt you in-app to review the updated policy.'],
+      ];
+  const title = zh ? '墟界仙踪：挂机修仙 隐私政策' : 'Ruinsoul: Idle Immortal — Privacy Policy';
+  const body = `    <section class="intro wrap">
+      <h1>${title}</h1>
+      <p class="lead">${zh ? '生效日期：2026-11-01　版本：v1.0（纯单机离线版）　适用范围：App Store 中国大陆以外全部地区' : 'Effective date: 2026-11-01. Version: v1.0 (fully offline, single-device). Scope: App Store, all regions outside mainland China.'}</p>
+    </section>
+    <section class="section wrap">
+      <dl class="spec">
+${rows.map(([k, v], i) => `        <div><dt>${i + 1}. ${k}</dt><dd>${v}</dd></div>`).join('\n')}
+        <div><dt>${zh ? '8. 联系方式' : '8. Contact'}</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
+      </dl>
+    </section>`;
+  return layout({ lang, key: 'privacyRuinsoul', slug: 'privacy', title, description: zh ? '《墟界仙踪：挂机修仙》隐私政策：不收集、不上传任何个人数据，存档只保存在你的设备上。' : 'Privacy policy for Ruinsoul: Idle Immortal: no personal data is collected or uploaded; saves stay on your device.', body, ogImage: 'ruinsoul' });
+}
 
 // ── daily news ─────────────────────────────────────────────
 // News comes from news/YYYY-MM-DD.json (validated by scripts/news-lib.mjs;
@@ -1002,7 +1040,7 @@ async function write(rel, data) {
   await writeFile(file, data);
 }
 
-const builders = { lab: labPage, lingxi: lingxiPage, arrival: arrivalPage, ruinsoul: ruinsoulPage, wanli: wanliPage, contact: contactPage };
+const builders = { lab: labPage, lingxi: lingxiPage, arrival: arrivalPage, ruinsoul: ruinsoulPage, wanli: wanliPage, contact: contactPage, privacyRuinsoul: privacyRuinsoulPage };
 
 async function main() {
   await rm(out, { recursive: true, force: true });
