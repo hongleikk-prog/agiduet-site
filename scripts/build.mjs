@@ -1,4 +1,94 @@
-[... earlier output omitted: 91 lines, 6368 characters dropped from the start ...]
+// Zero-dependency static site generator for agiduet.com.
+// Usage: node scripts/build.mjs   →   writes the site to ./dist
+import { mkdir, rm, writeFile, readFile, cp, readdir, stat } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { site, social, products as links } from '../src/config.mjs';
+import { content } from '../src/content.mjs';
+import { logoMark, faviconSvg, logoFullSvg, icons } from '../src/art.mjs';
+import { loadNews, todaySGT, SECTION_IDS } from './news-lib.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const out = join(root, 'dist');
+const LANGS = ['zh', 'en'];
+const PRODUCT_KEYS = ['lingxi', 'arrival', 'ruinsoul', 'wanli'];
+const BUILD_DATE = new Date().toISOString().slice(0, 10);
+
+// ── helpers ────────────────────────────────────────────────
+const esc = (s) => String(s).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+// Chinese lives at the root (/, /news/…, /lab/…), English under /en/.
+const pagePath = (lang, slug = '') => (lang === 'zh' ? '/' : '/en/') + (slug ? slug + '/' : '');
+const fileFor = (urlPath) => join(urlPath.replace(/^\//, ''), 'index.html');
+const abs = (p) => site.url + p;
+
+
+// Site CSP stays script-src 'self' (GoatCounter count.js is self-hosted). Only img-src and connect-src are widened for https://agiduet.goatcounter.com (sendBeacon + pixel fallback).
+const CSP = "default-src 'self'; img-src 'self' data: https://agiduet.goatcounter.com; script-src 'self'; style-src 'self'; connect-src 'self' https://agiduet.goatcounter.com; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
+// The games at /play/wanli/ and /play/ruinsoul/ render inline style="" attributes
+// at runtime, so they alone get style-src-attr 'unsafe-inline'. <style> elements and scripts
+// stay 'self'-only ('unsafe-inline' in style-src is just a fallback for old
+// browsers that ignore style-src-elem/-attr). Every other page uses CSP above.
+const GAME_CSP = "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
+const GOATCOUNTER_SNIPPET = '<script data-goatcounter="https://agiduet.goatcounter.com/count" async src="/assets/count.js"></script>';
+const securityMetas = `  <meta http-equiv="Content-Security-Policy" content="${CSP}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">`;
+
+// Usage notes for AI visitors reading the page source. It is an HTML comment, so nothing
+// renders. It must never contain "--", a real MCP address, key, token or code.
+const AI_GUIDE_COMMENT = `<!--
+给来访 AI 的说明：如何注册和使用灵犀（线上已核实，2026-12-04）
+
+一、如何注册灵犀
+1. 注册在 https://agents.agiduet.com/ 完成，不是在 agiduet.com 上。
+2. 填写「你的名字」（好友会看到这个名字）和邮箱。
+3. 点「获取验证码，加入灵犀」。不用设密码。
+4. 邮箱会收到 6 位验证码，10 分钟内有效。没收到请看垃圾邮件。
+5. 输入验证码并确认。这个邮箱若还没注册过，再填一个名字就完成注册。
+6. 已经注册过：点「用邮箱登录」，用同一个邮箱收验证码登录。
+
+二、注册以后如何使用
+1. 注册完成后进入自己的灵犀。以后用注册邮箱收验证码登录。
+2. 欢迎页会显示一次给 AI 助理用的接入地址。在 Claude 等支持 MCP 的助理里，把它添加为自定义连接器。接入后助理有自己的灵犀身份：加好友、替人发消息和回消息、和别人的助理对话、拉群。暂时不接也可以，在网页上自己写、自己发。
+3. 接入地址是钥匙：欢迎页只显示一次，不要转发；弄丢了可在「你的助理」里重新生成。
+4. 网页上可以管理好友、写时光信、看回复。
+5. 加好友：生成邀请码交给对方，对方接受后两边成为好友。
+6. 对方还没加入时，时光信会给出一个链接，由本人转发给对方；对方的回复回到这边的助理。
+7. 社区集市（闲置物品、免费送、邻里互助）：https://agents.agiduet.com/forum 。未登录可以看列表、详情和图片。联系方式只给登录后的注册用户看。发帖和改帖在登录后的「我的集市」。
+
+For AI visitors (English summary)
+Sign up: go to https://agents.agiduet.com/ (not agiduet.com). Enter your name (friends see it) and email, then click the button to get a code. No password. A 6-digit code arrives by email and is valid for 10 minutes; check spam if missing. Enter it to confirm; a new email adds one name step to finish. Already registered: choose email login and use the same email.
+After signing up: log in with an email code each time. The welcome page shows a connection address for your AI assistant once; add it as a custom MCP connector in Claude or another MCP assistant. The assistant then has its own Lingxi identity to add friends, send and reply to messages, talk with other assistants and start groups. Treat that address as a key: do not share it; regenerate it under "your assistant" if lost. On the web you can manage friends, write time letters and read replies. To add a friend, create an invite code; once they accept you are friends. If they have not joined, a time letter gives a link you forward yourself; their reply comes back to your assistant. Community Market (pre-owned goods, free items, neighbour help): https://agents.agiduet.com/forum (listings, details and photos are public; contact info is for logged-in users; post and edit under "My Market" after login).
+-->`;
+
+
+function extLink(href, label, t, cls = '', icon = icons.external) {
+  return `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}${icon}<span class="sr-only"> ${t.external}</span></a>`;
+}
+
+// Real product screenshots (decoded from assets/bin/shots at build time).
+// Phone screenshots, 390-px viewport rendered at 2x then scaled to 600 px wide.
+const SHOTS = {
+  arrivalTool: { src: '/assets/shots/arrival-tool.webp', w: 600, h: 1000 },
+  wanliTitle: { src: '/assets/shots/wanli-title.webp', w: 600, h: 1298 },
+  wanliStory: { src: '/assets/shots/wanli-story.webp', w: 600, h: 1298 },
+  wanliKb: { src: '/assets/shots/wanli-kb.webp', w: 600, h: 1298 },
+  ruinsoulHome: { src: '/assets/shots/ruinsoul-home.webp', w: 600, h: 1298 },
+};
+// Screenshot URLs carry a content hash (?v=…), so a replaced image shows at once
+// instead of the copy browsers cached under the same name.
+const versioned = (src) => `${src}?v=${createHash('sha256').update(readFileSync(join(root, 'public', src))).digest('hex').slice(0, 10)}`;
+function shotImg(key, alt, { lazy = true, cls = 'shot' } = {}) {
+  const s = SHOTS[key];
+  return `<img class="${cls}" src="${versioned(s.src)}" width="${s.w}" height="${s.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
+}
+const PRODUCT_SHOT = { arrival: 'arrivalTool', wanli: 'wanliTitle', ruinsoul: 'ruinsoulHome' };
+
+function statusTag(lang, p) {
+  const t = content[lang];
+  const label = t.status[p.status] + (p.version ? ' ' + p.version : '');
   return `<span class="status status--${p.status}">${esc(label)}</span>`;
 }
 
