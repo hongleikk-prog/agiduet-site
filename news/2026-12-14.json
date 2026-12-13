@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-14",
+  "updated_at": "2026-12-14T07:31:52+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "马来西亚东海岸铁路开启商业运营，乘坐舒适但车上网络不稳",
+          "summary": "马来西亚新建的东海岸铁路已于周末投入商业运营。虽然列车乘车体验舒适且沿途风景宜人，但车厢内网络信号时断时续，餐食也较快售罄。",
+          "title_en": "Malaysia's East Coast Rail Link begins commercial operations with patchy onboard internet",
+          "summary_en": "Malaysia's new East Coast Rail Link started commercial service over the weekend. While passengers enjoy a comfortable ride and scenic views, onboard internet remains patchy and meals sell out quickly.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/asia/malaysia-ecrl-east-coast-rail-link-ticket-price-seats-review-6713251",
+          "published_at": "2026-12-14T06:00:00+08:00"
+        },
+        {
+          "title": "波音与越南航司签署协议，拟售多达20架777X客机",
+          "summary": "据彭博社报道，波音已与越南航司达成协议，同意向Sun PhuQuoc Airways出售多达20架777X客机，交易总价值达195亿美元。",
+          "title_en": "Boeing agrees to sell up to 20 777X jets to Vietnam's Sun PhuQuoc Airways",
+          "summary_en": "Boeing has signed deals with Vietnamese carriers, Bloomberg News reported. The aircraft maker agreed to sell up to 20 777X jets valued at US$19.5 billion to Sun PhuQuoc Airways.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/boeing-signs-deal-vietnamese-carriers-6713581",
+          "published_at": "2026-12-14T03:06:33+08:00"
+        },
+        {
+          "title": "Sgcarmart与MyCarForum共享会员数据库遭网络入侵",
+          "summary": "Sgcarmart与MyCarForum的共享会员数据库在网络攻击中遭入侵。自10月前后新加坡数据泄露事件持续升级以来，这是最新一起安全事故。",
+          "title_en": "Cyberbreach hits shared membership database of Sgcarmart and MyCarForum",
+          "summary_en": "A cyberbreach has compromised the shared membership database of Sgcarmart and MyCarForum. It marks the latest incident since data breaches across Singapore began escalating around October.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/shared-membership-database-of-sgcarmart-mycarforum-compromised-in-cyberbreach",
+          "published_at": "2026-12-13T17:30:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "多国领导人抵达特朗普主持的G20峰会，普京将通过Zoom参会",
+          "summary": "各国领导人陆续抵达由特朗普主持的二十国集团峰会。俄罗斯总统普京将通过Zoom线上出席会议，而乌克兰总统泽连斯基并未受邀参加。",
+          "title_en": "World leaders arrive for Trump-hosted G20 summit as Putin plans to join via Zoom",
+          "summary_en": "World leaders are arriving for the G20 summit hosted by Trump. Russian President Vladimir Putin will join the gathering over Zoom, while Ukrainian President Volodymyr Zelenskyy was not invited.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/world-leaders-arrive-g20-summit-trump-6713701",
+          "published_at": "2026-12-14T05:47:00+08:00"
+        },
+        {
+          "title": "以色列新任外长拉皮德承认加沙民众正面临人道悲剧",
+          "summary": "以色列新任外交部长亚伊尔·拉皮德表示，加沙居民的苦难是一场人道悲剧，对以色列的安全毫无助益，并强调人类的痛苦不应成为武器。",
+          "title_en": "New Israeli Foreign Minister Yair Lapid acknowledges human tragedy in Gaza",
+          "summary_en": "Israel's new Foreign Minister Yair Lapid said the suffering of Gaza residents is a human tragedy that adds nothing to Israel's security, stressing that human suffering is not a weapon.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/israel-foreign-minister-human-tragedy-gaza-6713621",
+          "published_at": "2026-12-14T04:10:00+08:00"
+        },
+        {
+          "title": "伊朗称五艘油轮在霍尔木兹海峡触及水雷，其中两艘起火爆炸",
+          "summary": "伊朗方面表示，共有五艘油轮在霍尔木兹海峡撞上水雷。伊朗革命卫队称，其中两艘油轮在触雷后陷入火海并发生爆炸。",
+          "title_en": "Iran reports five tankers struck naval mines in the Strait of Hormuz",
+          "summary_en": "Iran said five tankers hit naval mines in the Strait of Hormuz. According to Iran's Revolutionary Guards, two of the vessels were engulfed in flames and explosions following the collisions.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/iran-five-tankers-hit-strait-hormuz-6713441",
+          "published_at": "2026-12-14T00:17:21+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡实利基路受保留埃利森大厦预计2028年底前重新拼接复原",
+          "summary": "目前一分为二的实利基路受保留建筑埃利森大厦将于2028年底前重新合体。2022年至2026年8月间，该建筑已为隧道施工提前加固结构支撑。",
+          "title_en": "Conserved Ellison Building in Selegie set to be reconnected by end-2028",
+          "summary_en": "Currently split in two, the conserved Ellison Building in Selegie is scheduled to be put back together by end-2028. Its structural support was reinforced between 2022 and August 2026 ahead of tunnel works.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/now-broken-in-two-conserved-ellison-building-in-selegie-to-be-put-back-together-by-end-2028",
+          "published_at": "2026-12-14T05:00:00+08:00"
+        },
+        {
+          "title": "新加坡于国际移民日推出更多客工休闲与学习空间",
+          "summary": "新加坡在国际移民日当天增设更多供客工放松和学习的活动场所。这些新空间由客工参与补助金资助，并将交由六个机构负责运营。",
+          "title_en": "Singapore launches new leisure and learning spaces for migrant workers",
+          "summary_en": "More spaces for migrant workers to relax and learn were launched in Singapore on International Migrants Day. Funded by the Migrant Workers' Engagement Grant, the new venues will be run by six organisations.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/more-spaces-for-migrant-workers-to-unwind-and-learn-launched-on-international-migrants-day",
+          "published_at": "2026-12-13T19:30:00+08:00"
+        },
+        {
+          "title": "新航阿姆斯特丹飞往新加坡航班因客舱冒烟备降伊斯坦布尔",
+          "summary": "新加坡航空一架从阿姆斯特丹飞往新加坡的SQ323航班因客舱出现烟雾，中途改道备降伊斯坦布尔。新航表示正在调查烟雾产生的原因。",
+          "title_en": "SIA flight SQ323 from Amsterdam to Singapore diverts to Istanbul over cabin smoke",
+          "summary_en": "A Singapore Airlines flight from Amsterdam to Singapore was diverted to Istanbul after smoke appeared in the cabin. The airline said it is investigating the cause of the smoke on flight SQ323.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/sia-flight-from-amsterdam-to-singapore-diverted-to-istanbul-after-cabin-smoke",
+          "published_at": "2026-12-13T13:05:00+08:00"
+        }
+      ]
+    }
+  ]
+}
