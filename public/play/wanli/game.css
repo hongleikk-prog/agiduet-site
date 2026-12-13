@@ -17,3 +17,5 @@
   .tabs { margin-top: 6px; }
   .hub-head { padding-bottom: 6px; }
 }
+/* 双击不放大页面：游戏按钮常被连点，浏览器默认的“双击放大”会把整页放大错位 */
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
