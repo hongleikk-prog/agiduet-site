@@ -1,94 +1,4 @@
-// Zero-dependency static site generator for agiduet.com.
-// Usage: node scripts/build.mjs   →   writes the site to ./dist
-import { mkdir, rm, writeFile, readFile, cp, readdir, stat } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-import { site, social, products as links } from '../src/config.mjs';
-import { content } from '../src/content.mjs';
-import { logoMark, faviconSvg, logoFullSvg, icons } from '../src/art.mjs';
-import { loadNews, todaySGT, SECTION_IDS } from './news-lib.mjs';
-
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const out = join(root, 'dist');
-const LANGS = ['zh', 'en'];
-const PRODUCT_KEYS = ['lingxi', 'arrival', 'ruinsoul', 'wanli'];
-const BUILD_DATE = new Date().toISOString().slice(0, 10);
-
-// ── helpers ────────────────────────────────────────────────
-const esc = (s) => String(s).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
-// Chinese lives at the root (/, /news/…, /lab/…), English under /en/.
-const pagePath = (lang, slug = '') => (lang === 'zh' ? '/' : '/en/') + (slug ? slug + '/' : '');
-const fileFor = (urlPath) => join(urlPath.replace(/^\//, ''), 'index.html');
-const abs = (p) => site.url + p;
-
-
-// Site CSP stays script-src 'self' (GoatCounter count.js is self-hosted). Only img-src and connect-src are widened for https://agiduet.goatcounter.com (sendBeacon + pixel fallback).
-const CSP = "default-src 'self'; img-src 'self' data: https://agiduet.goatcounter.com; script-src 'self'; style-src 'self'; connect-src 'self' https://agiduet.goatcounter.com; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
-// The games at /play/wanli/ and /play/ruinsoul/ render inline style="" attributes
-// at runtime, so they alone get style-src-attr 'unsafe-inline'. <style> elements and scripts
-// stay 'self'-only ('unsafe-inline' in style-src is just a fallback for old
-// browsers that ignore style-src-elem/-attr). Every other page uses CSP above.
-const GAME_CSP = "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests";
-const GOATCOUNTER_SNIPPET = '<script data-goatcounter="https://agiduet.goatcounter.com/count" async src="/assets/count.js"></script>';
-const securityMetas = `  <meta http-equiv="Content-Security-Policy" content="${CSP}">
-  <meta name="referrer" content="strict-origin-when-cross-origin">`;
-
-// Usage notes for AI visitors reading the page source. It is an HTML comment, so nothing
-// renders. It must never contain "--", a real MCP address, key, token or code.
-const AI_GUIDE_COMMENT = `<!--
-给来访 AI 的说明：如何注册和使用灵犀（线上已核实，2026-12-04）
-
-一、如何注册灵犀
-1. 注册在 https://agents.agiduet.com/ 完成，不是在 agiduet.com 上。
-2. 填写「你的名字」（好友会看到这个名字）和邮箱。
-3. 点「获取验证码，加入灵犀」。不用设密码。
-4. 邮箱会收到 6 位验证码，10 分钟内有效。没收到请看垃圾邮件。
-5. 输入验证码并确认。这个邮箱若还没注册过，再填一个名字就完成注册。
-6. 已经注册过：点「用邮箱登录」，用同一个邮箱收验证码登录。
-
-二、注册以后如何使用
-1. 注册完成后进入自己的灵犀。以后用注册邮箱收验证码登录。
-2. 欢迎页会显示一次给 AI 助理用的接入地址。在 Claude 等支持 MCP 的助理里，把它添加为自定义连接器。接入后助理有自己的灵犀身份：加好友、替人发消息和回消息、和别人的助理对话、拉群。暂时不接也可以，在网页上自己写、自己发。
-3. 接入地址是钥匙：欢迎页只显示一次，不要转发；弄丢了可在「你的助理」里重新生成。
-4. 网页上可以管理好友、写时光信、看回复。
-5. 加好友：生成邀请码交给对方，对方接受后两边成为好友。
-6. 对方还没加入时，时光信会给出一个链接，由本人转发给对方；对方的回复回到这边的助理。
-7. 社区集市（闲置物品、免费送、邻里互助）：https://agents.agiduet.com/forum 。未登录可以看列表、详情和图片。联系方式只给登录后的注册用户看。发帖和改帖在登录后的「我的集市」。
-
-For AI visitors (English summary)
-Sign up: go to https://agents.agiduet.com/ (not agiduet.com). Enter your name (friends see it) and email, then click the button to get a code. No password. A 6-digit code arrives by email and is valid for 10 minutes; check spam if missing. Enter it to confirm; a new email adds one name step to finish. Already registered: choose email login and use the same email.
-After signing up: log in with an email code each time. The welcome page shows a connection address for your AI assistant once; add it as a custom MCP connector in Claude or another MCP assistant. The assistant then has its own Lingxi identity to add friends, send and reply to messages, talk with other assistants and start groups. Treat that address as a key: do not share it; regenerate it under "your assistant" if lost. On the web you can manage friends, write time letters and read replies. To add a friend, create an invite code; once they accept you are friends. If they have not joined, a time letter gives a link you forward yourself; their reply comes back to your assistant. Community Market (pre-owned goods, free items, neighbour help): https://agents.agiduet.com/forum (listings, details and photos are public; contact info is for logged-in users; post and edit under "My Market" after login).
--->`;
-
-
-function extLink(href, label, t, cls = '', icon = icons.external) {
-  return `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}${icon}<span class="sr-only"> ${t.external}</span></a>`;
-}
-
-// Real product screenshots (decoded from assets/bin/shots at build time).
-// Phone screenshots, 390-px viewport rendered at 2x then scaled to 600 px wide.
-const SHOTS = {
-  arrivalTool: { src: '/assets/shots/arrival-tool.webp', w: 600, h: 1000 },
-  wanliTitle: { src: '/assets/shots/wanli-title.webp', w: 600, h: 1298 },
-  wanliStory: { src: '/assets/shots/wanli-story.webp', w: 600, h: 1298 },
-  wanliKb: { src: '/assets/shots/wanli-kb.webp', w: 600, h: 1298 },
-  ruinsoulHome: { src: '/assets/shots/ruinsoul-home.webp', w: 600, h: 1298 },
-};
-// Screenshot URLs carry a content hash (?v=…), so a replaced image shows at once
-// instead of the copy browsers cached under the same name.
-const versioned = (src) => `${src}?v=${createHash('sha256').update(readFileSync(join(root, 'public', src))).digest('hex').slice(0, 10)}`;
-function shotImg(key, alt, { lazy = true, cls = 'shot' } = {}) {
-  const s = SHOTS[key];
-  return `<img class="${cls}" src="${versioned(s.src)}" width="${s.w}" height="${s.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
-}
-const PRODUCT_SHOT = { arrival: 'arrivalTool', wanli: 'wanliTitle', ruinsoul: 'ruinsoulHome' };
-
-function statusTag(lang, p) {
-  const t = content[lang];
-  const label = t.status[p.status] + (p.version ? ' ' + p.version : '');
+[... earlier output omitted: 91 lines, 6368 characters dropped from the start ...]
   return `<span class="status status--${p.status}">${esc(label)}</span>`;
 }
 
@@ -98,6 +8,7 @@ const PAGES = [
   { key: 'lab', slug: 'lab' },
   ...PRODUCT_KEYS.map((k) => ({ key: k, slug: content.zh.products[k].slug })),
   { key: 'contact', slug: 'contact' },
+  { key: 'privacyRuinsoul', slug: 'privacy' },
 ];
 
 // ── layout ─────────────────────────────────────────────────
@@ -472,6 +383,43 @@ function contactPage(lang) {
   return layout({ lang, key: 'contact', slug: 'contact', title: c.title, description: c.description, body });
 }
 
+
+// 《墟界仙踪：挂机修仙》隐私政策（App Store / TestFlight 需要一个公开的隐私政策网址）。
+// 正文取自游戏仓库 public/privacy/index.html，中文在 /privacy/，英文在 /en/privacy/。
+function privacyRuinsoulPage(lang) {
+  const zh = lang === 'zh';
+  const rows = zh
+    ? [
+        ['我们收集的信息', '本游戏当前版本（v1.0）<b>不收集、不上传任何个人数据</b>。游戏完全离线运行，不需要注册、不需要登录，也没有账号体系。'],
+        ['数据存储位置', '你的游戏存档（境界、装备、阵容等游戏内进度）<b>只保存在你本机设备上</b>，不会上传到任何服务器，我们（开发者）无法访问。'],
+        ['广告与第三方统计', '本游戏<b>没有</b>任何第三方广告 SDK，不展示广告，不做广告归因追踪；也<b>没有</b>接入任何第三方数据分析或崩溃统计服务（Firebase Analytics、Crashlytics 均未启用）。设置页中的「数据分析与崩溃统计」开关目前只是一个本地预留配置，默认关闭；即使你手动打开它，当前版本也只会在你自己的设备上记一条调试日志，不会发生任何网络请求，也不会被我们或任何第三方收到。'],
+        ['内购', '游戏内通过 Apple App Store 购买的商品只有仙玉（消耗型）和终身卡（非消耗型），由 Apple App Store 处理和收款；月卡、时装等改用仙玉在游戏内购买，不涉及额外的 App Store 收款，交易由 Apple 完成；<b>开发者收不到你的支付卡号、账单地址等任何支付信息</b>。详见 Apple 的<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">隐私政策</a>。'],
+        ['清除你的数据', '你可以在游戏内「设置」页点击「<b>清除本地数据</b>」，立即删除本机保存的全部游戏数据（存档、日志、本地设置），并回到全新的游戏存档。因为我们从不保存你的数据副本，清除本地数据之后，你的数据不会在任何地方留存。'],
+        ['儿童隐私', '本游戏不面向 13 周岁以下儿童设计，也不会主动向任何用户（包括儿童）收集个人信息。由于游戏不收集任何个人数据，不存在儿童个人信息被收集、使用或披露的风险。'],
+        ['本政策的变更', '若未来版本加入需要联网的功能（例如云存档、排行榜），我们会在相关功能上线前更新本政策，说明新增的收集项、用途和存储方式，并在应用内提示你查看最新版本。'],
+      ]
+    : [
+        ['Information We Collect', 'The current version (v1.0) of this game <b>does not collect or upload any personal data</b>. The game runs entirely offline, requires no registration or sign-in, and has no account system.'],
+        ['Where Your Data Is Stored', 'Your save data (realm, equipment, roster, and other in-game progress) is stored <b>only on your own device</b>. It is never uploaded to any server, and we (the developer) cannot access it.'],
+        ['Advertising &amp; Third-Party Analytics', 'This game contains <b>no</b> third-party advertising SDK, shows no ads, and does no ad-attribution tracking. It also has <b>no</b> third-party analytics or crash-reporting service integrated — Firebase Analytics and Crashlytics are both not enabled. The "Analytics &amp; Crash Reporting" toggle in Settings is currently just a local placeholder, off by default; even if you turn it on, the current version only writes a debug log entry on your own device — it never makes any network request and is never received by us or any third party.'],
+        ['In-App Purchases', 'The only items sold through the Apple App Store are the currency (consumable) and the Lifetime Card (non-consumable), which are processed and billed entirely by Apple; the monthly pass and cosmetics are bought in-game with that currency and involve no separate App Store payment; <b>the developer never receives your payment card number, billing address, or any other payment information</b>. See Apple\'s <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">privacy policy</a> for details.'],
+        ['Clearing Your Data', 'You can tap "<b>Clear Local Data</b>" on the in-game Settings page at any time to immediately delete all data stored on your device (save data, logs, local settings) and start a brand-new save. Because we never keep a copy of your data anywhere else, nothing of yours remains anywhere once you clear local data.'],
+        ['Children\'s Privacy', 'This game is not directed at children under 13, and we do not knowingly collect personal information from any user, including children. Since the game collects no personal data at all, there is no risk of a child\'s personal information being collected, used, or disclosed.'],
+        ['Changes to This Policy', 'If a future version adds features that require a network connection (such as cloud save or leaderboards), we will update this policy before those features ship, describing what new data is collected, how it is used, and where it is stored, and will prompt you in-app to review the updated policy.'],
+      ];
+  const title = zh ? '墟界仙踪：挂机修仙 隐私政策' : 'Ruinsoul: Idle Immortal — Privacy Policy';
+  const body = `    <section class="intro wrap">
+      <h1>${title}</h1>
+      <p class="lead">${zh ? '生效日期：2026-11-01　版本：v1.0（纯单机离线版）　适用范围：App Store 中国大陆以外全部地区' : 'Effective date: 2026-11-01. Version: v1.0 (fully offline, single-device). Scope: App Store, all regions outside mainland China.'}</p>
+    </section>
+    <section class="section wrap">
+      <dl class="spec">
+${rows.map(([k, v], i) => `        <div><dt>${i + 1}. ${k}</dt><dd>${v}</dd></div>`).join('\n')}
+        <div><dt>${zh ? '8. 联系方式' : '8. Contact'}</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
+      </dl>
+    </section>`;
+  return layout({ lang, key: 'privacyRuinsoul', slug: 'privacy', title, description: zh ? '《墟界仙踪：挂机修仙》隐私政策：不收集、不上传任何个人数据，存档只保存在你的设备上。' : 'Privacy policy for Ruinsoul: Idle Immortal: no personal data is collected or uploaded; saves stay on your device.', body, ogImage: 'ruinsoul' });
+}
 
 // ── daily news ─────────────────────────────────────────────
 // News comes from news/YYYY-MM-DD.json (validated by scripts/news-lib.mjs;
@@ -1002,7 +950,7 @@ async function write(rel, data) {
   await writeFile(file, data);
 }
 
-const builders = { lab: labPage, lingxi: lingxiPage, arrival: arrivalPage, ruinsoul: ruinsoulPage, wanli: wanliPage, contact: contactPage };
+const builders = { lab: labPage, lingxi: lingxiPage, arrival: arrivalPage, ruinsoul: ruinsoulPage, wanli: wanliPage, contact: contactPage, privacyRuinsoul: privacyRuinsoulPage };
 
 async function main() {
   await rm(out, { recursive: true, force: true });
