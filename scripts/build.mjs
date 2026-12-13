@@ -734,7 +734,7 @@ function playWanliPage() {
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="${GAME_CSP}">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <title>万历种田录 — 在浏览器里玩 — AgiDuet</title>
   <meta name="description" content="${esc(zh.description)}">
   <link rel="canonical" href="${url}">
@@ -831,7 +831,7 @@ function playRuinsoulPage() {
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="${GAME_CSP}">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <title>墟界仙踪：挂机修仙 — 在浏览器里玩 — AgiDuet</title>
   <meta name="description" content="${esc(zh.description)}">
   <link rel="canonical" href="${url}">
