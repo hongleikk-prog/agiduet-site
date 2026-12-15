@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-16",
+  "updated_at": "2026-12-16T07:31:02+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "Anthropic称人类无法跟上AI步伐的拐点已开始",
+          "summary": "Anthropic称人类难以跟上人工智能发展步伐的阶段已经开启。联合创始人杰克·克拉克表示，AI界领军人物长期预言的“奇点”正在到来。",
+          "title_en": "Anthropic says humans can no longer keep pace with AI",
+          "summary_en": "Anthropic says humanity has entered the point where it can no longer keep pace with AI. Co-founder Jack Clark said the long-predicted singularity is now under way.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cq1436k00yvlo",
+          "published_at": "2026-12-16T02:02:43+08:00"
+        },
+        {
+          "title": "特斯拉自动驾驶系统获批在欧盟全境投入使用",
+          "summary": "特斯拉自动驾驶系统已获准在整个欧盟范围内使用。特斯拉称这是迈向在英国推出的积极一步，但倡导团体对该技术的安全性表达了担忧。",
+          "title_en": "Tesla wins EU-wide approval for its self-driving system",
+          "summary_en": "Tesla's self-driving system has been approved across the European Union. While Tesla called the decision a positive step toward a UK rollout, campaigners have raised safety concerns.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cmd61d5d6dvxo",
+          "published_at": "2026-12-15T22:06:38+08:00"
+        },
+        {
+          "title": "英国首相警告危险AI事件可能在数周内发生",
+          "summary": "英国首相安迪·伯纳姆在迈阿密二十国集团峰会期间会见人工智能企业负责人后警告称，危险的AI安全事件可能在短短数周内发生。",
+          "title_en": "UK PM Andy Burnham warns a dangerous AI incident could be weeks away",
+          "summary_en": "UK Prime Minister Andy Burnham warned that a dangerous AI incident could happen within weeks. He made the remarks after meeting AI company chiefs on the sidelines of the G20 summit in Miami.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cm0ev0nq0e40o",
+          "published_at": "2026-12-15T21:21:46+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "特朗普在G20峰会上表态美国完全拒绝全球AI监管",
+          "summary": "特朗普在二十国集团峰会上表示，美国完全拒绝全球人工智能监管。英国、巴西和法国等国领导人则呼吁加强国际合作与安全规则，以降低AI风险。",
+          "title_en": "Trump tells G20 summit the US totally rejects global AI oversight",
+          "summary_en": "Donald Trump told G20 leaders that the US completely rejects global AI oversight. Meanwhile, leaders from countries including the UK, Brazil and France urged international cooperation and stronger safety rules.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/trump-g20-summit-ai-safety-rules-6718726",
+          "published_at": "2026-12-16T05:51:00+08:00"
+        },
+        {
+          "title": "俄乌启动战事爆发以来最大规模战俘交换",
+          "summary": "俄罗斯与乌克兰启动俄乌冲突以来规模最大的战俘交换。双方上月在阿布扎比会谈中达成协议，首批交换已于周二在白俄罗斯完成。",
+          "title_en": "Russia and Ukraine begin largest prisoner swap of the war",
+          "summary_en": "Russia and Ukraine have launched the largest prisoner exchange of the war. Agreed during talks in Abu Dhabi last month, the first phase of the swap took place in Belarus on Tuesday.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cm4gn138dl9wo",
+          "published_at": "2026-12-16T05:32:38+08:00"
+        },
+        {
+          "title": "欧洲表决推进独立载人航天计划，摆脱对NASA与SpaceX依赖",
+          "summary": "欧洲各国部长表决通过，将制定不依赖美国宇航局和SpaceX的区域载人航天计划，以自主把宇航员送入太空。",
+          "title_en": "Europe votes to develop space programme independent of NASA and SpaceX",
+          "summary_en": "European ministers have voted to draw up plans for a regional space programme that can send astronauts into space without help from NASA or SpaceX.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cv0l3dzx1y0go",
+          "published_at": "2026-12-16T00:49:01+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "黄循财：各国除设立AI护栏外，更应关注以AI改善民生",
+          "summary": "新加坡总理黄循财在G20峰会上指出，各国除关注人工智能护栏外，也应重视用AI改善民众生活，新加坡亦关切自身运用AI创造价值的步伐是否够快。",
+          "title_en": "PM Wong says countries should focus on using AI to improve lives, not just guardrails",
+          "summary_en": "At the G20 summit, PM Lawrence Wong said nations should use AI to improve lives alongside setting guardrails. He noted Singapore worries it is not moving fast enough to create value with AI.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/politics/besides-guardrails-for-ai-countries-should-be-concerned-about-using-it-to-improve-lives-pm-wong",
+          "published_at": "2026-12-16T07:08:18+08:00"
+        },
+        {
+          "title": "新加坡与荷兰将在安全与贸易等领域深化伙伴关系",
+          "summary": "新加坡总理黄循财与荷兰首相罗布·耶滕在二十国集团峰会期间发表联合声明，宣布两国将在安全与贸易等领域进一步加强伙伴关系。",
+          "title_en": "Singapore and the Netherlands to deepen partnership in security and trade",
+          "summary_en": "Singapore and the Netherlands will deepen cooperation in security, trade and other areas. PM Lawrence Wong and Dutch PM Rob Jetten issued a joint statement on the sidelines of the G20 summit.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/singapore-and-netherlands-to-enhance-partnership-in-areas-such-as-security-trade",
+          "published_at": "2026-12-15T21:50:16+08:00"
+        },
+        {
+          "title": "新加坡警方参与国际行动，查获Akira勒索软件团伙相关设施",
+          "summary": "新加坡警方在国际联合行动中查获疑与Akira勒索软件团伙有关的基础设施。警方表示，2023年以来本地至少发生37起相关案件，损失至少183万新元。",
+          "title_en": "Singapore police seize Akira ransomware infrastructure in international operation",
+          "summary_en": "Singapore police seized infrastructure linked to the Akira ransomware group during an international operation. Since 2023, at least 37 cases in Singapore have caused losses of at least S$1.83 million.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/akira-ransomware-cybercrime-police-operation-infrastructure-6716701",
+          "published_at": "2026-12-15T13:13:00+08:00"
+        }
+      ]
+    }
+  ]
+}
