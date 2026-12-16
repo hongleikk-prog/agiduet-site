@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-17",
+  "updated_at": "2026-12-17T07:30:54+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "谷歌因向儿童和学校力推AI工具将支付创纪录的10亿美元",
+          "summary": "谷歌因向儿童与学校推广AI工具，将支付创纪录的10亿美元。该公司还逆转了11月的表态，称学校即便禁用AI仍可使用其搜索引擎。",
+          "title_en": "Google to pay record $1 billion over pushing AI tools on children and schools",
+          "summary_en": "Google will pay a record $1 billion over pushing AI tools on children and schools. Reversing a November stance, it also said schools can keep using its search engine even if they ban AI.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cr782p8756ggo",
+          "published_at": "2026-12-17T05:15:58+08:00"
+        },
+        {
+          "title": "美国多州起诉OpenAI、Anthropic和谷歌，要求叫停“超高危”AI",
+          "summary": "美国多个州起诉OpenAI、Anthropic和谷歌，要求遏制所谓“超高危”人工智能，并强制实施多项安全措施，包括令AI企业为模型危害担责。",
+          "title_en": "US states sue OpenAI, Anthropic and Google over 'ultrahazardous' AI",
+          "summary_en": "Several US states are suing OpenAI, Anthropic and Google to halt what they call ultrahazardous AI. They seek mandatory safety rules, including holding AI firms liable for harms caused by their models.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/c3pw4glkp202o",
+          "published_at": "2026-12-17T03:05:16+08:00"
+        },
+        {
+          "title": "Meta在印度推出Muse AI智能体，此前刚将竞争对手移出WhatsApp",
+          "summary": "Meta在将竞品智能体清出WhatsApp数日后，在印度上线Muse AI智能体。它可代用户购物、预订行程和发邮件，面向超5亿WhatsApp用户。",
+          "title_en": "Meta launches Muse AI agent in India after removing rivals from WhatsApp",
+          "summary_en": "Meta has rolled out its Muse AI agent in India days after removing rival agents from WhatsApp. The tool can shop, book travel and send emails for users in WhatsApp's largest market of over 500 million users.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/asia/meta-launches-muse-ai-agent-india-6719701",
+          "published_at": "2026-12-16T13:39:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "联合国称四名维和人员在叙利亚南部遭以军炮击身亡",
+          "summary": "联合国机构称，四名维和人员在叙利亚南部遭以色列炮火击中身亡。以色列军方表示，炮火误击戈兰高地一处联合国阵地，致这批尼泊尔维和人员丧生。",
+          "title_en": "Four UN peacekeepers killed by Israeli artillery fire in southern Syria",
+          "summary_en": "Four UN peacekeepers were killed by Israeli artillery in southern Syria, a UN agency said. Israel's military said fire inadvertently hit a UN position in the Golan Heights, killing the Nepalese personnel.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/c6j9mkke711no",
+          "published_at": "2026-12-17T04:46:34+08:00"
+        },
+        {
+          "title": "印度与欧盟签署重大自贸协定，拓展美国之外的贸易伙伴关系",
+          "summary": "印度与欧盟27个成员国签署自贸协定，几乎覆盖所有商品的自由贸易，并降低欧洲葡萄酒和汽车的高额进口关税，以在美以外拓展贸易合作。",
+          "title_en": "India and the EU sign landmark free trade deal to diversify beyond the US",
+          "summary_en": "India and the EU's 27 member states signed a major pact covering free trade in nearly all goods. The deal lowers high tariffs on European wine and cars as both build ties beyond the US.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/india-eu-trade-sign-mother-all-deals-6721151",
+          "published_at": "2026-12-17T01:58:00+08:00"
+        },
+        {
+          "title": "特朗普为G20峰会闭幕致辞，称普京有意达成协议而泽连斯基无意",
+          "summary": "为期两天的二十国集团峰会闭幕，特朗普称普京希望达成协议但泽连斯基并非如此。会议讨论以乌克兰议题为主导，但在AI监管方面进展甚微。",
+          "title_en": "Trump closes G20 summit saying Putin wants a deal while Zelensky does not",
+          "summary_en": "Closing the two-day G20 summit, Trump said Putin wants a deal while Zelensky does not. Ukraine dominated discussions at the meeting, while talks saw little progress on AI regulation.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cqkgr5yeze9po",
+          "published_at": "2026-12-16T18:02:36+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡陆交局将在交通基础设施建设中使用更多环保材料",
+          "summary": "新加坡陆路交通管理局将在交通基建中采用更多环保材料。当局同时已在地铁站增设防洪屏障等设施，以应对气候变化带来的风险。",
+          "title_en": "LTA to use more eco-friendly materials in Singapore transport infrastructure",
+          "summary_en": "LTA will use more eco-friendly materials in building Singapore's transport infrastructure. It has also added measures like flood barriers at MRT stations to guard against climate change.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/transport/lta-to-use-more-eco-friendly-materials-in-building-of-transport-infrastructure",
+          "published_at": "2026-12-16T20:47:08+08:00"
+        },
+        {
+          "title": "Meta清除逾24.5万个涉诈账号，新加坡警方协助捣毁逾2.17万个",
+          "summary": "新加坡警方本月参与国际行动并与Meta共享信息，协助清除逾2.17万个涉诈账号。行动锁定主要在缅甸运作的诈骗网络，Meta共移除逾24.5万个账号。",
+          "title_en": "Meta removes over 245,000 scam-linked accounts with help from Singapore police",
+          "summary_en": "Singapore police shared information with Meta in a global operation targeting Myanmar-based scam networks. Meta removed over 245,000 scam-linked accounts, with police helping disrupt over 21,700.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/meta-remove-accounts-spf-intelligence-scam-6717226",
+          "published_at": "2026-12-16T20:22:00+08:00"
+        },
+        {
+          "title": "黄循财访问渥太华，新加坡与加拿大将加强双边经贸关系",
+          "summary": "新加坡总理公署表示，总理黄循财此次访问渥太华，将为新加坡与加拿大进一步深化双边经济合作提供契机。",
+          "title_en": "Singapore and Canada to strengthen economic ties during PM Wong's Ottawa visit",
+          "summary_en": "Singapore and Canada aim to strengthen economic ties during PM Wong's visit to Ottawa. The Prime Minister's Office said the trip is an opportunity for both countries to boost economic ties.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/politics/spore-canada-to-strengthen-economic-ties-during-pm-wong-visit-to-ottawa",
+          "published_at": "2026-12-16T18:00:00+08:00"
+        }
+      ]
+    }
+  ]
+}
