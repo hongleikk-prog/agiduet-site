@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-19",
+  "updated_at": "2026-12-19T07:34:29+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "美国将英伟达丑闻核心云服务商Megaspeed印尼分支列入黑名单",
+          "summary": "美国将英伟达丑闻涉事云服务商Megaspeed印尼分支列入黑名单。此前数周，其新马泰分支已入实体清单，实质上被禁止获取美国先进技术。",
+          "title_en": "US blacklists cloud firm Megaspeed Indonesia amid Nvidia scandal",
+          "summary_en": "The US blacklisted cloud provider Megaspeed Indonesia amid the Nvidia scandal. Weeks earlier, its Singapore, Malaysia and Thailand units were added to the Entity List, effectively barring advanced US tech.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/megaspeed-indonesia-us-blacklist-nvidia-6726436",
+          "published_at": "2026-12-19T06:52:03+08:00"
+        },
+        {
+          "title": "Meta挑战Ofcom《网络安全法》罚款机制败诉",
+          "summary": "Meta就监管机构Ofcom依据《网络安全法》处以罚款的权力提起法律挑战并败诉。Meta主张，按全球营收计算罚款的做法“不成比例”。",
+          "title_en": "Meta loses legal challenge over Ofcom's Online Safety Act fines",
+          "summary_en": "Meta has lost its legal challenge against Ofcom's fines under the Online Safety Act. The tech giant argued that the regulator's power to fine companies based on global revenue is disproportionate.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cm4gnnnyq5pzo",
+          "published_at": "2026-12-18T23:20:54+08:00"
+        },
+        {
+          "title": "Anthropic公布数百项潜在生物学AI发现，提供最高1亿美元资助",
+          "summary": "科技巨头Anthropic披露数百项由AI生成的潜在生物学发现，并向科研人员提供最高1亿美元的研究资助，以进一步验证和调查这些成果。",
+          "title_en": "Anthropic unveils hundreds of potential AI biological discoveries",
+          "summary_en": "Anthropic has unveiled hundreds of potential biological discoveries made with AI. The tech giant is offering scientists up to $100m in grants to investigate its findings.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cq8e00j065nro",
+          "published_at": "2026-12-18T15:06:04+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "以色列总理埃森科特称“可预见的未来”不会撤出加沙",
+          "summary": "以色列总理、前军方首长埃森科特表示，以色列在可预见的未来不会撤出加沙。他称，瓦解哈马斯与伊斯兰圣战组织的目标仍未达成。",
+          "title_en": "Israeli PM Eisenkot says Israel will not leave Gaza in foreseeable future",
+          "summary_en": "Israeli Prime Minister Gadi Eisenkot said Israel will not withdraw from Gaza for the foreseeable future. The former military chief noted that the goal of dismantling Hamas and Islamic Jihad remains unmet.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/israel-gaza-war-hamas-eisenkot-6726461",
+          "published_at": "2026-12-19T07:00:18+08:00"
+        },
+        {
+          "title": "俄方称乌克兰袭击连接克里米亚的俄罗斯大桥，铁路一度停运",
+          "summary": "俄罗斯方面表示，乌克兰对连接克里米亚的俄方大桥发动袭击。俄罗斯交通部称铁路服务已一度暂停，目前受损程度尚不明确。",
+          "title_en": "Ukraine hits Russian bridge linking to Crimea, Moscow says",
+          "summary_en": "Russia said Ukraine struck the Russian bridge connecting to Crimea. Russia's transport ministry reported that rail services were temporarily suspended, though the extent of the damage remains unclear.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cvglrr7804rro",
+          "published_at": "2026-12-19T05:45:15+08:00"
+        },
+        {
+          "title": "德国多数联邦州支持设立委员会，评估取缔极右翼选择党的可能性",
+          "summary": "德国16个联邦州中已有12个支持成立委员会，研究在宪法框架下取缔极右翼德国选择党（AfD）是否可行。",
+          "title_en": "German states back panel to assess potential ban on far-right AfD",
+          "summary_en": "Twelve of Germany's 16 states have backed establishing a commission to assess a possible ban on the far-right AfD. The panel will examine whether outlawing the party is feasible under the constitution.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cm7022219kl4o",
+          "published_at": "2026-12-18T23:51:58+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "MyRepublic发生网络安全漏洞，客户个人信息外泄但未涉支付数据",
+          "summary": "MyRepublic发生网络安全事件，客户姓名、NRIC/FIN号码、电话及电邮等个人信息外泄，支付数据未受影响。",
+          "title_en": "MyRepublic cybersecurity breach exposes customer data, no payment info hit",
+          "summary_en": "A cybersecurity breach at MyRepublic exposed customer personal data, though no payment details were affected. Exposed information includes names, NRIC/FIN numbers, phone numbers and email addresses.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/personal-info-of-some-myrepublic-customers-accessed-in-security-breach",
+          "published_at": "2026-12-19T00:26:00+08:00"
+        },
+        {
+          "title": "Instarem将于2027年1月底关闭消费者业务及Amaze卡计划",
+          "summary": "Instarem将在2027年1月底关闭消费者业务及Amaze卡计划。母公司Nium在2026年早些时候已评估此举，作为整体业务调整的一部分。",
+          "title_en": "Instarem to close consumer business and Amaze card by end-January 2027",
+          "summary_en": "Instarem will wind down its consumer business and Amaze card programme by the end of January 2027. Parent company Nium began evaluating the closure earlier in 2026 under a portfolio-wide business alignment.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/instarem-to-shutter-consumer-business-amaze-card-programme-by-end-jan-2027",
+          "published_at": "2026-12-18T17:11:18+08:00"
+        },
+        {
+          "title": "新加坡全岛展开反罪案突击行动，2037人受查、641人被捕",
+          "summary": "新加坡多部门展开全岛联合反罪案行动，共2037人因各类违法行为受查，641人被捕，涉案类型包括赌博、吸电子烟及酒后驾驶等。",
+          "title_en": "Singapore anti-crime blitz sees 2,037 under probe and 641 arrested",
+          "summary_en": "An islandwide multi-agency anti-crime blitz in Singapore placed 2,037 people under investigation and led to 641 arrests. The operations targeted offences including gambling, vaping and drink-driving.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/courts-crime/anti-crime-blitz-in-spore-sees-2037-investigated-over-various-offences-641-arrests-made",
+          "published_at": "2026-12-18T13:00:00+08:00"
+        }
+      ]
+    }
+  ]
+}
