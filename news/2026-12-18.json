@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-18",
+  "updated_at": "2026-12-18T07:37:25+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "美商务部长卢特尼克否认对英伟达芯片走私负有责任，遭呼吁辞职",
+          "summary": "美国商务部长卢特尼克在激烈听证会上否认对英伟达芯片走私负有责任，面临辞职呼声。他指责参议员援引假新闻，一名共和党人斥其正在伤害国家。",
+          "title_en": "US Commerce Secretary Lutnick faces calls to quit over Nvidia chip smuggling",
+          "summary_en": "US Commerce Secretary Lutnick rejected blame for Nvidia chip smuggling in a fiery hearing amid calls to quit. He said senators cited fake news, while one Republican told him he was hurting his country.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/c5dj11rl8jz9o",
+          "published_at": "2026-12-18T07:22:33+08:00"
+        },
+        {
+          "title": "TikTok被罚19亿欧元，并被要求停止“成瘾性功能”",
+          "summary": "TikTok因平台成瘾性功能被处以19亿欧元罚款，并被勒令停止相关功能。该社交媒体平台表示强烈反对这一裁决，并将提起上诉。",
+          "title_en": "TikTok fined €1.9bn and ordered to halt addictive features",
+          "summary_en": "TikTok has been fined €1.9bn and ordered to stop using addictive features. The social media platform said it strongly disagreed with the ruling and plans to appeal.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cqe8770kw60go",
+          "published_at": "2026-12-17T22:03:48+08:00"
+        },
+        {
+          "title": "微软和亚马逊加入特朗普AI协议，微软总裁警告网络攻击加剧",
+          "summary": "微软与亚马逊加入特朗普发起的AI协议，科技高管同时对不断升级的网络攻击发出警告。微软总裁布拉德·史密斯称，科技行业正艰难应对网络攻击。",
+          "title_en": "Microsoft and Amazon join Trump's AI pact amid warning over cyber-attacks",
+          "summary_en": "Microsoft and Amazon have joined Trump's AI pact as industry leaders warn of rising cyber threats. Microsoft President Brad Smith told the BBC that the tech sector is struggling with cyber-attacks.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cq98xxl48wy6o",
+          "published_at": "2026-12-17T11:28:01+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "美国国会推翻特朗普否决，新版爱泼斯坦档案法案正式生效",
+          "summary": "美国国会推翻特朗普的否决，使新版爱泼斯坦档案法案成为法律。特朗普数小时前刚否决该法案，称其危及受害者隐私并令官员面临法律攻击。",
+          "title_en": "US Congress overrides Trump veto to enact new Epstein files bill",
+          "summary_en": "A new Epstein files bill became law after the US Congress overrode Trump's veto in a rare rebuke. Hours earlier, Trump had vetoed it, citing risks to victims' privacy and legal attacks on officials.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cqj9mmre7v1mo",
+          "published_at": "2026-12-18T06:21:37+08:00"
+        },
+        {
+          "title": "美国人口普查局：美国70余年来首次出现净移民流失",
+          "summary": "美国人口普查局称，美国70多年来首次录得净移民负增长。专家警告，生育率下降、移民限制与驱逐人数增加可能使美国走向年度人口萎缩。",
+          "title_en": "US sees first net migration loss in over 70 years, Census Bureau reports",
+          "summary_en": "The US saw its first net migration loss in over 70 years, the Census Bureau said. Experts warn low fertility, tighter immigration rules and rising deportations could trigger annual population declines.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/us-records-first-net-migration-loss-in-more-70-years-census-bureau-says-6724046",
+          "published_at": "2026-12-18T04:32:52+08:00"
+        },
+        {
+          "title": "菲律宾副总统莎拉·杜特尔特遭弹劾罢免并被禁止从政",
+          "summary": "菲律宾参议院弹劾法庭裁定现年48岁的副总统莎拉·杜特尔特财产来源不明罪名成立，将其免职并禁止她继续从政。",
+          "title_en": "Philippines Vice President Sara Duterte ousted and barred from politics",
+          "summary_en": "The Philippines Senate impeachment court convicted 48-year-old Vice President Sara Duterte of unexplained wealth. She has been removed from office and banned from politics.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/ck9d77qdlw15o",
+          "published_at": "2026-12-17T19:20:14+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "利用漏洞盗取Singpass账户团伙主谋在新加坡被判入狱",
+          "summary": "一个利用新加坡移民与关卡局电子更改地址服务漏洞、接管他人Singpass账户的犯罪团伙主谋已被判处监禁。",
+          "title_en": "Mastermind of syndicate behind Singpass account takeovers jailed in Singapore",
+          "summary_en": "The mastermind of a syndicate that took over Singpass accounts has been jailed. The group exploited loopholes in ICA's electronic change of address service to hijack the accounts.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/courts-crime/jail-for-mastermind-of-syndicate-that-exploited-loopholes-to-take-over-singpass-accounts",
+          "published_at": "2026-12-17T19:24:47+08:00"
+        },
+        {
+          "title": "受东西线表现改善带动，新加坡地铁11月可靠度上升",
+          "summary": "受东西线运行表现提升带动，新加坡地铁11月可靠度走高。最新指标远高于当局设定的每百万列车公里延误目标。",
+          "title_en": "Singapore MRT reliability rises in November on improved East-West Line performance",
+          "summary_en": "Singapore's MRT reliability improved in November, led by better performance on the East-West Line. The latest metric stands well above the national target of one million train-km between delays.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/transport/mrt-reliability-rises-in-nov-driven-by-improved-performance-of-east-west-line",
+          "published_at": "2026-12-17T13:27:00+08:00"
+        },
+        {
+          "title": "新加坡将于2027年在加拿大首都渥太华设立最高专员公署",
+          "summary": "新加坡宣布将于2027年在加拿大首都渥太华开设最高专员公署。总理黄循财表示，此举体现了新加坡对双边关系的高度重视。",
+          "title_en": "Singapore to open High Commission in Ottawa in 2027",
+          "summary_en": "Singapore will open a High Commission in Canada's capital, Ottawa, in 2027. PM Wong said the move reflects the importance Singapore attaches to its relationship with Canada.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/politics/singapore-to-open-high-commission-in-ottawa-canada-in-2027",
+          "published_at": "2026-12-17T11:07:15+08:00"
+        }
+      ]
+    }
+  ]
+}
