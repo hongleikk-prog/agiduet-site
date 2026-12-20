@@ -27,6 +27,16 @@ const assets = [
   ['assets/bin/shots/wanli-story.webp.b64', 'public/assets/shots/wanli-story.webp'],
   ['assets/bin/shots/wanli-kb.webp.b64', 'public/assets/shots/wanli-kb.webp'],
   ['assets/bin/shots/ruinsoul-home.webp.b64', 'public/assets/shots/ruinsoul-home.webp'],
+  // 灵犀首页（Gemini 设计，云雾朱砂）：1.3 网页测试版真机截图、分享图和图标
+  ['assets/bin/shots/lingxi-zh-ink.webp.b64', 'public/assets/shots/lingxi-zh-ink.webp'],
+  ['assets/bin/shots/lingxi-zh-glow.webp.b64', 'public/assets/shots/lingxi-zh-glow.webp'],
+  ['assets/bin/shots/lingxi-zh-blocks.webp.b64', 'public/assets/shots/lingxi-zh-blocks.webp'],
+  ['assets/bin/shots/lingxi-en-ink.webp.b64', 'public/assets/shots/lingxi-en-ink.webp'],
+  ['assets/bin/shots/lingxi-en-glow.webp.b64', 'public/assets/shots/lingxi-en-glow.webp'],
+  ['assets/bin/shots/lingxi-en-blocks.webp.b64', 'public/assets/shots/lingxi-en-blocks.webp'],
+  ['assets/bin/og/lingxi-zh.png.b64', 'public/og/lingxi-zh.png'],
+  ['assets/bin/og/lingxi-en.png.b64', 'public/og/lingxi-en.png'],
+  ['assets/bin/icons/lingxi-96.png.b64', 'public/assets/icons/lingxi-96.png'],
   // 两个游戏「添加到主屏幕」用的图标
   ['assets/bin/icons/wanli-512.png.b64', 'public/play/wanli/icon-512.png'],
   ['assets/bin/icons/wanli-180.png.b64', 'public/play/wanli/apple-touch-icon.png'],
