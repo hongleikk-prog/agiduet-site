@@ -112,7 +112,7 @@ function layout({ lang, key, slug, title, description, body, ogImage, jsonLd }) 
   // One short nav everywhere. Product pages mark "lab" as current.
   const navItems = [
     { key: 'lab', href: pagePath(lang, 'lab'), label: t.nav.lab },
-    { key: 'news', href: pagePath(lang) + '#news', label: t.nav.news },
+    { key: 'news', href: LINGXI_HOME_LIVE ? pagePath(lang, 'news') : pagePath(lang) + '#news', label: t.nav.news },
     { key: 'market', href: links.lingxi.market, label: t.nav.market },
     { key: 'contact', href: pagePath(lang, 'contact'), label: t.nav.contact },
   ];
@@ -173,7 +173,7 @@ ${body}
       <p class="footer-line"><span>AgiDuet</span> <a href="mailto:${site.email}">${site.email}</a></p>
       <ul class="footer-links">
         <li><a href="${pagePath(lang, 'lab')}">${t.nav.lab}</a></li>
-        <li><a href="${pagePath(lang)}#news">${t.nav.news}</a></li>
+        <li><a href="${LINGXI_HOME_LIVE ? pagePath(lang, 'news') : pagePath(lang) + '#news'}">${t.nav.news}</a></li>
         <li><a href="${pagePath(lang, 'news')}">${t.nav.archive}</a></li>
         <li><a href="${links.lingxi.market}">${t.nav.market}</a></li>
         <li><a href="${pagePath(lang, 'contact')}">${t.nav.contact}</a></li>
@@ -698,9 +698,12 @@ function newsArchivePage(lang, days) {
 
 // Old URLs (before the news homepage) → static redirect pages, so nothing 404s.
 // ── 灵犀推广首页（Gemini 设计，云雾朱砂）────────────────────
-// For now it is a hidden preview at /preview/lingxi/ and /en/preview/lingxi/ (noindex, not in
-// the sitemap) until the owner approves it. Going live later = point "/" and "/en/" at it.
+// Live since 2026-12-20 at "/" and "/en/" (the owner chose to switch). Rollback in one step:
+// set LINGXI_HOME_LIVE = false. "/" is then the daily-news homepage again, and this page goes
+// back to the hidden noindex preview at /preview/lingxi/.
+const LINGXI_HOME_LIVE = true;
 const LINGXI_PREVIEW_SLUG = 'preview/lingxi';
+const LINGXI_SLUG = LINGXI_HOME_LIVE ? '' : LINGXI_PREVIEW_SLUG;
 const LINGXI_SHOTS = {
   zh: { ink: { w: 500, h: 836 }, glow: { w: 500, h: 836 }, blocks: { w: 500, h: 830 } },
   en: { ink: { w: 500, h: 724 }, glow: { w: 500, h: 726 }, blocks: { w: 500, h: 718 } },
@@ -719,7 +722,7 @@ function lingxiShot(lang, theme, cls, lazy = true) {
 function lingxiHomePage(lang) {
   const zh = lang === 'zh';
   const other = zh ? 'en' : 'zh';
-  const slug = LINGXI_PREVIEW_SLUG;
+  const slug = LINGXI_SLUG;
   const url = abs(pagePath(lang, slug));
   const title = zh ? '灵犀：每人一个懂你的 AI 秘书 | AgiDuet' : 'Lingxi: an AI secretary who gets you | AgiDuet';
   const description = zh
@@ -758,8 +761,7 @@ function lingxiHomePage(lang) {
 <html lang="${t.htmlLang}">
 <head>
   <meta charset="utf-8">
-${securityMetas}
-  <meta name="robots" content="noindex">
+${securityMetas}${LINGXI_HOME_LIVE ? '' : '\n  <meta name="robots" content="noindex">'}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
@@ -806,6 +808,8 @@ const REDIRECTS = {
   '/en/arrival/': '/en/lab/arrival/',
   '/en/ruinsoul/': '/en/lab/ruinsoul/',
   '/en/wanli/': '/en/lab/wanli/',
+  // The 灵犀 homepage preview went live at "/" (2026-12-20).
+  ...(LINGXI_HOME_LIVE ? { '/preview/lingxi/': '/', '/en/preview/lingxi/': '/en/' } : {}),
 };
 
 function redirectPage(from, to) {
@@ -1198,12 +1202,12 @@ async function main() {
   await writeGameOffline();
   for (const lang of LANGS) {
     for (const p of PAGES) {
-      const html = p.key === 'home' ? newsHomePage(lang, days, today) : builders[p.key](lang);
+      const html = p.key === 'home' ? (LINGXI_HOME_LIVE ? lingxiHomePage(lang) : newsHomePage(lang, days, today)) : builders[p.key](lang);
       await write(fileFor(pagePath(lang, p.slug)), html);
     }
     await write(fileFor(pagePath(lang, 'news')), newsArchivePage(lang, days));
     for (const d of days) await write(fileFor(pagePath(lang, `news/${d.date}`)), newsDayPage(lang, d));
-    await write(fileFor(pagePath(lang, LINGXI_PREVIEW_SLUG)), lingxiHomePage(lang));
+    if (!LINGXI_HOME_LIVE) await write(fileFor(pagePath(lang, LINGXI_PREVIEW_SLUG)), lingxiHomePage(lang));
   }
   for (const [from, to] of Object.entries(REDIRECTS)) await write(fileFor(from), redirectPage(from, to));
   await write('favicon.svg', faviconSvg);
