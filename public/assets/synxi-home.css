@@ -1364,6 +1364,8 @@ a {
   padding-bottom: 72px;
 }
 .sx-hero-copy { grid-area: copy; }
+.sx-hero-art-m { display: none; }
+.sx-hero-art-m path, .sx-hero-art-m circle { vector-effect: non-scaling-stroke; }
 .sx-hero-phone { grid-area: phone; justify-self: end; }
 .sx-hero-phone .lx-phone { width: 290px; }
 .sx-eyebrow { font-size: 15px; color: var(--lx-muted); margin-bottom: 14px; letter-spacing: 0.02em; }
@@ -1401,14 +1403,15 @@ a {
   .sx-hero-grid {
     grid-template-columns: 1fr;
     grid-template-areas: "copy" "gap" "phone";
-    grid-template-rows: auto 190px auto;
+    grid-template-rows: auto 230px auto;
     min-height: 0;
     padding-top: 44px;
     padding-bottom: 48px;
   }
   .sx-hero-phone { justify-self: center; }
   .sx-hero-phone .lx-phone { width: 250px; }
-  .sx-hero-art { top: auto; height: 100%; }
+  .sx-hero-art { display: none; }
+  .sx-hero-art-m { display: block; grid-area: gap; width: calc(100% + 80px); height: 100%; margin: 0 -40px; }
   .sx-h1 { font-size: 52px; }
   .sx-tagline { font-size: 21px; }
   .sx-hero-sub { font-size: 16px; margin-bottom: 24px; }

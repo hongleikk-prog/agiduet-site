@@ -703,7 +703,7 @@ function newsArchivePage(lang, days) {
 }
 
 // Old URLs (before the news homepage) → static redirect pages, so nothing 404s.
-// ── 灵犀推广首页（Gemini 设计，云雾朱砂）────────────────────
+// ── 灵犀推广首页（Gemini 设计：Synxi 黑白昼夜；旧版云雾朱砂留作预览）──────
 // Live since 2026-12-20 at "/" and "/en/" (the owner chose to switch). Rollback in one step:
 // set LINGXI_HOME_LIVE = false. "/" is then the daily-news homepage again, and this page goes
 // back to the hidden noindex preview at /preview/lingxi/.
@@ -714,7 +714,7 @@ const LINGXI_SLUG = LINGXI_HOME_LIVE ? '' : LINGXI_PREVIEW_SLUG;
 // Synxi, black icon with white double bubble, day colors 06:00–18:00 local, night otherwise);
 // 'mist' = the earlier「云雾朱砂」page. Rollback in one step: set HOME_DESIGN = 'mist'.
 // The design that is not live stays reachable as a noindex preview at /preview/<design>/.
-const HOME_DESIGN = 'mist';
+const HOME_DESIGN = 'synxi';
 const HOME_DESIGNS = {
   mist: { tpl: 'lingxi', css: '/assets/lingxi-home.css', script: null, og: 'lingxi', themeColor: '#F6F1E7', preview: 'preview/lingxi' },
   synxi: { tpl: 'synxi', css: '/assets/synxi-home.css', script: '/assets/synxi-theme.js', og: 'synxi', themeColor: '#FFFFFF', preview: 'preview/synxi' },
