@@ -665,18 +665,24 @@ ${news}
   return layout({ lang, key: 'home', slug: '', title: h.title, description: h.description, body, jsonLd, ogImage: 'home' });
 }
 
-function newsDayPage(lang, day) {
+// Where "today's news" lives: the homepage, or (once the 灵犀 page is the homepage) the latest day page.
+function todayNewsHref(lang, days) {
+  return LINGXI_HOME_LIVE && days.length ? pagePath(lang, `news/${days[0].date}`) : pagePath(lang);
+}
+
+function newsDayPage(lang, day, days) {
   const t = content[lang];
   const n = t.news;
+  const today = todayNewsHref(lang, days);
   const body = `    <section class="intro wrap news-head">
-      <nav class="crumbs" aria-label="${lang === 'zh' ? '面包屑' : 'Breadcrumb'}"><ol><li><a href="${pagePath(lang)}">${n.h1}</a></li><li><a href="${pagePath(lang, 'news')}">${n.archive}</a></li><li aria-current="page">${day.date}</li></ol></nav>
+      <nav class="crumbs" aria-label="${lang === 'zh' ? '面包屑' : 'Breadcrumb'}"><ol><li><a href="${today}">${n.h1}</a></li><li><a href="${pagePath(lang, 'news')}">${n.archive}</a></li><li aria-current="page">${day.date}</li></ol></nav>
       <h1>${esc(fill(n.dayTitle, { date: day.date }).replace(/ — AgiDuet$/, ''))}</h1>
       ${dateLine(lang, day)}
     </section>
 ${newsSections(lang, day)}
     <section class="section section-end wrap">
       <p class="muted">${n.note}</p>
-      <p><a href="${pagePath(lang)}">${n.back}${icons.arrow}</a></p>
+      ${today === pagePath(lang, `news/${day.date}`) ? `<p><a href="${pagePath(lang, 'news')}">${n.archive}${icons.arrow}</a></p>` : `<p><a href="${today}">${n.back}${icons.arrow}</a></p>`}
     </section>`;
   return layout({ lang, key: 'archive', slug: `news/${day.date}`, title: fill(n.dayTitle, { date: day.date }), description: fill(n.dayDescription, { date: day.date }), body, ogImage: 'news' });
 }
@@ -691,7 +697,7 @@ function newsArchivePage(lang, days) {
       ${days.length ? `<ul class="archive-list">
         ${days.map((d) => `<li><a href="${pagePath(lang, `news/${d.date}`)}"><time datetime="${d.date}">${d.date}</time></a> <span class="muted">${esc(weekday(lang, d.date))}</span></li>`).join('\n        ')}
       </ul>` : `<p class="muted">${n.archiveEmpty}</p>`}
-      <p><a href="${pagePath(lang)}">${n.back}${icons.arrow}</a></p>
+      <p><a href="${todayNewsHref(lang, days)}">${n.back}${icons.arrow}</a></p>
     </section>`;
   return layout({ lang, key: 'archive', slug: 'news', title: n.archiveTitle, description: n.archiveDescription, body, ogImage: 'news' });
 }
@@ -1206,7 +1212,7 @@ async function main() {
       await write(fileFor(pagePath(lang, p.slug)), html);
     }
     await write(fileFor(pagePath(lang, 'news')), newsArchivePage(lang, days));
-    for (const d of days) await write(fileFor(pagePath(lang, `news/${d.date}`)), newsDayPage(lang, d));
+    for (const d of days) await write(fileFor(pagePath(lang, `news/${d.date}`)), newsDayPage(lang, d, days));
     if (!LINGXI_HOME_LIVE) await write(fileFor(pagePath(lang, LINGXI_PREVIEW_SLUG)), lingxiHomePage(lang));
   }
   for (const [from, to] of Object.entries(REDIRECTS)) await write(fileFor(from), redirectPage(from, to));
