@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-21",
+  "updated_at": "2026-12-21T07:35:39+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "AI机器人正代人类拨打数百万通电话，外媒实测并提示潜在风险",
+          "summary": "BBC记者实测让AI机器人代为拨打电话。报道指出，目前已有数以百万计的电话由AI代人类拨出，但这种新兴应用也伴随着需要注意的警示。",
+          "title_en": "AI bots handle millions of phone calls for humans, BBC test notes warning",
+          "summary_en": "A BBC journalist tested letting an AI bot make personal phone calls. While AI bots are now placing millions of calls on behalf of humans, the report highlights a warning around the trend.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cm0eve81dlxro",
+          "published_at": "2026-12-20T08:40:33+08:00"
+        },
+        {
+          "title": "新中研究团队测试以AI分析常规扫描，筛查易被漏诊的心脏疾病",
+          "summary": "新加坡与中国研究团队正合作测试利用人工智能，在常规扫描中识别一种常被漏诊的心脏病迹象。该研究旨在为这种曾无法治愈的心脏病提升治疗可及性。",
+          "title_en": "Singapore and China teams test AI to spot underdiagnosed heart disease in scans",
+          "summary_en": "Research teams from Singapore and China are testing AI to detect signs of an underdiagnosed heart condition in routine scans. The study aims to expand treatment access for a once-untreatable condition.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/health/spore-china-heart-teams-unleash-ai-on-routine-heart-scans-to-tackle-a-silent-underdiagnosed-killer",
+          "published_at": "2026-12-20T08:00:00+08:00"
+        },
+        {
+          "title": "韩国学习教练因高分引发AI作弊质疑后身亡，凸显当地考试重压",
+          "summary": "韩国一名学习教练在取得惊人考试成绩后引发AI作弊质疑，随后被发现身亡。事件再次凸显考试在决定韩国年轻人未来方面所扮演的巨大角色。",
+          "title_en": "Korean study coach found dead after high exam scores sparked AI cheating doubts",
+          "summary_en": "Study coach Lee Jin-woo was found dead after his remarkable exam results triggered suspicions of AI cheating. His death highlights the huge role exams play in determining young Koreans' futures.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cwgklldrp8lko",
+          "published_at": "2026-12-20T07:05:29+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "乌克兰称新一轮袭击迫使克里米亚大桥铁路交通中断",
+          "summary": "乌克兰方面表示，对克里米亚大桥的新一轮袭击已导致铁路交通暂停。目前跨桥通行服务已经中止，相关官员正检查桥体受损情况。",
+          "title_en": "Ukraine says fresh strikes on Crimean Bridge halt rail traffic",
+          "summary_en": "Ukraine says new strikes on the Crimean Bridge have halted rail traffic. Services across the bridge have been suspended while officials inspect the structure for damage.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cxnvvyqjeldzo",
+          "published_at": "2026-12-21T06:19:15+08:00"
+        },
+        {
+          "title": "也门胡塞武装用无人机袭击沙特一家天然气公司",
+          "summary": "也门胡塞武装宣称使用无人机袭击了沙特一家天然气公司。该组织还称，他们同时袭击了吉赞港及沙特东西输油管道沿线的一座泵站。",
+          "title_en": "Yemen's Houthis strike Saudi gas company with drone, target oil infrastructure",
+          "summary_en": "Yemen's Houthis claimed responsibility for a drone attack on a Saudi gas company. The group said it also struck Jizan port and a pumping station along the east-west oil pipeline.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/yemen-houthi-hit-saudi-gas-company-6728281",
+          "published_at": "2026-12-21T03:08:00+08:00"
+        },
+        {
+          "title": "美国国会续签关键情报监控工具授权，允许对海外非美公民无证监控",
+          "summary": "美国国会已续签一项关键的情报监控工具授权。该项目获得美国情报机构支持，允许在无需搜查令的情况下监控身处海外的非美国公民。",
+          "title_en": "US Congress renews key warrantless foreign intelligence surveillance tool",
+          "summary_en": "The US Congress has renewed a key intelligence surveillance programme backed by intelligence agencies. The tool allows warrantless surveillance of non-US citizens located abroad.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/us-congress-renew-intelligence-surveillance-tool-6728221",
+          "published_at": "2026-12-21T01:21:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡屋龄40年及以上租赁地契公寓转售价格涨幅落后",
+          "summary": "数据显示，新加坡屋龄40年及以上的租赁地契转售公寓价格涨幅相对落后；而屋龄介于20年至25年以下的同类公寓中位单价涨幅最高，达49.6%。",
+          "title_en": "Resale price growth lags for Singapore leasehold condos aged 40 and older",
+          "summary_en": "Older leasehold resale condos aged 40 and above have seen slower price gains in Singapore. Meanwhile, leasehold condos aged 20 to under 25 years recorded the strongest median unit price growth at 49.6%.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/housing/resale-price-gains-lag-among-leasehold-condos-aged-40-and-older",
+          "published_at": "2026-12-21T05:00:00+08:00"
+        },
+        {
+          "title": "新加坡2025年截获逾460件毒品包裹，肃毒局警示网购毒品并非匿名",
+          "summary": "新加坡2025年共截获超过460件毒品包裹，中央肃毒局警示网上订购毒品并非匿名。一个联合国机构同年也指出，庞大包裹量使彻底查验变得困难。",
+          "title_en": "Over 460 drug parcels intercepted in 2025 as CNB warns online orders are not anonymous",
+          "summary_en": "More than 460 drug parcels were intercepted in 2025, with Singapore's Central Narcotics Bureau warning that online drug orders are not anonymous. A UN office also noted high parcel volumes hinder thorough checks.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/courts-crime/more-than-460-drug-parcels-intercepted-in-2025-ica-cnb-warn-against-online-orders",
+          "published_at": "2026-12-21T05:00:00+08:00"
+        },
+        {
+          "title": "新加坡在2027年核能评估前增聘专家，含联合国核机构前高官",
+          "summary": "在2027年核能评估启动前，新加坡委任更多专家，其中包括联合国原子能机构前官员。他们将提供专业建议与独立视角，为新加坡的相关评估提供参考。",
+          "title_en": "Singapore appoints more experts, including ex-UN atomic agency directors, for 2027 nuclear review",
+          "summary_en": "Ahead of its 2027 nuclear review, Singapore has appointed additional experts, including former directors of the UN atomic agency. They will provide specialist advice and independent perspectives to inform assessments.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/environment/spore-appoints-more-experts-including-ex-directors-of-un-atomic-agency-before-2027-nuclear-review",
+          "published_at": "2026-12-20T18:44:21+08:00"
+        }
+      ]
+    }
+  ]
+}
