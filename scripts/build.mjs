@@ -710,6 +710,15 @@ function newsArchivePage(lang, days) {
 const LINGXI_HOME_LIVE = true;
 const LINGXI_PREVIEW_SLUG = 'preview/lingxi';
 const LINGXI_SLUG = LINGXI_HOME_LIVE ? '' : LINGXI_PREVIEW_SLUG;
+// Which design "/" shows (2026-12-20): 'synxi' = Gemini 定稿「Synxi 黑白昼夜」(English name
+// Synxi, black icon with white double bubble, day colors 06:00–18:00 local, night otherwise);
+// 'mist' = the earlier「云雾朱砂」page. Rollback in one step: set HOME_DESIGN = 'mist'.
+// The design that is not live stays reachable as a noindex preview at /preview/<design>/.
+const HOME_DESIGN = 'mist';
+const HOME_DESIGNS = {
+  mist: { tpl: 'lingxi', css: '/assets/lingxi-home.css', script: null, og: 'lingxi', themeColor: '#F6F1E7', preview: 'preview/lingxi' },
+  synxi: { tpl: 'synxi', css: '/assets/synxi-home.css', script: '/assets/synxi-theme.js', og: 'synxi', themeColor: '#FFFFFF', preview: 'preview/synxi' },
+};
 const LINGXI_SHOTS = {
   zh: { ink: { w: 500, h: 836 }, glow: { w: 500, h: 836 }, blocks: { w: 500, h: 830 } },
   en: { ink: { w: 500, h: 724 }, glow: { w: 500, h: 726 }, blocks: { w: 500, h: 718 } },
@@ -718,22 +727,28 @@ const LINGXI_THEME_NAMES = {
   zh: { ink: '墨与光', glow: '灵光', blocks: '积木' },
   en: { ink: 'Ink & Light', glow: 'Glow', blocks: 'Blocks' },
 };
-function lingxiShot(lang, theme, cls, lazy = true) {
+function lingxiShot(lang, theme, cls, lazy = true, brand = 'Lingxi') {
   const s = LINGXI_SHOTS[lang][theme];
   const alt = lang === 'zh'
     ? `灵犀网页测试版真机截图：「${LINGXI_THEME_NAMES.zh[theme]}」风格下和 AI 秘书的对话`
-    : `Real screenshot of the Lingxi web test version: chatting with the AI secretary in the ${LINGXI_THEME_NAMES.en[theme]} style`;
+    : `Real screenshot of the ${brand} web test version: chatting with the AI secretary in the ${LINGXI_THEME_NAMES.en[theme]} style`;
   return `<img class="${cls}" src="${versioned(`/assets/shots/lingxi-${lang}-${theme}.webp`)}" width="${s.w}" height="${s.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 }
-function lingxiHomePage(lang) {
+function lingxiHomePage(lang, design = HOME_DESIGN) {
   const zh = lang === 'zh';
   const other = zh ? 'en' : 'zh';
-  const slug = LINGXI_SLUG;
+  const d = HOME_DESIGNS[design];
+  const live = LINGXI_HOME_LIVE && design === HOME_DESIGN;
+  const slug = live ? '' : d.preview;
   const url = abs(pagePath(lang, slug));
-  const title = zh ? '灵犀：每人一个懂你的 AI 秘书 | AgiDuet' : 'Lingxi: an AI secretary who gets you | AgiDuet';
+  const brand = design === 'synxi' ? 'Synxi' : 'Lingxi';
+  const title = zh
+    ? (design === 'synxi' ? '灵犀 Synxi：每人一个懂你的 AI 秘书 | AgiDuet' : '灵犀：每人一个懂你的 AI 秘书 | AgiDuet')
+    : `${brand}: an AI secretary who gets you | AgiDuet`;
   const description = zh
-    ? '灵犀是 AgiDuet 做的 AI 秘书。日常的事交给秘书，专业的活它帮你叫专家；还能和朋友、AI 助理一起在群里协作，逛本地 AI 生态社区。'
-    : 'Lingxi is an AI secretary by AgiDuet. It handles everyday tasks, calls in experts for specialist work, joins group chats with your friends and their AI assistants, and opens a local AI community.';
+    ? `灵犀${design === 'synxi' ? '（英文名 Synxi）' : ''}是 AgiDuet 做的 AI 秘书。日常的事交给秘书，专业的活它帮你叫专家；还能和朋友、AI 助理一起在群里协作，逛本地 AI 生态社区。`
+    : `${brand}${design === 'synxi' ? ' (say “sink-see”)' : ''} is an AI secretary by AgiDuet. It handles everyday tasks, calls in experts for specialist work, joins group chats with your friends and their AI assistants, and opens a local AI community.`;
+  const tplName = `${d.tpl}-${lang}.html`;
   const vars = {
     LINK_WEB_APP: links.lingxi.site + '/',
     LINK_COMMUNITY: links.lingxi.market,
@@ -745,21 +760,22 @@ function lingxiHomePage(lang) {
     LINK_TERMS: links.lingxi.site + '/terms',
     LINK_ZH: pagePath('zh', slug),
     LINK_EN: pagePath('en', slug),
-    SHOT_PHONE: lingxiShot(lang, 'ink', 'lx-phone-shot', false),
-    SHOT_THEME_INK: lingxiShot(lang, 'ink', 'lx-theme-shot'),
-    SHOT_THEME_GLOW: lingxiShot(lang, 'glow', 'lx-theme-shot'),
-    SHOT_THEME_BLOCKS: lingxiShot(lang, 'blocks', 'lx-theme-shot'),
+    SHOT_PHONE: lingxiShot(lang, 'ink', 'lx-phone-shot', design !== 'mist', brand),
+    SHOT_HERO: lingxiShot(lang, 'ink', 'lx-phone-shot', false, brand),
+    SHOT_THEME_INK: lingxiShot(lang, 'ink', 'lx-theme-shot', true, brand),
+    SHOT_THEME_GLOW: lingxiShot(lang, 'glow', 'lx-theme-shot', true, brand),
+    SHOT_THEME_BLOCKS: lingxiShot(lang, 'blocks', 'lx-theme-shot', true, brand),
   };
-  let body = readFileSync(join(root, 'src/home', `lingxi-${lang}.html`), 'utf8')
+  let body = readFileSync(join(root, 'src/home', tplName), 'utf8')
     .replace(/\{\{(\w+)\}\}/g, (m, k) => {
-      if (!(k in vars)) throw new Error(`lingxi-${lang}.html: unknown placeholder ${m}`);
+      if (!(k in vars)) throw new Error(`${tplName}: unknown placeholder ${m}`);
       return vars[k];
     });
   // Language links remember the choice, like the rest of the site.
   body = body.replace(new RegExp(`href="${vars[other === 'zh' ? 'LINK_ZH' : 'LINK_EN']}"`, 'g'),
     `href="${pagePath(other, slug)}" hreflang="${content[other].htmlLang}" data-lang="${other}"`);
   // The footer must keep the site-wide disclaimer word for word.
-  if (!body.includes(content[lang].footer.note)) throw new Error(`lingxi-${lang}.html: footer disclaimer missing or changed`);
+  if (!body.includes(content[lang].footer.note)) throw new Error(`${tplName}: footer disclaimer missing or changed`);
   const alternates = LANGS.map((l) => `<link rel="alternate" hreflang="${content[l].htmlLang}" href="${abs(pagePath(l, slug))}">`).join('\n  ')
     + `\n  <link rel="alternate" hreflang="x-default" href="${abs(pagePath('zh', slug))}">`;
   const t = content[lang];
@@ -767,7 +783,7 @@ function lingxiHomePage(lang) {
 <html lang="${t.htmlLang}">
 <head>
   <meta charset="utf-8">
-${securityMetas}${LINGXI_HOME_LIVE ? '' : '\n  <meta name="robots" content="noindex">'}
+${securityMetas}${live ? '' : '\n  <meta name="robots" content="noindex">'}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
@@ -778,18 +794,18 @@ ${securityMetas}${LINGXI_HOME_LIVE ? '' : '\n  <meta name="robots" content="noin
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${abs(`/og/lingxi-${lang}.png`)}">
+  <meta property="og:image" content="${abs(`/og/${d.og}-${lang}.png`)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="${t.ogLocale}">
   <meta property="og:locale:alternate" content="${content[other].ogLocale}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#F6F1E7">
+  <meta name="theme-color" content="${d.themeColor}">${d.script ? `\n  <script src="${versioned(d.script)}"></script>` : ''}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="${versioned('/assets/lingxi-home.css')}">
+  <link rel="stylesheet" href="${versioned(d.css)}">
   <script src="/assets/site.js" defer></script>
   ${AI_GUIDE_COMMENT}
 </head>
@@ -815,7 +831,8 @@ const REDIRECTS = {
   '/en/ruinsoul/': '/en/lab/ruinsoul/',
   '/en/wanli/': '/en/lab/wanli/',
   // The 灵犀 homepage preview went live at "/" (2026-12-20).
-  ...(LINGXI_HOME_LIVE ? { '/preview/lingxi/': '/', '/en/preview/lingxi/': '/en/' } : {}),
+  ...(LINGXI_HOME_LIVE ? Object.fromEntries(Object.entries(HOME_DESIGNS).filter(([k]) => k === HOME_DESIGN)
+    .flatMap(([, d]) => [[`/${d.preview}/`, '/'], [`/en/${d.preview}/`, '/en/']])) : {}),
 };
 
 function redirectPage(from, to) {
@@ -1214,6 +1231,10 @@ async function main() {
     await write(fileFor(pagePath(lang, 'news')), newsArchivePage(lang, days));
     for (const d of days) await write(fileFor(pagePath(lang, `news/${d.date}`)), newsDayPage(lang, d, days));
     if (!LINGXI_HOME_LIVE) await write(fileFor(pagePath(lang, LINGXI_PREVIEW_SLUG)), lingxiHomePage(lang));
+    // The design that is not on "/" stays as a noindex preview (rollback / comparison).
+    if (LINGXI_HOME_LIVE) for (const design of Object.keys(HOME_DESIGNS)) {
+      if (design !== HOME_DESIGN) await write(fileFor(pagePath(lang, HOME_DESIGNS[design].preview)), lingxiHomePage(lang, design));
+    }
   }
   for (const [from, to] of Object.entries(REDIRECTS)) await write(fileFor(from), redirectPage(from, to));
   await write('favicon.svg', faviconSvg);
