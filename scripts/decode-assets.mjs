@@ -37,6 +37,11 @@ const assets = [
   ['assets/bin/og/lingxi-zh.png.b64', 'public/og/lingxi-zh.png'],
   ['assets/bin/og/lingxi-en.png.b64', 'public/og/lingxi-en.png'],
   ['assets/bin/icons/lingxi-96.png.b64', 'public/assets/icons/lingxi-96.png'],
+  // Synxi（灵犀英文名）首页：黑底白色双气泡图标和黑白分享图
+  ['assets/bin/icons/synxi-96.png.b64', 'public/assets/icons/synxi-96.png'],
+  ['assets/bin/icons/synxi-192.png.b64', 'public/assets/icons/synxi-192.png'],
+  ['assets/bin/og/synxi-zh.png.b64', 'public/og/synxi-zh.png'],
+  ['assets/bin/og/synxi-en.png.b64', 'public/og/synxi-en.png'],
   // 两个游戏「添加到主屏幕」用的图标
   ['assets/bin/icons/wanli-512.png.b64', 'public/play/wanli/icon-512.png'],
   ['assets/bin/icons/wanli-180.png.b64', 'public/play/wanli/apple-touch-icon.png'],
