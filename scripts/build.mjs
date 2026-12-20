@@ -697,6 +697,102 @@ function newsArchivePage(lang, days) {
 }
 
 // Old URLs (before the news homepage) → static redirect pages, so nothing 404s.
+// ── 灵犀推广首页（Gemini 设计，云雾朱砂）────────────────────
+// For now it is a hidden preview at /preview/lingxi/ and /en/preview/lingxi/ (noindex, not in
+// the sitemap) until the owner approves it. Going live later = point "/" and "/en/" at it.
+const LINGXI_PREVIEW_SLUG = 'preview/lingxi';
+const LINGXI_SHOTS = {
+  zh: { ink: { w: 500, h: 836 }, glow: { w: 500, h: 836 }, blocks: { w: 500, h: 830 } },
+  en: { ink: { w: 500, h: 724 }, glow: { w: 500, h: 726 }, blocks: { w: 500, h: 718 } },
+};
+const LINGXI_THEME_NAMES = {
+  zh: { ink: '墨与光', glow: '灵光', blocks: '积木' },
+  en: { ink: 'Ink & Light', glow: 'Glow', blocks: 'Blocks' },
+};
+function lingxiShot(lang, theme, cls, lazy = true) {
+  const s = LINGXI_SHOTS[lang][theme];
+  const alt = lang === 'zh'
+    ? `灵犀网页测试版真机截图：「${LINGXI_THEME_NAMES.zh[theme]}」风格下和 AI 秘书的对话`
+    : `Real screenshot of the Lingxi web test version: chatting with the AI secretary in the ${LINGXI_THEME_NAMES.en[theme]} style`;
+  return `<img class="${cls}" src="${versioned(`/assets/shots/lingxi-${lang}-${theme}.webp`)}" width="${s.w}" height="${s.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
+}
+function lingxiHomePage(lang) {
+  const zh = lang === 'zh';
+  const other = zh ? 'en' : 'zh';
+  const slug = LINGXI_PREVIEW_SLUG;
+  const url = abs(pagePath(lang, slug));
+  const title = zh ? '灵犀：每人一个懂你的 AI 秘书 | AgiDuet' : 'Lingxi: an AI secretary who gets you | AgiDuet';
+  const description = zh
+    ? '灵犀是 AgiDuet 做的 AI 秘书。日常的事交给秘书，专业的活它帮你叫专家；还能和朋友、AI 助理一起在群里协作，逛本地 AI 生态社区。'
+    : 'Lingxi is an AI secretary by AgiDuet. It handles everyday tasks, calls in experts for specialist work, joins group chats with your friends and their AI assistants, and opens a local AI community.';
+  const vars = {
+    LINK_WEB_APP: links.lingxi.site + '/',
+    LINK_COMMUNITY: links.lingxi.market,
+    LINK_EXPERT_HELP: pagePath(lang, content.zh.products.lingxi.slug),
+    LINK_ARRIVAL: links.arrival.tool,
+    LINK_NEWS: pagePath(lang, 'news'),
+    LINK_GAMES: pagePath(lang, 'lab'),
+    LINK_PRIVACY: links.lingxi.site + '/privacy',
+    LINK_TERMS: links.lingxi.site + '/terms',
+    LINK_ZH: pagePath('zh', slug),
+    LINK_EN: pagePath('en', slug),
+    SHOT_PHONE: lingxiShot(lang, 'ink', 'lx-phone-shot', false),
+    SHOT_THEME_INK: lingxiShot(lang, 'ink', 'lx-theme-shot'),
+    SHOT_THEME_GLOW: lingxiShot(lang, 'glow', 'lx-theme-shot'),
+    SHOT_THEME_BLOCKS: lingxiShot(lang, 'blocks', 'lx-theme-shot'),
+  };
+  let body = readFileSync(join(root, 'src/home', `lingxi-${lang}.html`), 'utf8')
+    .replace(/\{\{(\w+)\}\}/g, (m, k) => {
+      if (!(k in vars)) throw new Error(`lingxi-${lang}.html: unknown placeholder ${m}`);
+      return vars[k];
+    });
+  // Language links remember the choice, like the rest of the site.
+  body = body.replace(new RegExp(`href="${vars[other === 'zh' ? 'LINK_ZH' : 'LINK_EN']}"`, 'g'),
+    `href="${pagePath(other, slug)}" hreflang="${content[other].htmlLang}" data-lang="${other}"`);
+  // The footer must keep the site-wide disclaimer word for word.
+  if (!body.includes(content[lang].footer.note)) throw new Error(`lingxi-${lang}.html: footer disclaimer missing or changed`);
+  const alternates = LANGS.map((l) => `<link rel="alternate" hreflang="${content[l].htmlLang}" href="${abs(pagePath(l, slug))}">`).join('\n  ')
+    + `\n  <link rel="alternate" hreflang="x-default" href="${abs(pagePath('zh', slug))}">`;
+  const t = content[lang];
+  return `<!doctype html>
+<html lang="${t.htmlLang}">
+<head>
+  <meta charset="utf-8">
+${securityMetas}
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="${url}">
+  ${alternates}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${site.name}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${abs(`/og/lingxi-${lang}.png`)}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="${t.ogLocale}">
+  <meta property="og:locale:alternate" content="${content[other].ogLocale}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F6F1E7">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="${versioned('/assets/lingxi-home.css')}">
+  <script src="/assets/site.js" defer></script>
+  ${AI_GUIDE_COMMENT}
+</head>
+<body class="lx-body">
+${body}
+  ${GOATCOUNTER_SNIPPET}
+</body>
+</html>
+`;
+}
+
 const REDIRECTS = {
   '/zh/': '/',
   '/zh/arrival/': '/lab/arrival/',
@@ -1107,6 +1203,7 @@ async function main() {
     }
     await write(fileFor(pagePath(lang, 'news')), newsArchivePage(lang, days));
     for (const d of days) await write(fileFor(pagePath(lang, `news/${d.date}`)), newsDayPage(lang, d));
+    await write(fileFor(pagePath(lang, LINGXI_PREVIEW_SLUG)), lingxiHomePage(lang));
   }
   for (const [from, to] of Object.entries(REDIRECTS)) await write(fileFor(from), redirectPage(from, to));
   await write('favicon.svg', faviconSvg);
