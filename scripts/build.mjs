@@ -592,7 +592,7 @@ function dateLine(lang, day) {
 
 // Home: tools first (hero + product cards), then today's news, then a trust strip.
 function homeCardHref(lang, target) {
-  if (target === 'lingxi') return links.lingxi.site + '/';
+  if (target === 'lingxi') return links.lingxi.app;
   if (target === 'market') return links.lingxi.market;
   return pagePath(lang, target);
 }
@@ -620,7 +620,7 @@ function newsHomePage(lang, days, today) {
       <h1>${esc(h.heroTitle)}</h1>
       <p class="lead">${esc(h.heroSub)}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="${links.lingxi.site}/">${esc(h.heroPrimary)}${icons.arrow}</a>
+        <a class="btn btn-primary" href="${links.lingxi.app}">${esc(h.heroPrimary)}${icons.arrow}</a>
         <a class="btn" href="${pagePath(lang, 'lab/arrival')}">${esc(h.heroSecondary)}</a>
       </div>
     </section>
@@ -750,7 +750,7 @@ function lingxiHomePage(lang, design = HOME_DESIGN) {
     : `${brand}${design === 'synxi' ? ' (say “sink-see”)' : ''} is an AI secretary by AgiDuet. It handles everyday tasks, calls in experts for specialist work, joins group chats with your friends and their AI assistants, and opens a local AI community.`;
   const tplName = `${d.tpl}-${lang}.html`;
   const vars = {
-    LINK_WEB_APP: links.lingxi.site + '/',
+    LINK_WEB_APP: links.lingxi.app,
     LINK_COMMUNITY: links.lingxi.market,
     LINK_EXPERT_HELP: pagePath(lang, content.zh.products.lingxi.slug),
     LINK_ARRIVAL: links.arrival.tool,

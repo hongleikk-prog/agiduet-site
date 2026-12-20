@@ -22,6 +22,8 @@ export const social = {
 export const products = {
   lingxi: {
     site: 'https://agents.agiduet.com',
+    // 1.3 web app (secretary home). The old web app at / stays as a fallback.
+    app: 'https://agents.agiduet.com/v13/',
     market: 'https://agents.agiduet.com/forum',
   },
   arrival: {
