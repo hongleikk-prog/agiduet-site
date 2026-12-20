@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-20",
+  "updated_at": "2026-12-20T08:03:19+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "美媒称美方研议AI参与空管，美国联邦航空局否认替代管制员",
+          "summary": "《纽约时报》报道美国正评估AI在空中交通管制中的作用。美国联邦航空局向法新社回应称，任何关于计划用AI取代空管员的说法均“完全不实”。",
+          "title_en": "US FAA denies plans to replace air traffic controllers with AI",
+          "summary_en": "Following a New York Times report that the US is weighing an AI role in air traffic control, FAA officials told AFP any suggestion of replacing human controllers with AI is categorically false.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/us-faa-denies-ai-air-traffic-control-6727306",
+          "published_at": "2026-12-20T00:42:00+08:00"
+        },
+        {
+          "title": "社交媒体平台着手整治低质AI内容，但自身机制仍在助推泛滥",
+          "summary": "各大社交媒体平台正加强打击劣质AI生成内容，同时却也在推动这类内容增长。信息流充斥AI垃圾内容，正威胁平台流失用户、广告商与创作者。",
+          "title_en": "Social media platforms crack down on AI slop while fuelling its rise",
+          "summary_en": "Social media platforms are clamping down on low-quality AI-generated content even as they contribute to its growth. Feeds overwhelmed by AI slop risk driving away users, advertisers and creators.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/tech/social-media-platforms-clamp-down-on-ai-slop-even-as-they-fuel-its-rise",
+          "published_at": "2026-12-19T05:00:00+08:00"
+        },
+        {
+          "title": "蒙古前总理称支撑AI的数据中心加剧亚太地区水资源紧张",
+          "summary": "蒙古前总理指出，驱动AI的数据中心正加剧亚太水资源压力。印度、马来西亚和日本等国居民已对数据中心影响用水、野生动物及当地环境表达担忧。",
+          "title_en": "AI data centres deepen Asia-Pacific water stress, says ex-Mongolian PM",
+          "summary_en": "A former Mongolian prime minister warned that data centres powering AI are worsening water stress across Asia-Pacific. Residents in India, Malaysia and Japan have voiced concerns over water and wildlife.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/asia/asia-data-centres-ai-water-concerns-shortage-6725676",
+          "published_at": "2026-12-18T21:07:32+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "美媒称美方认为俄罗斯系塞尔维亚炸药厂爆炸幕后黑手",
+          "summary": "《纽约时报》称美方相信俄罗斯策划了塞尔维亚炸药厂爆炸。该事故造成16人死亡、逾1800人受伤，塞方正寻求国际专家协助且不排除任何可能。",
+          "title_en": "US believes Russia behind Serbia explosives factory blast, NYT reports",
+          "summary_en": "The New York Times reported the US believes Russia was behind a Serbia explosives factory blast that killed 16 and injured over 1,800. Serbia is seeking international experts and excludes no scenario.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/us-believes-russia-responsible-serbia-factory-blast-6727501",
+          "published_at": "2026-12-20T05:05:00+08:00"
+        },
+        {
+          "title": "美国拟向以色列出售60亿美元武器，民主党高层表示“愤怒”",
+          "summary": "美国计划向以色列提供60亿美元武器，引发一名民主党高层人士强烈不满。美国国务院称，此次将向四个盟国出售总值78亿美元的武器。",
+          "title_en": "Senior Democrat outraged by US plan to send $6bn in arms to Israel",
+          "summary_en": "A senior Democrat expressed outrage over US plans to ship $6bn in weapons to Israel. The US Department of State said it will sell $7.8bn in arms to four allies.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cqy7r713k6m4o",
+          "published_at": "2026-12-20T03:12:38+08:00"
+        },
+        {
+          "title": "孟加拉国前总理哈西娜支持者与安全部队冲突致6人死亡",
+          "summary": "孟加拉国前总理哈西娜的支持者与安全部队爆发冲突，造成6人死亡。孟方因2024年抗议镇压缺席判处其死刑，近期她可能从印度回国引发紧张。",
+          "title_en": "Six killed in Bangladesh clashes between Hasina supporters and security forces",
+          "summary_en": "Clashes between security forces and supporters of former PM Hasina left six dead in Bangladesh. Tensions rose over her possible return from India after an in-absentia death sentence over a 2024 crackdown.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/six-killed-bangladesh-protest-sheikh-hasina-6727341",
+          "published_at": "2026-12-20T01:27:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "分析师称尽管供应创新高，新加坡二房式灵活组屋申购率短期难降温",
+          "summary": "分析师预计，尽管供应量创下新高，新加坡二房式灵活组屋的申购率短期内仍难回落。2027年推出的2万套预购组屋中，该房型将占近四成。",
+          "title_en": "Two-room flexi BTO demand unlikely to ease soon despite record supply",
+          "summary_en": "Analysts say application rates for Singapore's two-room flexi flats may stay high in the near term despite record supply. They will make up nearly four in 10 of the 20,000 BTO flats launching in 2027.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/housing/application-rates-for-two-room-flexi-flats-may-not-ease-in-short-run-despite-record-supply-analysts",
+          "published_at": "2026-12-20T05:00:00+08:00"
+        },
+        {
+          "title": "新加坡理财平台Seedly遭数据泄露，部分用户财务及个人资料外泄",
+          "summary": "总部位于新加坡的个人理财平台Seedly遭遇数据泄露事件，导致部分用户的财务账户详情及个人资料遭到曝光。",
+          "title_en": "Singapore finance platform Seedly hit by data breach exposing user details",
+          "summary_en": "Singapore-based personal finance platform Seedly suffered a data breach. Some users' financial account details and personal information were exposed in the incident.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/seedly-hit-by-data-breach-some-users-financial-account-details-personal-information-exposed",
+          "published_at": "2026-12-19T14:00:00+08:00"
+        },
+        {
+          "title": "新加坡首架F-35B战机在美国得州亮相，将驻扎阿肯色州",
+          "summary": "新加坡首架F-35B战斗机在美国得克萨斯州举行仪式正式亮相，未来将驻扎于阿肯色州。这标志着新加坡空军F-35项目迈出重要里程碑。",
+          "title_en": "Singapore unveils first F-35B fighter jet in Texas, to be based in Arkansas",
+          "summary_en": "Singapore's first F-35B jet was unveiled at a ceremony in Texas and will be stationed in Arkansas. The rollout marks a key milestone in the Republic of Singapore Air Force's F-35 programme.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/spores-first-f-35b-jet-unveiled-at-ceremony-in-texas-will-be-based-in-arkansas",
+          "published_at": "2026-12-19T09:46:53+08:00"
+        }
+      ]
+    }
+  ]
+}
