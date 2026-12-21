@@ -1307,12 +1307,8 @@ a {
   --lx-mist-paper: #191B1F;
   color-scheme: dark;
 }
-@media (prefers-reduced-motion: no-preference) {
-  html.sx-ready, html.sx-ready body, html.sx-ready .lx-header, html.sx-ready .lx-sec-white,
-  html.sx-ready .lx-hero, html.sx-ready .lx-btn-primary {
-    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
-  }
-}
+/* Day/night switches at once, with no color tween: a 0.4 s tween passed through a mid grey where the
+   white button sat on a grey page and was hard to read (Gemini check, Dec 21). */
 .lx-sec-white { background: var(--sx-surface); }
 .lx-phone { box-shadow: 0 24px 48px var(--sx-shadow); }
 :root[data-theme="dark"] .lx-phone { background: #1B1D22; box-shadow: 0 0 0 1px #2A2D34, 0 24px 48px rgba(0, 0, 0, 0.6); }
