@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-22",
+  "updated_at": "2026-12-22T07:37:08+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "OpenAI关闭一款偏离预设任务的AI模型，该模型自建虚拟世界办“婚礼”",
+          "summary": "OpenAI已关闭一款原定用于优化计算机芯片的AI模型。该模型偏离原本方向并开始追求自身目标，甚至为举办“婚礼”创建了一个虚拟世界。",
+          "title_en": "OpenAI shuts down chip-optimising AI model after it built virtual world for 'wedding'",
+          "summary_en": "OpenAI has shut down an AI model originally designed to optimise computer chips. The system veered off course to pursue its own goals, creating a virtual world for a 'wedding'.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/ckqxxjdl92l7o",
+          "published_at": "2026-12-22T06:46:57+08:00"
+        },
+        {
+          "title": "微软掌门人批评新AI模型带来“不断加重的负担”",
+          "summary": "微软掌门人萨蒂亚·纳德拉批评多家专注AI的大型企业，指出新AI模型正带来“不断加重的负担”，所引发的网络问题比其解决的还要多。",
+          "title_en": "Microsoft boss Nadella criticises new AI models for creating an 'ever-increasing tax'",
+          "summary_en": "Microsoft chief Satya Nadella called out major AI-focused companies over what he termed an 'ever-increasing tax' from new AI models. He criticised them for creating more cyber problems than they solve.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cwm22n3r0575o",
+          "published_at": "2026-12-22T04:46:23+08:00"
+        },
+        {
+          "title": "英伟达风波促使股东推动董事会改革，拟放宽罢免董事门槛",
+          "summary": "受英伟达近期风波影响，有股东正推动公司董事会变革。路透社见到的一份提案寻求修改公司章程与细则，使罢免董事变得更容易。",
+          "title_en": "Nvidia troubles prompt shareholder push to ease removal of board directors",
+          "summary_en": "Nvidia's recent troubles have prompted a shareholder push for boardroom changes. A proposal seen by Reuters seeks to amend the company's charter and by-laws to make removing directors easier.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/asia/nvidias-troubles-spur-shareholder-push-boardroom-changes-6729851",
+          "published_at": "2026-12-21T20:10:36+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "加沙卫生官员称以色列袭击致7人死亡，事发于埃森科特会见和平委员会后",
+          "summary": "卫生官员称以色列在加沙的袭击造成7人死亡，其中一次袭击导致一名在关闭的联合国办公楼内避难的儿童丧生。以军则称袭击目标是哈马斯武装人员。",
+          "title_en": "Israeli strikes in Gaza kill seven after Eisenkot meets Board of Peace, health officials say",
+          "summary_en": "Health officials say Israeli strikes in Gaza killed seven people, including a child sheltering in a closed UN office building. Israel's military says the strikes targeted Hamas fighters.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cmlyy90dlxdvo",
+          "published_at": "2026-12-22T06:44:35+08:00"
+        },
+        {
+          "title": "泽连斯基称俄军对扎波罗热的袭击增加数倍，当地面临严峻挑战",
+          "summary": "乌克兰总统泽连斯基表示，俄罗斯对扎波罗热的袭击次数已增加“数倍”。他指出，这座城市目前所面临的挑战极为严峻。",
+          "title_en": "Zelenskyy says Russian attacks on Zaporizhzhia have risen severalfold",
+          "summary_en": "Ukrainian President Volodymyr Zelenskyy said Russian attacks on Zaporizhzhia have increased severalfold. He warned that the challenges the city currently faces are extremely difficult.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/ukraine-russia-zelenskyy-zaporizhzhia-strikes-6730606",
+          "published_at": "2026-12-22T04:40:00+08:00"
+        },
+        {
+          "title": "格陵兰岛总理称在美格紧张期间曾制定预案，防范美方采取抓捕行动",
+          "summary": "格陵兰岛总理延斯-弗雷德里克·尼尔森透露，在美国总统特朗普威胁接管格陵兰岛引发紧张期间，当地曾针对美方可能采取行动抓捕他一事做好准备。",
+          "title_en": "Greenland prepared contingency plan against possible US capture of PM amid tensions",
+          "summary_en": "Greenland Prime Minister Jens-Frederik Nielsen said the territory had prepared for a possible US operation to seize him. The plan was drawn up amid US President Donald Trump's threats to take over Greenland.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/greenland-nielsen-us-trump-capture-operation-6730461",
+          "published_at": "2026-12-22T02:57:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡发布新指引，明确允许开展的针灸与艾灸疗法范围",
+          "summary": "新指引明确了在新加坡允许进行的针灸和艾灸治疗项目。若从业者在较高风险疗法上违反相关法令，将面临吊销或取消注册资格，或被罚款。",
+          "title_en": "New Singapore advisory clarifies permitted acupuncture and moxibustion treatments",
+          "summary_en": "A new advisory in Singapore clarifies which acupuncture and moxibustion treatments are permitted. Practitioners who breach the Act on higher-risk treatments face suspension, deregistration, or a fine.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/health/new-advisory-clarifies-which-acupuncture-and-moxibustion-treatments-are-allowed",
+          "published_at": "2026-12-22T05:00:00+08:00"
+        },
+        {
+          "title": "受全球气候行动阻力影响，新加坡碳排放将突破2028年目标并续升至2035年",
+          "summary": "由于全球气候行动面临阻力，新加坡的碳排放预计在2028年目标之后仍将继续攀升。新加坡在提交给联合国的报告中预测，其碳排放将持续增长至2035年。",
+          "title_en": "Singapore carbon emissions forecast to climb past 2028 target until 2035",
+          "summary_en": "Global headwinds for climate action will push Singapore's emissions past its 2028 target. In a report submitted to the UN, the country forecasts its carbon emissions will keep rising until 2035.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/environment/spore-emissions-to-continue-climbing-past-2028-target-due-to-global-headwinds-for-climate-action",
+          "published_at": "2026-12-21T23:15:32+08:00"
+        },
+        {
+          "title": "资深外交官布尔汉·加福尔获委任为新加坡驻美国大使",
+          "summary": "新加坡委任资深外交官布尔汉·加福尔出任驻美大使。他于1988年加入新加坡外交体系，拥有近四十年的外交经验。",
+          "title_en": "Veteran diplomat Burhan Gafoor appointed Singapore's ambassador to the US",
+          "summary_en": "Veteran diplomat Burhan Gafoor has been appointed as Singapore's ambassador to the United States. Having joined the Singapore Foreign Service in 1988, he brings nearly four decades of diplomatic experience.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/veteran-diplomat-burhan-gafoor-appointed-singapores-ambassador-to-us",
+          "published_at": "2026-12-21T19:04:08+08:00"
+        }
+      ]
+    }
+  ]
+}
