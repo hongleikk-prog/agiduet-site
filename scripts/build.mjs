@@ -15,6 +15,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
 const LANGS = ['zh', 'en'];
 const PRODUCT_KEYS = ['lingxi', 'arrival', 'ruinsoul', 'wanli'];
+// The menu's 浏览器小游戏 / Browser games link jumps to the first game on /lab/.
+const GAMES_FIRST = 'ruinsoul';
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
 // ── helpers ────────────────────────────────────────────────
@@ -76,15 +78,17 @@ const SHOTS = {
   wanliStory: { src: '/assets/shots/wanli-story.webp', w: 600, h: 1298 },
   wanliKb: { src: '/assets/shots/wanli-kb.webp', w: 600, h: 1298 },
   ruinsoulHome: { src: '/assets/shots/ruinsoul-home.webp', w: 600, h: 1298 },
+  // 灵犀 has no phone screenshot on this list yet: its app icon (black, white double bubble) stands in.
+  synxiIcon: { src: '/assets/icons/synxi-192.png', w: 192, h: 192, cls: 'shot shot--icon' },
 };
 // Screenshot URLs carry a content hash (?v=…), so a replaced image shows at once
 // instead of the copy browsers cached under the same name.
 const versioned = (src) => `${src}?v=${createHash('sha256').update(readFileSync(join(root, 'public', src))).digest('hex').slice(0, 10)}`;
 function shotImg(key, alt, { lazy = true, cls = 'shot' } = {}) {
   const s = SHOTS[key];
-  return `<img class="${cls}" src="${versioned(s.src)}" width="${s.w}" height="${s.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
+  return `<img class="${s.cls || cls}" src="${versioned(s.src)}" width="${s.w}" height="${s.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 }
-const PRODUCT_SHOT = { arrival: 'arrivalTool', wanli: 'wanliTitle', ruinsoul: 'ruinsoulHome' };
+const PRODUCT_SHOT = { lingxi: 'synxiIcon', arrival: 'arrivalTool', wanli: 'wanliTitle', ruinsoul: 'ruinsoulHome' };
 
 function statusTag(lang, p) {
   const t = content[lang];
@@ -161,8 +165,11 @@ ${securityMetas}
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="${pagePath(lang)}" aria-label="AgiDuet ${t.nav.home}">${logoMark(32)}<span class="brand-name">AgiDuet</span></a>
-      <nav class="site-nav" aria-label="${lang === 'zh' ? '主导航' : 'Main'}"><ul>${nav}</ul></nav>
       <a class="lang-switch" href="${pagePath(other, slug)}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" data-lang="${other}" aria-label="${t.switchAria}">${t.switchLabel}</a>
+      <details class="site-menu">
+        <summary class="menu-btn" aria-label="${lang === 'zh' ? '打开菜单' : 'Open menu'}"><span></span><span></span><span></span></summary>
+        <nav class="site-nav" aria-label="${lang === 'zh' ? '主导航' : 'Main'}"><ul>${nav}</ul></nav>
+      </details>
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -194,7 +201,8 @@ function productRow(lang, k, { firstShot = false } = {}) {
   const p = t.products[k];
   const shotKey = PRODUCT_SHOT[k];
   const href = pagePath(lang, p.slug);
-  return `<li class="product-row${shotKey ? '' : ' product-row--text'}">
+  const anchor = k === GAMES_FIRST ? ' id="games"' : '';
+  return `<li class="product-row${shotKey ? '' : ' product-row--text'}"${anchor}>
           ${shotKey ? `<a class="product-thumb" href="${href}" tabindex="-1" aria-hidden="true">${shotImg(shotKey, '', { lazy: !firstShot })}</a>` : ''}
           <div class="product-text">
             <h3><a href="${href}">${esc(p.name)}</a> ${statusTag(lang, p)}</h3>
@@ -721,7 +729,7 @@ const HOME_DESIGNS = {
 };
 const LINGXI_SHOTS = {
   zh: { ink: { w: 500, h: 836 }, glow: { w: 500, h: 836 }, blocks: { w: 500, h: 830 } },
-  en: { ink: { w: 500, h: 724 }, glow: { w: 500, h: 726 }, blocks: { w: 500, h: 718 } },
+  en: { ink: { w: 500, h: 614 }, glow: { w: 500, h: 616 }, blocks: { w: 500, h: 608 } }, // top bar cropped: it showed the test account's Chinese secretary name
 };
 const LINGXI_THEME_NAMES = {
   zh: { ink: '墨与光', glow: '灵光', blocks: '积木' },
@@ -732,7 +740,7 @@ function lingxiShot(lang, theme, cls, lazy = true, brand = 'Lingxi') {
   const alt = lang === 'zh'
     ? `灵犀网页测试版真机截图：「${LINGXI_THEME_NAMES.zh[theme]}」风格下和 AI 秘书的对话`
     : `Real screenshot of the ${brand} web test version: chatting with the AI secretary in the ${LINGXI_THEME_NAMES.en[theme]} style`;
-  return `<img class="${cls}" src="${versioned(`/assets/shots/lingxi-${lang}-${theme}.webp`)}" width="${s.w}" height="${s.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
+  return `<img class="${s.cls || cls}" src="${versioned(`/assets/shots/lingxi-${lang}-${theme}.webp`)}" width="${s.w}" height="${s.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 }
 function lingxiHomePage(lang, design = HOME_DESIGN) {
   const zh = lang === 'zh';
@@ -755,7 +763,7 @@ function lingxiHomePage(lang, design = HOME_DESIGN) {
     LINK_EXPERT_HELP: pagePath(lang, content.zh.products.lingxi.slug),
     LINK_ARRIVAL: links.arrival.tool,
     LINK_NEWS: pagePath(lang, 'news'),
-    LINK_GAMES: pagePath(lang, 'lab'),
+    LINK_GAMES: pagePath(lang, 'lab') + '#games',
     LINK_PRIVACY: links.lingxi.site + '/privacy',
     LINK_TERMS: links.lingxi.site + '/terms',
     LINK_ZH: pagePath('zh', slug),

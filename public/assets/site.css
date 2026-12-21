@@ -67,11 +67,20 @@ main:focus { outline: none; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 1.05rem; }
 .brand:hover { color: var(--ink); }
 .logo-mark { flex: none; }
-.site-nav { flex: 1; min-width: 0; }
-.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; flex-wrap: wrap; }
+/* Same three-line menu as the 灵犀 homepage, on every page (Gemini check, Dec 21). */
+.site-menu { position: relative; }
+.menu-btn { list-style: none; cursor: pointer; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper-2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.menu-btn::-webkit-details-marker { display: none; }
+.menu-btn span { display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; }
+.site-menu:not([open]) > .site-nav { display: none; }
+.site-nav { position: absolute; top: 54px; right: 0; width: 240px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px; padding: 10px; box-shadow: 0 22px 48px rgba(0, 0, 0, .4); z-index: 6; }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.site-nav a { display: block; padding: 8px 10px; border-radius: 10px; }
+.site-nav a:hover { background: var(--paper); text-decoration: none; }
 .site-nav a, .lang-switch { color: var(--ink-2); text-decoration: none; font-size: .95rem; white-space: nowrap; }
 .site-nav a:hover, .lang-switch:hover { color: var(--ink); text-decoration: underline; }
 .site-nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--warm); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.header-inner { flex-wrap: nowrap; }
 .lang-switch { margin-left: auto; }
 
 /* ── page blocks ────────────────────────────────────── */
@@ -109,6 +118,8 @@ h1 .status { font-size: .8rem; vertical-align: .55em; }
 #products > h2 { border-top: 0; padding-top: 0; }
 
 .shot { border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2); width: 100%; }
+.shot--icon { max-width: 120px; border-radius: 22%; border-color: transparent; background: #000; }
+#games { scroll-margin-top: 88px; }
 .text-link { display: inline-flex; align-items: center; gap: .3em; text-decoration: none; }
 .text-link:hover { text-decoration: underline; }
 .icon { flex: none; vertical-align: -.15em; }
@@ -194,8 +205,6 @@ h1 .status { font-size: .8rem; vertical-align: .55em; }
   h1 { font-size: 1.75rem; }
   .wrap { padding: 0 18px; }
   .header-inner { gap: 6px 18px; }
-  .site-nav { order: 3; flex-basis: 100%; }
-  .site-nav ul { gap: 4px 18px; }
   .intro { padding-top: 36px; }
   .product-row { grid-template-columns: 96px 1fr; gap: 18px; padding: 22px 0; }
   .product-row--text { grid-template-columns: 1fr; }
