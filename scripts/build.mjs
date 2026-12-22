@@ -346,7 +346,6 @@ function arrivalPage(lang) {
   const L = links.arrival;
   const btns = [
     L.tool && `<a class="btn btn-primary" href="${L.tool}"${lang === 'zh' ? '' : ' hreflang="zh-CN"'}>${p.ctaPrimary}${icons.arrow}</a>`,
-    L.xiaohongshu && extLink(L.xiaohongshu, p.ctaXhs, t, 'btn'),
   ].filter(Boolean).join('\n          ');
 
   const body = `${productHead(lang, 'arrival', `        ${breadcrumb(lang, p.name)}
@@ -369,20 +368,11 @@ function arrivalPage(lang) {
         <tbody>${p.table.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody>
       </table>
     </section>
-    <section class="section wrap" aria-labelledby="options-h">
-      <h2 id="options-h">${p.optionsTitle}</h2>
-      ${dl(p.options)}
-    </section>
     <section class="section wrap" aria-labelledby="steps-h">
       <h2 id="steps-h">${p.stepsTitle}</h2>
       <ol class="plain-steps">
         ${p.steps.map((s) => `<li>${esc(s)}</li>`).join('\n        ')}
       </ol>
-    </section>
-    <section class="section wrap" aria-labelledby="visa-h">
-      <h2 id="visa-h">${p.visaTitle}</h2>
-      <p>${esc(p.visaLead)}</p>
-      ${dl(p.visa)}
     </section>
     <section class="section wrap" aria-labelledby="faq-h">
       <h2 id="faq-h">${p.faqTitle}</h2>
@@ -608,13 +598,11 @@ function privacyPage(lang) {
         ['护照照片和行程截图', '在你自己的手机或电脑上识别，不上传。你填的内容也不会发给我们。'],
         ['保存在本机', '只有你勾选「保存在本机」，旅客资料和上次的行程才会存下来。它们加密存在你这个浏览器里，随时可以在工具里删除；清除浏览器的网站数据也会删掉。'],
         ['离线使用', '工具会把自己的程序文件存在浏览器里，这样在机场没网也能打开。'],
-        ['人工核对', '如果你选择把对照卡发给客服核对，我们会看到对照卡上的内容，包括姓名、护照号和行程。这是你主动发送的，经过你用来发送的 App（比如小红书），那边也会保存这条消息。'],
       ]
     : [
         ['Passport photos and trip screenshots', 'They are read on your own phone or computer and are not uploaded. What you type is not sent to us either.'],
         ['Saving on your device', 'Traveller details and your last trip are saved only if you tick “save on this phone” (保存在本机). They are stored encrypted in this browser, and you can delete them in the tool at any time; clearing the browser’s site data removes them too.'],
         ['Offline use', 'The tool keeps its own program files in your browser so it opens without a connection.'],
-        ['Manual review', 'If you choose to send us your reference card for review, we see what is on it, including your name, passport number and trip. You send it yourself, through an app such as Xiaohongshu, which also keeps that message.'],
       ];
   const wanliName = t.products.wanli.name;
   const title = zh ? 'AgiDuet 隐私政策' : 'AgiDuet privacy policy';
