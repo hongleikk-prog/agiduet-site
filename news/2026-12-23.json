@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-23",
+  "updated_at": "2026-12-23T07:50:16+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "SpaceX成功回收星舰上面级与助推器，首次实现轨道火箭完整回收",
+          "summary": "SpaceX成功着陆星舰上面级和助推器，取得重大进展。马斯克在X平台表示，这是史上首次完整回收轨道火箭，扭转了上月尝试失利的局面。",
+          "title_en": "SpaceX recovers Starship upper stage and booster in historic full orbital rocket landing",
+          "summary_en": "SpaceX landed both the Starship upper stage and booster in a major advance. Elon Musk said on X it was the first full recovery of an orbital rocket in history following last month's failed attempt.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/spacex-starship-recovery-elon-musk-rocket-6732821",
+          "published_at": "2026-12-23T05:38:00+08:00"
+        },
+        {
+          "title": "英伟达组建危机临时管理团队，并将出租部分AI芯片系统以防非法出口",
+          "summary": "英伟达首席执行官黄仁勋称，公司已成立临时团队以保障危机期间运转。英伟达还将保留部分AI芯片系统所有权并出租，以追踪去向并防范非法出口。",
+          "title_en": "Nvidia sets up crisis interim team and moves to rent out some AI chip systems",
+          "summary_en": "Nvidia CEO Huang said the firm formed an interim team to keep running in a crisis. It will also rent out some AI chip systems while retaining ownership to track locations and curb illegal exports.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/nvidia-jensen-huang-interim-team-crisis-6732626",
+          "published_at": "2026-12-23T02:47:00+08:00"
+        },
+        {
+          "title": "美国联邦贸易委员会起诉Roblox及其首席执行官，指控其儿童安全承诺“空洞”",
+          "summary": "美国联邦贸易委员会就儿童安全声明中的“空洞承诺”起诉游戏平台Roblox及其首席执行官，指控该平台将营收置于儿童安全之上。",
+          "title_en": "US FTC sues Roblox and its CEO over alleged 'empty promises' on child safety",
+          "summary_en": "The US Federal Trade Commission sued Roblox and its CEO over 'empty promises' on child safety. The agency accuses the gaming platform of prioritising revenue over protecting children.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/c6zxxg4n80wvo",
+          "published_at": "2026-12-22T19:56:42+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "以色列新任总理埃森科特首次会见特朗普，伊朗议题位列重点",
+          "summary": "以色列新任总理埃森科特飞往佛罗里达州，首次与特朗普会面，伊朗议题位居会谈重点。此行将为他与特朗普之间的关系定下基调。",
+          "title_en": "New Israeli PM Eisenkot holds first meeting with Trump, with Iran high on agenda",
+          "summary_en": "Israel's new prime minister has flown to Florida for his first meeting with Donald Trump, with Iran a key topic. The visit is expected to set the tone for their relationship.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cmn003y2p407o",
+          "published_at": "2026-12-23T06:17:03+08:00"
+        },
+        {
+          "title": "首个圣诞停火前夕俄乌加大对桥梁打击，乌方称成功发射新型国产弹道导弹",
+          "summary": "在首个圣诞停火到来之前，俄罗斯与乌克兰双双加强了对桥梁的袭击。与此同时，乌克兰方面称已成功发射一款新型国产弹道导弹。",
+          "title_en": "Russia and Ukraine intensify strikes on bridges ahead of first Christmas truce",
+          "summary_en": "Russia and Ukraine have stepped up attacks on bridges ahead of a first Christmas ceasefire. Meanwhile, Ukraine says it has successfully launched a new domestically made ballistic missile.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.com/news/articles/cre33wvjq8qno",
+          "published_at": "2026-12-23T05:32:03+08:00"
+        },
+        {
+          "title": "联合国气象机构称本轮厄尔尼诺为1950年来最强，明年1月将达峰值",
+          "summary": "联合国气象和气候机构表示，本轮厄尔尼诺现象是1950年有现代记录以来最强的一次。预计其强度将在1月达到顶峰后逐步减弱，但至3月前仍将保持极强态势。",
+          "title_en": "Strongest El Nino since 1950 set to peak in January and stay intense through March",
+          "summary_en": "The UN weather agency says the current El Nino is the strongest since records began in 1950. It is likely to peak in January before gradually weakening, while remaining very strong through March.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/world/el-nino-climate-change-predictions-peak-2027-un-weather-agency-6732226",
+          "published_at": "2026-12-22T22:01:18+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡2026年麻疹病例数创十年第四高，骨痛热症与寨卡病例下降",
+          "summary": "新加坡2026年录得的麻疹病例数为过去十年来第四高，不过接种疫苗有助于遏制麻疹传播。与此同时，当地骨痛热症和寨卡感染病例仍维持低位并呈下降趋势。",
+          "title_en": "Singapore's 2026 measles cases fourth-highest in a decade as dengue and Zika decline",
+          "summary_en": "Singapore recorded its fourth-highest number of measles cases in a decade in 2026, though vaccination is helping curb its spread. Meanwhile, dengue and Zika infections remain low and have declined.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/health/measles-cases-in-singapore-fourth-highest-in-past-10-years-dengue-and-zika-infections-fall",
+          "published_at": "2026-12-23T05:00:00+08:00"
+        },
+        {
+          "title": "新加坡医疗机构明年1月1日起停用身份证号码作为身份验证凭据",
+          "summary": "自1月1日起，新加坡医疗机构将不再使用身份证号码作为身份证明。不过新保集团表示，身份证号码仍可用于查找患者的医疗记录。",
+          "title_en": "Singapore healthcare providers to end use of NRIC numbers as ID proof from Jan 1",
+          "summary_en": "Healthcare providers in Singapore will stop using NRIC numbers as proof of identity starting Jan 1. SingHealth noted that NRIC numbers can still be used to locate patient healthcare records.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/healthcare-providers-to-stop-using-nric-numbers-as-proof-of-identity-from-jan-1",
+          "published_at": "2026-12-22T20:20:00+08:00"
+        },
+        {
+          "title": "新柔地铁票价敲定：新加坡出发9新元，新山出发9令吉",
+          "summary": "新柔地铁车资正式公布，从新加坡乘车前往新山票价为9新元，反向行程为9令吉。车资将按出发地的当地货币计收。",
+          "title_en": "RTS Link fares set at S$9 from Singapore to Johor Bahru and RM9 in reverse",
+          "summary_en": "Fares for the RTS Link have been set at S$9 from Singapore to Johor Bahru and RM9 in the opposite direction. Passengers will be charged in the local currency of the departure country.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/singapore/rts-link-fares-to-cost-9-from-singapore-to-jb-rm9-in-opposite-direction",
+          "published_at": "2026-12-22T17:40:08+08:00"
+        }
+      ]
+    }
+  ]
+}
