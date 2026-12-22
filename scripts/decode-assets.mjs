@@ -34,6 +34,8 @@ const assets = [
   ['assets/bin/shots/lingxi-en-ink.webp.b64', 'public/assets/shots/lingxi-en-ink.webp'],
   ['assets/bin/shots/lingxi-en-glow.webp.b64', 'public/assets/shots/lingxi-en-glow.webp'],
   ['assets/bin/shots/lingxi-en-blocks.webp.b64', 'public/assets/shots/lingxi-en-blocks.webp'],
+  // 1.3 默认的黑白配色（登录页，黑夜，2026-12-22 截自线上网页版）
+  ['assets/bin/shots/lingxi-day-night.webp.b64', 'public/assets/shots/lingxi-day-night.webp'],
   ['assets/bin/og/lingxi-zh.png.b64', 'public/og/lingxi-zh.png'],
   ['assets/bin/og/lingxi-en.png.b64', 'public/og/lingxi-en.png'],
   ['assets/bin/icons/lingxi-96.png.b64', 'public/assets/icons/lingxi-96.png'],

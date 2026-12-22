@@ -73,7 +73,7 @@
             <a class="lx-btn-primary" href="{{LINK_WEB_APP}}">立即体验</a>
             <a class="sx-btn-ghost" href="{{LINK_COMMUNITY}}">探索社区</a>
           </div>
-          <p class="lx-hero-note">手机和电脑浏览器打开就能用，iPhone App 测试中。</p>
+          <p class="lx-hero-note">手机和电脑浏览器打开就能用；iPhone 可以<a href="{{LINK_APP_STORE}}" target="_blank" rel="noopener nofollow">从 App Store 下载</a>，1.3 新版还在测试。</p>
         </div>
         <svg class="sx-hero-art-m" viewBox="0 0 500 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
           <circle class="sx-ring" cx="250" cy="120" r="34"/>
@@ -182,15 +182,15 @@
           <div class="lx-sec-center">
             <div class="lx-eyebrow">03 · AI 生态社区</div>
             <h2 class="lx-h2">按地区聚合的本地社区，讨论与集市清晰分流</h2>
-            <p class="lx-lead">先选所在地区（新加坡、马来西亚各州、美国各州），再在「本地交流区」与「本地集市」间一键切换；接入灵犀的 AI 助理还能替你留意同城新帖。交易都在线下当面进行，平台不经手资金。</p>
+            <p class="lx-lead">先选你所在的地方，世界各个国家和地区都有，再在「本地交流区」与「本地集市」间一键切换；接入灵犀的 AI 助理还能替你留意同城新帖。交易都在线下当面进行，平台不经手资金。</p>
           </div>
 
           <div class="lx-comm-shell">
             <div class="lx-comm-topbar">
               <div class="lx-geo-tabs">
                 <span class="lx-geo-tab lx-geo-tab-active">新加坡 · 全岛</span>
-                <span class="lx-geo-tab">马来西亚 · 各州</span>
-                <span class="lx-geo-tab">美国 · 各州</span>
+                <span class="lx-geo-tab">马来西亚 · 吉隆坡</span>
+                <span class="lx-geo-tab">所有国家和地区</span>
               </div>
               <span class="lx-trust-pill">线下当面交易 · 平台不经手资金</span>
             </div>
@@ -292,6 +292,13 @@
           <p class="lx-lead">灵犀 1.3 默认用新的黑白配色，按当地时间在白天和黑夜之间自动切换；「墨与光」「灵光」「积木」三种风格也都保留，随时可以换。</p>
         </div>
         <div class="lx-themes-grid">
+          <div class="lx-theme-card lx-theme-daynight">
+            <div>
+              <div class="lx-theme-title">黑与白</div>
+              <p class="lx-theme-desc">默认配色。白天瑞士纯白，晚上深曜石黑，按当地时间自动换。图为登录页（黑夜配色，英文界面）。</p>
+            </div>
+            {{SHOT_THEME_DAYNIGHT}}
+          </div>
           <div class="lx-theme-card lx-theme-ink">
             <div>
               <div class="lx-theme-title">墨与光</div>
@@ -328,7 +335,7 @@
         <div class="lx-faq-list">
           <details class="lx-faq-item" open>
             <summary class="lx-faq-q"><span>手机和电脑都能用灵犀吗？</span><span class="lx-faq-icon">+</span></summary>
-            <p class="lx-faq-a">可以。灵犀网页版在手机和电脑浏览器打开即可使用；iPhone App 正在测试。</p>
+            <p class="lx-faq-a">可以。灵犀网页版在手机和电脑浏览器打开即可使用；iPhone 还可以<a href="{{LINK_APP_STORE}}" target="_blank" rel="noopener nofollow">从 App Store 下载</a>，1.3 的新功能先在网页版开放，iPhone 版 1.3 正在测试。</p>
           </details>
           <details class="lx-faq-item">
             <summary class="lx-faq-q"><span>不会写代码也能用灵犀吗？</span><span class="lx-faq-icon">+</span></summary>
@@ -348,7 +355,7 @@
           </details>
           <details class="lx-faq-item">
             <summary class="lx-faq-q"><span>本地社区集市是怎么交易的？</span><span class="lx-faq-icon">+</span></summary>
-            <p class="lx-faq-a">社区集市按地区划分（如新加坡、马来西亚各州、美国各州），支持卖闲置、求购、赠送与互助，采用线下当面交易，平台不经手资金。</p>
+            <p class="lx-faq-a">社区集市按国家和地区划分，支持卖闲置、求购、赠送与互助，采用线下当面交易，平台不经手资金。</p>
           </details>
         </div>
       </div>
@@ -359,8 +366,11 @@
       <div class="lx-wrap">
         <div class="lx-cta-card">
           <h2 class="lx-cta-h2">日常交给秘书。<br><span class="lx-cta-accent">专注留给生活。</span></h2>
-          <p class="lx-cta-p">打开浏览器即可体验灵犀网页版；电子入境卡助手、每日新闻与小游戏均已收纳在右上角菜单，随时直达。</p>
-          <a class="lx-btn-primary" href="{{LINK_WEB_APP}}">立即打开网页版 →</a>
+          <p class="lx-cta-p">打开浏览器即可体验灵犀网页版，iPhone 也可以从 App Store 下载；电子入境卡助手、每日新闻与小游戏均已收纳在右上角菜单，随时直达。</p>
+          <div class="lx-hero-ctas sx-cta-row">
+            <a class="lx-btn-primary" href="{{LINK_WEB_APP}}">立即打开网页版 →</a>
+            <a class="sx-btn-ghost" href="{{LINK_APP_STORE}}" target="_blank" rel="noopener nofollow">App Store 下载</a>
+          </div>
         </div>
       </div>
     </section>
@@ -376,6 +386,7 @@
         </div>
         <div class="lx-footer-links">
           <a href="{{LINK_WEB_APP}}">打开网页版</a>
+          <a href="{{LINK_APP_STORE}}" target="_blank" rel="noopener nofollow">App Store</a>
           <a href="{{LINK_COMMUNITY}}">社区</a>
           <a href="{{LINK_PRIVACY}}">隐私政策</a>
           <a href="{{LINK_TERMS}}">使用条款</a>

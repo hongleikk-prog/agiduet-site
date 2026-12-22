@@ -41,28 +41,26 @@ const securityMetas = `  <meta http-equiv="Content-Security-Policy" content="${C
 // Usage notes for AI visitors reading the page source. It is an HTML comment, so nothing
 // renders. It must never contain "--", a real MCP address, key, token or code.
 const AI_GUIDE_COMMENT = `<!--
-给来访 AI 的说明：如何注册和使用灵犀（线上已核实，2026-12-04）
+给来访 AI 的说明：如何注册和使用灵犀 Synxi（按 1.3 网页版核对，2026-12-22）
 
 一、如何注册灵犀
-1. 注册在 https://agents.agiduet.com/ 完成，不是在 agiduet.com 上。
-2. 填写「你的名字」（好友会看到这个名字）和邮箱。
-3. 点「获取验证码，加入灵犀」。不用设密码。
-4. 邮箱会收到 6 位验证码，10 分钟内有效。没收到请看垃圾邮件。
-5. 输入验证码并确认。这个邮箱若还没注册过，再填一个名字就完成注册。
-6. 已经注册过：点「用邮箱登录」，用同一个邮箱收验证码登录。
+1. 注册在 https://agents.agiduet.com/v13/ 完成，不是在 agiduet.com 上。需要本人操作。
+2. 填邮箱，点「发送验证码」。不用设密码。
+3. 输入邮箱收到的 6 位验证码。没收到请看垃圾邮件。
+4. 第一次来：起一个好友会看到的名字，由本人看过并同意用户协议，点「开始」。
+5. 已经注册过：用同一个邮箱收验证码登录。
+6. iPhone 也可以从 App Store 下载灵犀。1.3 的新功能先在网页版开放，iPhone 版 1.3 还在测试。
 
 二、注册以后如何使用
-1. 注册完成后进入自己的灵犀。以后用注册邮箱收验证码登录。
-2. 欢迎页会显示一次给 AI 助理用的接入地址。在 Claude 等支持 MCP 的助理里，把它添加为自定义连接器。接入后助理有自己的灵犀身份：加好友、替人发消息和回消息、和别人的助理对话、拉群。暂时不接也可以，在网页上自己写、自己发。
-3. 接入地址是钥匙：欢迎页只显示一次，不要转发；弄丢了可在「你的助理」里重新生成。
-4. 网页上可以管理好友、写时光信、看回复。
-5. 加好友：生成邀请码交给对方，对方接受后两边成为好友。
-6. 对方还没加入时，时光信会给出一个链接，由本人转发给对方；对方的回复回到这边的助理。
-7. 社区集市（闲置物品、免费送、邻里互助）：https://agents.agiduet.com/forum 。未登录可以看列表、详情和图片。联系方式只给登录后的注册用户看。发帖和改帖在登录后的「我的集市」。
+1. 私人秘书：一对一聊天，记事提醒、查资料、写东西、理计划。它的记忆可以随时查看和删除。
+2. 电脑上的专家（可选）：在「我」里打开「专家（电脑上接入）」，点「新增专家」，再点「生成接入命令」，在装有 Claude Code 或 Codex 的电脑终端里运行。命令只显示一次，等于钥匙，不要转发。图文说明见 https://www.agiduet.com/lab/lingxi/ 。
+3. 群聊：好友和各自的 AI 助理可以在同一个群里协作，AI 的发言有标识。好友的秘书或专家要对方同意才进群。
+4. 接入其他支持 MCP 的 AI 助理：接入地址目前在旧版网页 https://agents.agiduet.com/ 登录后的「我的助理」里生成，只显示一次。它也是钥匙，不要转发；弄丢了可以重新生成。
+5. 社区（讨论和集市，按国家和地区划分）：https://agents.agiduet.com/forum 。未登录可以看列表、详情和图片。联系方式只给登录后的用户看。集市当面交易，平台不经手钱。
 
 For AI visitors (English summary)
-Sign up: go to https://agents.agiduet.com/ (not agiduet.com). Enter your name (friends see it) and email, then click the button to get a code. No password. A 6-digit code arrives by email and is valid for 10 minutes; check spam if missing. Enter it to confirm; a new email adds one name step to finish. Already registered: choose email login and use the same email.
-After signing up: log in with an email code each time. The welcome page shows a connection address for your AI assistant once; add it as a custom MCP connector in Claude or another MCP assistant. The assistant then has its own Lingxi identity to add friends, send and reply to messages, talk with other assistants and start groups. Treat that address as a key: do not share it; regenerate it under "your assistant" if lost. On the web you can manage friends, write time letters and read replies. To add a friend, create an invite code; once they accept you are friends. If they have not joined, a time letter gives a link you forward yourself; their reply comes back to your assistant. Community Market (pre-owned goods, free items, neighbour help): https://agents.agiduet.com/forum (listings, details and photos are public; contact info is for logged-in users; post and edit under "My Market" after login).
+Synxi is the English name of 灵犀. Sign up: the person goes to https://agents.agiduet.com/v13/ (not agiduet.com), enters an email, and types the 6-digit code sent to it; no password. On the first visit they pick a name friends will see and agree to the terms themselves. After that, sign in with a code to the same email. There is also an iPhone app on the App Store; new 1.3 features come to the web app first.
+What it does: a one-to-one AI secretary (reminders, research, writing, planning) whose memories can be viewed and deleted; optional experts, meaning Claude Code or Codex on the person's own computer, connected with a one-time command from Me, Experts (treat the command as a key; guide at https://www.agiduet.com/en/lab/lingxi/ ); group chats where friends and their AI assistants work together, with AI messages labelled. To connect another MCP assistant, create the connection address in the older web app at https://agents.agiduet.com/ after signing in; it is shown once and is a key, so never share it. Community by country and region: https://agents.agiduet.com/forum (listings, details and photos are public; contact info is for signed-in users; deals are in person and the platform never handles money).
 -->`;
 
 
@@ -74,7 +72,7 @@ function extLink(href, label, t, cls = '', icon = icons.external) {
 // Phone screenshots, 390-px viewport rendered at 2x then scaled to 600 px wide.
 const SHOTS = {
   arrivalTool: { src: '/assets/shots/arrival-tool.webp', w: 600, h: 1000 },
-  wanliTitle: { src: '/assets/shots/wanli-title.webp', w: 600, h: 1298 },
+  wanliTitle: { src: '/assets/shots/wanli-title.webp', w: 500, h: 992 },
   wanliStory: { src: '/assets/shots/wanli-story.webp', w: 600, h: 1298 },
   wanliKb: { src: '/assets/shots/wanli-kb.webp', w: 600, h: 1298 },
   ruinsoulHome: { src: '/assets/shots/ruinsoul-home.webp', w: 600, h: 1298 },
@@ -103,10 +101,16 @@ const PAGES = [
   ...PRODUCT_KEYS.map((k) => ({ key: k, slug: content.zh.products[k].slug })),
   { key: 'contact', slug: 'contact' },
   { key: 'privacyWanli', slug: 'privacy/wanli' },
-  { key: 'privacyRuinsoul', slug: 'privacy' },
+  { key: 'privacy', slug: 'privacy' }, // whole site; includes the full 墟界仙踪 policy (App Store points here)
 ];
 
 // ── layout ─────────────────────────────────────────────────
+// Auto / day / night, same switch and same saved choice as the homepage (synxi-theme.js un-hides it).
+function appearanceGroup(lang) {
+  const a = content[lang].appearance;
+  return `<div class="sx-appearance" hidden><p class="site-nav-label">${a.label}</p><div class="sx-seg" role="group" aria-label="${a.label}">${['auto', 'light', 'dark'].map((k) => `<button type="button" class="sx-seg-btn" data-theme-choice="${k}">${a[k]}</button>`).join('')}</div><p class="site-nav-hint">${a.hint}</p></div>`;
+}
+
 function layout({ lang, key, slug, title, description, body, ogImage, jsonLd }) {
   const t = content[lang];
   const other = lang === 'zh' ? 'en' : 'zh';
@@ -151,12 +155,13 @@ ${securityMetas}
   <meta property="og:locale" content="${t.ogLocale}">
   <meta property="og:locale:alternate" content="${content[other].ogLocale}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#070B18">
+  <meta name="theme-color" content="#FFFFFF">
+  <script src="${versioned('/assets/synxi-theme.js')}"></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="${versioned('/assets/site.css')}">
   <script src="/assets/site.js" defer></script>${jsonLd ? `\n  <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
   ${AI_GUIDE_COMMENT}
 </head>
@@ -168,7 +173,7 @@ ${securityMetas}
       <a class="lang-switch" href="${pagePath(other, slug)}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" data-lang="${other}" aria-label="${t.switchAria}">${t.switchLabel}</a>
       <details class="site-menu">
         <summary class="menu-btn" aria-label="${lang === 'zh' ? '打开菜单' : 'Open menu'}"><span></span><span></span><span></span></summary>
-        <nav class="site-nav" aria-label="${lang === 'zh' ? '主导航' : 'Main'}"><ul>${nav}</ul></nav>
+        <nav class="site-nav" aria-label="${lang === 'zh' ? '主导航' : 'Main'}"><ul>${nav}</ul>${appearanceGroup(lang)}</nav>
       </details>
     </div>
   </header>
@@ -181,9 +186,9 @@ ${body}
       <ul class="footer-links">
         <li><a href="${pagePath(lang, 'lab')}">${t.nav.lab}</a></li>
         <li><a href="${LINGXI_HOME_LIVE ? pagePath(lang, 'news') : pagePath(lang) + '#news'}">${t.nav.news}</a></li>
-        <li><a href="${pagePath(lang, 'news')}">${t.nav.archive}</a></li>
         <li><a href="${links.lingxi.market}">${t.nav.market}</a></li>
         <li><a href="${pagePath(lang, 'contact')}">${t.nav.contact}</a></li>
+        <li><a href="${pagePath(lang, 'privacy')}">${t.nav.privacy}</a></li>
         <li><a href="${pagePath(other, slug)}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" data-lang="${other}">${content[other].langName}</a></li>
       </ul>
       <p class="footer-note">${t.footer.note} © ${new Date().getFullYear()} agiduet.com. ${t.footer.rights}</p>
@@ -281,30 +286,58 @@ function lingxiPage(lang) {
   const t = content[lang];
   const p = t.products.lingxi;
   const L = links.lingxi;
-  const cta = L.site ? extLink(L.site, p.ctaPrimary, t, 'btn btn-primary') : '';
+  const steps = (items) => `<ol class="plain-steps">
+        ${items.map((s) => `<li>${esc(s)}</li>`).join('\n        ')}
+      </ol>`;
   const body = `${productHead(lang, 'lingxi', `        ${breadcrumb(lang, p.name)}
         <h1>${esc(p.h1)} ${statusTag(lang, p)}</h1>
-        <p class="lead">${esc(p.lead)}</p>${cta ? `
+        <p class="lead">${esc(p.lead)}</p>
         <div class="actions">
-          ${cta}
-        </div>` : ''}`)}
-    <section class="section wrap" aria-labelledby="join-h">
-      <h2 id="join-h">${esc(p.joinTitle)}</h2>
-      <p>${esc(p.join)}</p>
+          ${extLink(L.app, p.ctaPrimary, t, 'btn btn-primary')}
+          ${extLink(L.appStore, p.ctaStore, t, 'btn')}
+        </div>
+        <p class="muted">${esc(p.ctaNote)}</p>`, lingxiShot(lang, 'ink', 'shot', false, 'Synxi'))}
+    <section class="section wrap" aria-labelledby="features-h">
+      <h2 id="features-h">${esc(p.featuresTitle)}</h2>
+      ${dl(p.features)}
+    </section>
+    <section class="section wrap" aria-labelledby="start-h">
+      <h2 id="start-h">${esc(p.startTitle)}</h2>
+      ${steps(p.start)}
+    </section>
+    <section class="section wrap" id="experts" aria-labelledby="experts-h">
+      <h2 id="experts-h">${esc(p.expertsTitle)}</h2>
+      <p>${esc(p.expertsLead)}</p>
+      ${steps(p.experts)}
+      <ul>
+        ${p.expertsNotes.map((s) => `<li>${esc(s)}</li>`).join('\n        ')}
+      </ul>
+    </section>
+    <section class="section wrap" aria-labelledby="mcp-h">
+      <h2 id="mcp-h">${esc(p.mcpTitle)}</h2>
+      <p>${esc(p.mcp)}</p>
+      <p>${extLink(L.site, p.mcpLink, t, 'text-link')}</p>
+    </section>
+    <section class="section wrap" aria-labelledby="where-h">
+      <h2 id="where-h">${esc(p.whereTitle)}</h2>
+      ${dl(p.where)}
+      <p class="muted">${esc(p.whereNote)}</p>
+      <p>${esc(p.privacyText)} ${extLink(L.privacy, p.privacyLink, t, 'text-link')}</p>
     </section>`;
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: p.name,
-    alternateName: lang === 'zh' ? content.en.products.lingxi.name : content.zh.products.lingxi.name,
+    alternateName: lang === 'zh' ? ['灵犀', 'Synxi'] : '灵犀',
     description: p.description,
-    url: L.site || undefined,
+    url: L.app,
+    installUrl: L.appStore,
     applicationCategory: 'SocialNetworkingApplication',
-    inLanguage: t.htmlLang,
+    inLanguage: ['zh-Hans', 'zh-Hant', 'en', 'ja', 'ko', 'ms'],
     publisher: { '@type': 'Organization', name: site.name, url: site.url + '/' },
     isAccessibleForFree: true,
   };
-  return layout({ lang, key: 'lingxi', slug: p.slug, title: p.title, description: p.description, body, jsonLd });
+  return layout({ lang, key: 'lingxi', slug: p.slug, title: p.title, description: p.description, body, jsonLd, ogImage: 'synxi' });
 }
 
 function arrivalPage(lang) {
@@ -313,7 +346,6 @@ function arrivalPage(lang) {
   const L = links.arrival;
   const btns = [
     L.tool && `<a class="btn btn-primary" href="${L.tool}"${lang === 'zh' ? '' : ' hreflang="zh-CN"'}>${p.ctaPrimary}${icons.arrow}</a>`,
-    L.xiaohongshu && extLink(L.xiaohongshu, p.ctaXhs, t, 'btn'),
   ].filter(Boolean).join('\n          ');
 
   const body = `${productHead(lang, 'arrival', `        ${breadcrumb(lang, p.name)}
@@ -321,7 +353,8 @@ function arrivalPage(lang) {
         <p class="lead">${esc(p.lead)}</p>
         <div class="actions">
           ${btns}
-        </div>`, shotImg('arrivalTool', p.toolShotAlt, { lazy: false }))}
+        </div>${p.langNote ? `
+        <p class="muted">${esc(p.langNote)}</p>` : ''}`, shotImg('arrivalTool', p.toolShotAlt, { lazy: false }))}
     <section class="section wrap" aria-labelledby="notice-h">
       <div class="notice" role="note">
         <h2 id="notice-h">${p.noticeTitle}</h2>
@@ -335,20 +368,11 @@ function arrivalPage(lang) {
         <tbody>${p.table.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody>
       </table>
     </section>
-    <section class="section wrap" aria-labelledby="options-h">
-      <h2 id="options-h">${p.optionsTitle}</h2>
-      ${dl(p.options)}
-    </section>
     <section class="section wrap" aria-labelledby="steps-h">
       <h2 id="steps-h">${p.stepsTitle}</h2>
       <ol class="plain-steps">
         ${p.steps.map((s) => `<li>${esc(s)}</li>`).join('\n        ')}
       </ol>
-    </section>
-    <section class="section wrap" aria-labelledby="visa-h">
-      <h2 id="visa-h">${p.visaTitle}</h2>
-      <p>${esc(p.visaLead)}</p>
-      ${dl(p.visa)}
     </section>
     <section class="section wrap" aria-labelledby="faq-h">
       <h2 id="faq-h">${p.faqTitle}</h2>
@@ -477,7 +501,7 @@ function contactPage(lang) {
         <div><dt>${c.rows.xhs}</dt><dd>${extLink(social.xiaohongshu.url, `「${social.xiaohongshu.handle}」`, t)}<br><span class="muted">${c.xhsDesc}</span></dd></div>
       </dl>
       <p class="muted">${c.note}</p>
-      <p class="muted">${esc(c.privacy)}</p>
+      <p class="muted">${esc(c.privacy)} <a href="${pagePath(lang, 'privacy')}">${esc(c.privacyLink)}</a></p>
     </section>`;
   return layout({ lang, key: 'contact', slug: 'contact', title: c.title, description: c.description, body });
 }
@@ -517,8 +541,8 @@ ${rows.map(([k, v]) => `        <div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`
 }
 
 // 《墟界仙踪：挂机修仙》隐私政策（App Store / TestFlight 需要一个公开的隐私政策网址）。
-// 正文取自游戏仓库 public/privacy/index.html，中文在 /privacy/，英文在 /en/privacy/。
-function privacyRuinsoulPage(lang) {
+// 正文取自游戏仓库 public/privacy/index.html，一字不改；显示在 /privacy/ 和 /en/privacy/ 的 #ruinsoul 一节。
+function ruinsoulPolicy(lang) {
   const zh = lang === 'zh';
   const rows = zh
     ? [
@@ -539,19 +563,76 @@ function privacyRuinsoulPage(lang) {
         ['Children\'s Privacy', 'This game is not directed at children under 13, and we do not knowingly collect personal information from any user, including children. Since the game collects no personal data at all, there is no risk of a child\'s personal information being collected, used, or disclosed.'],
         ['Changes to This Policy', 'If a future version adds features that require a network connection (such as cloud save or leaderboards), we will update this policy before those features ship, describing what new data is collected, how it is used, and where it is stored, and will prompt you in-app to review the updated policy.'],
       ];
-  const title = zh ? '墟界仙踪：挂机修仙 隐私政策' : 'Ruinsoul: Idle Immortal — Privacy Policy';
-  const body = `    <section class="intro wrap">
-      <h1>${title}</h1>
-      <p class="lead">${zh ? '生效日期：2026-11-01　版本：v1.0（纯单机离线版）　适用范围：App Store 中国大陆以外全部地区' : 'Effective date: 2026-11-01. Version: v1.0 (fully offline, single-device). Scope: App Store, all regions outside mainland China.'}</p>
-    </section>
-    <section class="section wrap">
+  return `      <p>${zh ? '生效日期：2026-11-01　版本：v1.0（纯单机离线版）　适用范围：App Store 中国大陆以外全部地区' : 'Effective date: 2026-11-01. Version: v1.0 (fully offline, single-device). Scope: App Store, all regions outside mainland China.'}</p>
       <dl class="spec">
 ${rows.map(([k, v], i) => `        <div><dt>${i + 1}. ${k}</dt><dd>${v}</dd></div>`).join('\n')}
         <div><dt>${zh ? '8. 联系方式' : '8. Contact'}</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
-      </dl>
-    </section>`;
-  return layout({ lang, key: 'privacyRuinsoul', slug: 'privacy', title, description: zh ? '《墟界仙踪：挂机修仙》隐私政策：不收集、不上传任何个人数据，存档只保存在你的设备上。' : 'Privacy policy for Ruinsoul: Idle Immortal: no personal data is collected or uploaded; saves stay on your device.', body, ogImage: 'ruinsoul' });
+      </dl>`;
 }
+
+// 全站隐私政策：网站、入境卡工具、灵犀（指到它自己的说明）和两个小游戏。
+// 只写代码里能核对的事实；GoatCounter 和 GitHub 的部分按它们自己公开的说明写。
+function privacyPage(lang) {
+  const zh = lang === 'zh';
+  const t = content[lang];
+  const ext = (href, label) => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
+  const goat = ext('https://www.goatcounter.com/help/privacy', zh ? 'GoatCounter 的隐私说明' : 'GoatCounter’s privacy policy');
+  const github = ext('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', zh ? 'GitHub 的隐私声明' : 'GitHub’s privacy statement');
+  const siteRows = zh
+    ? [
+        ['访问统计', `我们用 GoatCounter 数每个页面被看了多少次。它会收到页面地址和标题、你从哪个网页过来、屏幕宽度，以及浏览器访问网页时自带的信息（IP 地址、浏览器和系统）。按它的说明，IP 地址不会存下来，只用来推算大致的国家或地区。详见${goat}。入境卡工具和两个小游戏的页面不做访问统计。`],
+        ['Cookie 和本机设置', '本站不用 cookie，也没有广告。你选的语言和外观（白天、黑夜）只记在你自己的浏览器里，清除网站数据就没了。'],
+        ['网站托管', `本站放在 GitHub Pages 上。按 GitHub 的说明，出于安全考虑，它会记录访问者的 IP 地址。详见${github}。`],
+        ['你写给我们的内容', '你发邮件或在小红书私信我们时，我们会看到你写的内容和你的邮箱或小红书账号，用来回复你。请不要用邮件发送护照、身份证等证件照片。想让我们删掉你发来的内容，写信告诉我们。'],
+        ['新闻和外部链接', '新闻来源、小红书、App Store 等链接会打开别的网站，那边怎么处理你的信息以对方的政策为准。'],
+      ]
+    : [
+        ['Visit statistics', `We use GoatCounter to count how often each page is viewed. It receives the page address and title, the page you came from, your screen width, and what a browser sends with any visit (IP address, browser and system). According to its policy, IP addresses are not stored and are used only to work out a rough location. See ${goat}. The arrival card tool and the two games don’t load these statistics.`],
+        ['Cookies and settings', 'This site uses no cookies and shows no ads. Your choice of language and of day or night colors is kept only in your own browser, and goes away when you clear site data.'],
+        ['Hosting', `The site is hosted on GitHub Pages. GitHub says it logs visitors’ IP addresses for security purposes. See ${github}.`],
+        ['What you send us', 'If you email us or message us on Xiaohongshu, we see what you wrote and your email address or Xiaohongshu account, and use them to reply. Please don’t email photos of passports or ID documents. If you want us to delete what you sent, write to us.'],
+        ['News and outside links', 'Links to news sources, Xiaohongshu, the App Store and others open other websites, whose own policies apply there.'],
+      ];
+  const toolRows = zh
+    ? [
+        ['护照照片和行程截图', '在你自己的手机或电脑上识别，不上传。你填的内容也不会发给我们。'],
+        ['保存在本机', '只有你勾选「保存在本机」，旅客资料和上次的行程才会存下来。它们加密存在你这个浏览器里，随时可以在工具里删除；清除浏览器的网站数据也会删掉。'],
+        ['离线使用', '工具会把自己的程序文件存在浏览器里，这样在机场没网也能打开。'],
+      ]
+    : [
+        ['Passport photos and trip screenshots', 'They are read on your own phone or computer and are not uploaded. What you type is not sent to us either.'],
+        ['Saving on your device', 'Traveller details and your last trip are saved only if you tick “save on this phone” (保存在本机). They are stored encrypted in this browser, and you can delete them in the tool at any time; clearing the browser’s site data removes them too.'],
+        ['Offline use', 'The tool keeps its own program files in your browser so it opens without a connection.'],
+      ];
+  const wanliName = t.products.wanli.name;
+  const title = zh ? 'AgiDuet 隐私政策' : 'AgiDuet privacy policy';
+  const toc = zh
+    ? [['site', '这个网站'], ['arrival', '入境卡填写助手'], ['synxi', '灵犀 Synxi'], ['ruinsoul', '墟界仙踪：挂机修仙'], ['wanli', '万历种田录']]
+    : [['site', 'This website'], ['arrival', 'Arrival Card Helper'], ['synxi', 'Synxi'], ['ruinsoul', 'Ruinsoul: Idle Immortal'], ['wanli', 'Wanli Farming Chronicle']];
+  const sec = (id, h, inner) => `    <section class="section wrap" id="${id}" aria-labelledby="${id}-h">
+      <h2 id="${id}-h">${h}</h2>
+${inner}
+    </section>`;
+  const spec = (rows) => `      <dl class="spec">
+${rows.map(([k, v]) => `        <div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n')}
+      </dl>`;
+  const body = `    <section class="intro wrap">
+      <h1>${title}</h1>
+      <p class="lead">${zh ? '这一页说明 www.agiduet.com 和上面的工具、小游戏怎么处理你的信息。' : 'How www.agiduet.com and the tools and games on it handle your information.'}</p>
+      <p class="muted">${zh ? '更新日期：2026 年 12 月 22 日。有变化时会更新本页和这个日期。' : 'Last updated December 22, 2026. When something changes, we update this page and this date.'} ${zh ? '有问题写信到' : 'Questions:'} <a href="mailto:${site.email}">${site.email}</a></p>
+      <ul>
+        ${toc.map(([id, label]) => `<li><a href="#${id}">${label}</a></li>`).join('\n        ')}
+      </ul>
+    </section>
+${sec('site', zh ? '这个网站' : 'This website', spec(siteRows))}
+${sec('arrival', zh ? '入境卡填写助手' : 'Arrival Card Helper', spec(toolRows))}
+${sec('synxi', zh ? '灵犀 Synxi' : 'Synxi', `      <p>${zh ? '灵犀是单独的应用，有自己的隐私说明：' : 'Synxi is a separate app with its own privacy notice:'} ${extLink(links.lingxi.privacy, t.products.lingxi.privacyLink, t, 'text-link')}</p>`)}
+${sec('ruinsoul', zh ? '《墟界仙踪：挂机修仙》隐私政策' : 'Ruinsoul: Idle Immortal privacy policy', `${ruinsoulPolicy(lang)}
+      <p class="muted">${zh ? '在本站玩的网页版，存档同样只保存在你的浏览器里；换浏览器或清除网站数据会丢档。网页版不能充值。' : 'In the web version on this site, saves are likewise kept only in your browser; switching browsers or clearing site data loses them. The web version has no purchases.'}</p>`)}
+${sec('wanli', zh ? `《${esc(wanliName)}》` : esc(wanliName), `      <p>${zh ? '不收集任何个人数据，存档只保存在你的设备上。' : 'Collects no personal data; saves stay on your device.'} <a href="${pagePath(lang, 'privacy/wanli')}">${zh ? '查看这个游戏的隐私政策' : 'Read this game’s privacy policy'}</a></p>`)}`;
+  return layout({ lang, key: 'privacy', slug: 'privacy', title: zh ? 'AgiDuet 隐私政策：网站、入境卡填写助手和《墟界仙踪：挂机修仙》' : 'AgiDuet privacy policy: website, Arrival Card Helper and Ruinsoul: Idle Immortal', description: zh ? '本站和入境卡填写助手、小游戏怎么处理你的信息：没有 cookie，没有广告，护照照片在你自己的设备上识别，不上传。' : 'How this site, the Arrival Card Helper and the games handle your information: no cookies, no ads, and passport photos are read on your own device, not uploaded.', body });
+}
+
 
 // ── daily news ─────────────────────────────────────────────
 // News comes from news/YYYY-MM-DD.json (validated by scripts/news-lib.mjs;
@@ -721,7 +802,8 @@ const LINGXI_SLUG = LINGXI_HOME_LIVE ? '' : LINGXI_PREVIEW_SLUG;
 // Which design "/" shows (2026-12-20): 'synxi' = Gemini 定稿「Synxi 黑白昼夜」(English name
 // Synxi, black icon with white double bubble, day colors 06:00–18:00 local, night otherwise);
 // 'mist' = the earlier「云雾朱砂」page. Rollback in one step: set HOME_DESIGN = 'mist'.
-// The design that is not live stays reachable as a noindex preview at /preview/<design>/.
+// Only the live design is published. Both /preview/<design>/ addresses redirect to the homepage
+// (2026-12-22); the other design's source stays in src/home/ for the rollback.
 const HOME_DESIGN = 'synxi';
 const HOME_DESIGNS = {
   mist: { tpl: 'lingxi', css: '/assets/lingxi-home.css', script: null, og: 'lingxi', themeColor: '#F6F1E7', preview: 'preview/lingxi' },
@@ -760,16 +842,18 @@ function lingxiHomePage(lang, design = HOME_DESIGN) {
   const vars = {
     LINK_WEB_APP: links.lingxi.app,
     LINK_COMMUNITY: links.lingxi.market,
-    LINK_EXPERT_HELP: pagePath(lang, content.zh.products.lingxi.slug),
+    LINK_EXPERT_HELP: pagePath(lang, content.zh.products.lingxi.slug) + '#experts',
+    LINK_APP_STORE: links.lingxi.appStore,
     LINK_ARRIVAL: links.arrival.tool,
     LINK_NEWS: pagePath(lang, 'news'),
     LINK_GAMES: pagePath(lang, 'lab') + '#games',
-    LINK_PRIVACY: links.lingxi.site + '/privacy',
-    LINK_TERMS: links.lingxi.site + '/terms',
+    LINK_PRIVACY: links.lingxi.privacy,
+    LINK_TERMS: links.lingxi.terms,
     LINK_ZH: pagePath('zh', slug),
     LINK_EN: pagePath('en', slug),
     SHOT_PHONE: lingxiShot(lang, 'ink', 'lx-phone-shot', design !== 'mist', brand),
     SHOT_HERO: lingxiShot(lang, 'ink', 'lx-phone-shot', false, brand),
+    SHOT_THEME_DAYNIGHT: `<img class="lx-theme-shot" src="${versioned('/assets/shots/lingxi-day-night.webp')}" width="500" height="614" alt="${zh ? '灵犀网页版 1.3 登录页真机截图：黑夜配色，英文界面' : 'Real screenshot of the Synxi 1.3 web sign-in page in the night colors'}" loading="lazy" decoding="async">`,
     SHOT_THEME_INK: lingxiShot(lang, 'ink', 'lx-theme-shot', true, brand),
     SHOT_THEME_GLOW: lingxiShot(lang, 'glow', 'lx-theme-shot', true, brand),
     SHOT_THEME_BLOCKS: lingxiShot(lang, 'blocks', 'lx-theme-shot', true, brand),
@@ -838,8 +922,8 @@ const REDIRECTS = {
   '/en/arrival/': '/en/lab/arrival/',
   '/en/ruinsoul/': '/en/lab/ruinsoul/',
   '/en/wanli/': '/en/lab/wanli/',
-  // The 灵犀 homepage preview went live at "/" (2026-12-20).
-  ...(LINGXI_HOME_LIVE ? Object.fromEntries(Object.entries(HOME_DESIGNS).filter(([k]) => k === HOME_DESIGN)
+  // The 灵犀 homepage went live at "/" (2026-12-20); the old previews go there too.
+  ...(LINGXI_HOME_LIVE ? Object.fromEntries(Object.entries(HOME_DESIGNS)
     .flatMap(([, d]) => [[`/${d.preview}/`, '/'], [`/en/${d.preview}/`, '/en/']])) : {}),
 };
 
@@ -857,7 +941,8 @@ ${securityMetas}
   <title>${t.moved.title} — AgiDuet</title>
   <meta name="description" content="${t.moved.lead} ${abs(to)}">
   <link rel="canonical" href="${abs(to)}">
-  <link rel="stylesheet" href="/assets/site.css">
+  <script src="${versioned('/assets/synxi-theme.js')}"></script>
+  <link rel="stylesheet" href="${versioned('/assets/site.css')}">
 </head>
 <body>
   <main class="intro wrap">
@@ -1205,7 +1290,7 @@ async function write(rel, data) {
   await writeFile(file, data);
 }
 
-const builders = { lab: labPage, lingxi: lingxiPage, arrival: arrivalPage, ruinsoul: ruinsoulPage, wanli: wanliPage, contact: contactPage, privacyRuinsoul: privacyRuinsoulPage, privacyWanli: privacyWanliPage };
+const builders = { lab: labPage, lingxi: lingxiPage, arrival: arrivalPage, ruinsoul: ruinsoulPage, wanli: wanliPage, contact: contactPage, privacy: privacyPage, privacyWanli: privacyWanliPage };
 
 async function main() {
   await rm(out, { recursive: true, force: true });
@@ -1239,10 +1324,6 @@ async function main() {
     await write(fileFor(pagePath(lang, 'news')), newsArchivePage(lang, days));
     for (const d of days) await write(fileFor(pagePath(lang, `news/${d.date}`)), newsDayPage(lang, d, days));
     if (!LINGXI_HOME_LIVE) await write(fileFor(pagePath(lang, LINGXI_PREVIEW_SLUG)), lingxiHomePage(lang));
-    // The design that is not on "/" stays as a noindex preview (rollback / comparison).
-    if (LINGXI_HOME_LIVE) for (const design of Object.keys(HOME_DESIGNS)) {
-      if (design !== HOME_DESIGN) await write(fileFor(pagePath(lang, HOME_DESIGNS[design].preview)), lingxiHomePage(lang, design));
-    }
   }
   for (const [from, to] of Object.entries(REDIRECTS)) await write(fileFor(from), redirectPage(from, to));
   await write('favicon.svg', faviconSvg);

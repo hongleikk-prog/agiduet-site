@@ -31,14 +31,14 @@ npm run preview   # serves dist/ at http://localhost:4321
 | `src/config.mjs` | **All external links** (tool, Xiaohongshu, web game play link) and the contact email. The Ruinsoul page links only to the self-hosted web build at `/play/ruinsoul/` — no store or download links. |
 | `src/content.mjs` | All page copy, Chinese and English. |
 | `src/art.mjs` | Logo, favicon and two small line icons (inline SVG). No illustrations. |
-| `public/assets/site.css` | Styles (one dark theme, shared with 灵犀). |
+| `public/assets/site.css` | Styles for every page except the homepage: the same black and white as the homepage and 灵犀 1.3, day by default and night when `synxi-theme.js` sets `data-theme="dark"`. The homepage has its own `synxi-home.css`; keep the colour tokens of the two in step. |
 | `public/` | Copied as-is into `dist/` (`CNAME`, `.nojekyll`, `_headers`, icons, OG images, manifest). GitHub Pages ignores `_headers` (only Cloudflare Pages / Netlify read it), so its security and cache headers are not sent today; the CSP and referrer policy are set per page with `<meta>` instead. |
 | `scripts/build.mjs` | Page templates, sitemap.xml, robots.txt, 404 page, and the `CNAME` / `.nojekyll` files. |
 | `scripts/make-assets.mjs` | Dev-only: regenerates OG images (`public/og/*.png`) and PNG/ICO icons with local headless Chrome (`CHROME=/path/to/chrome node scripts/make-assets.mjs`). Not part of the build. |
 
 ## URLs
 
-- `/` — the Chinese homepage (since 2026-12-04: hero, four product cards, today's news, trust strip); `/en/` is the English one. There is no automatic language redirect; `/zh/` is a redirect page to `/`. The switcher stores the chosen language in `localStorage` (`agiduet-lang`), which nothing reads yet.
+- `/` — the Chinese homepage (since 2026-12-20: the 灵犀 Synxi homepage, from `src/home/synxi-zh.html`); `/en/` is the English one. There is no automatic language redirect; `/zh/` is a redirect page to `/`. The switcher stores the chosen language in `localStorage` (`agiduet-lang`), which nothing reads yet.
 - Chinese pages at the root, English under `/en/`: news home, `news/`, `lab/` (+ `lab/lingxi/`, `lab/arrival/`, `lab/ruinsoul/`, `lab/wanli/`), `contact/`. `/about/` and `/en/about/` (removed 2026-12) are redirect pages to `/` and `/en/`.
 - Every page has a title, meta description, canonical, Open Graph tags, `hreflang` alternates (+ `x-default` → zh), and an entry in `sitemap.xml`.
 
@@ -50,7 +50,7 @@ Roles, the daily and weekly checklist, and what to do when something breaks: [`d
 
 - Cookie-free visit stats via GoatCounter (no consent banner). `count.js` is vendored at `public/assets/count.js` (copied from https://gc.zgo.at/count.js on 2026-12-01; upstream Last-Modified 2026-07-28, sha256 `792b7abd26c1fb6ae62906833e09a301251e2641816e69e4f95aba518f3fe3f0`) and loaded from `'self'`. The page CSP adds `https://agiduet.goatcounter.com` only to `img-src` and `connect-src` (sendBeacon, with an image fallback). `/play/wanli/` and `/play/ruinsoul/` keep their own CSP and do not load the script. Redirect stubs such as `/about/` also omit it.
 - No cookies, web fonts or other third-party scripts.
-- This is the brand site and says clearly that it is not an official government or visa site. Never add phone numbers, addresses or ID info.
+- This is the brand site and says clearly that it is not an official government or visa site. Never add phone numbers, addresses or ID info. No human-handled services are offered (owner's decision, 2026-12-22): no filing or checking of arrival cards for people and no visa paperwork. Arrival cards are filled in by the visitor, on their own device, with `/tool/arrival/`.
 - Product links live in `src/config.mjs`.
 - The arrival card helper is self-hosted at `/tool/arrival/` (`public/tool/arrival/`, page shell from `arrivalToolPage()` in `scripts/build.mjs`). It is plain ES modules, no build step:
   - `mrz.js` (passport MRZ parsing, ICAO 9303 check digits and corrections), `countries.js` (the five official forms: field order, labels, submission window; update `CHECKED` when re-verified), `model.js` (checks, submission window, calendar reminder), `parse.js` (ticket/hotel screenshots): pure, tested by `scripts/arrival.test.mjs`.
@@ -60,10 +60,9 @@ Roles, the daily and weekly checklist, and what to do when something breaks: [`d
 
 Binary icons, OG images and product screenshots (`assets/bin/shots/*.webp.b64` → `public/assets/shots/`) live as base64 text in `assets/bin/` and are decoded into `public/` automatically at the start of `npm run build`. The GitHub Pages build does not need Chrome. To redraw them, run `CHROME=/path/to/chrome node scripts/make-assets.mjs`, then refresh the `.b64` files in `assets/bin/`.
 
-## Design rules (2026-11 redesign)
+## Design rules
 
-- Off-white paper (`#FAF9F6`), ink text, one cinnabar accent (`#A8322A`) for links, the primary button and the current nav item.
-- Same look as 灵犀 (agents.agiduet.com): dark night-blue ground with a faint grid, warm (people) and cool (AI) light, cards with thin borders, "aurora hairline" buttons (dark fill, 1px warm→cool gradient border). Mostly single column (720px text, 1040px for product rows).
+- Since 2026-12-22 every page follows 灵犀 1.3: white by day, near-black (`#0A0B0D`) by night, one solid button for the main action and hairline buttons for the rest. No colour accents. Links are told apart by their underline. Visitors can pick auto / day / night in the menu (`synxi-theme.js`, shared with the homepage). Mostly single column (720px text, 1040px for product rows).
 - Real product screenshots only (fake sample data if a passport or name is visible). Products without screenshots get text only.
 - Copy states facts. Unconfirmed numbers or dates are left out — the home page `changelog` in `src/content.mjs` stays empty (and hidden) until real entries are confirmed.
 
