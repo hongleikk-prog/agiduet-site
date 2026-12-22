@@ -31,14 +31,14 @@ npm run preview   # serves dist/ at http://localhost:4321
 | `src/config.mjs` | **All external links** (tool, Xiaohongshu, web game play link) and the contact email. The Ruinsoul page links only to the self-hosted web build at `/play/ruinsoul/` — no store or download links. |
 | `src/content.mjs` | All page copy, Chinese and English. |
 | `src/art.mjs` | Logo, favicon and two small line icons (inline SVG). No illustrations. |
-| `public/assets/site.css` | Styles (one dark theme, shared with 灵犀). |
+| `public/assets/site.css` | Styles for every page except the homepage: the same black and white as the homepage and 灵犀 1.3, day by default and night when `synxi-theme.js` sets `data-theme="dark"`. The homepage has its own `synxi-home.css`; keep the colour tokens of the two in step. |
 | `public/` | Copied as-is into `dist/` (`CNAME`, `.nojekyll`, `_headers`, icons, OG images, manifest). GitHub Pages ignores `_headers` (only Cloudflare Pages / Netlify read it), so its security and cache headers are not sent today; the CSP and referrer policy are set per page with `<meta>` instead. |
 | `scripts/build.mjs` | Page templates, sitemap.xml, robots.txt, 404 page, and the `CNAME` / `.nojekyll` files. |
 | `scripts/make-assets.mjs` | Dev-only: regenerates OG images (`public/og/*.png`) and PNG/ICO icons with local headless Chrome (`CHROME=/path/to/chrome node scripts/make-assets.mjs`). Not part of the build. |
 
 ## URLs
 
-- `/` — the Chinese homepage (since 2026-12-04: hero, four product cards, today's news, trust strip); `/en/` is the English one. There is no automatic language redirect; `/zh/` is a redirect page to `/`. The switcher stores the chosen language in `localStorage` (`agiduet-lang`), which nothing reads yet.
+- `/` — the Chinese homepage (since 2026-12-20: the 灵犀 Synxi homepage, from `src/home/synxi-zh.html`); `/en/` is the English one. There is no automatic language redirect; `/zh/` is a redirect page to `/`. The switcher stores the chosen language in `localStorage` (`agiduet-lang`), which nothing reads yet.
 - Chinese pages at the root, English under `/en/`: news home, `news/`, `lab/` (+ `lab/lingxi/`, `lab/arrival/`, `lab/ruinsoul/`, `lab/wanli/`), `contact/`. `/about/` and `/en/about/` (removed 2026-12) are redirect pages to `/` and `/en/`.
 - Every page has a title, meta description, canonical, Open Graph tags, `hreflang` alternates (+ `x-default` → zh), and an entry in `sitemap.xml`.
 
@@ -60,10 +60,9 @@ Roles, the daily and weekly checklist, and what to do when something breaks: [`d
 
 Binary icons, OG images and product screenshots (`assets/bin/shots/*.webp.b64` → `public/assets/shots/`) live as base64 text in `assets/bin/` and are decoded into `public/` automatically at the start of `npm run build`. The GitHub Pages build does not need Chrome. To redraw them, run `CHROME=/path/to/chrome node scripts/make-assets.mjs`, then refresh the `.b64` files in `assets/bin/`.
 
-## Design rules (2026-11 redesign)
+## Design rules
 
-- Off-white paper (`#FAF9F6`), ink text, one cinnabar accent (`#A8322A`) for links, the primary button and the current nav item.
-- Same look as 灵犀 (agents.agiduet.com): dark night-blue ground with a faint grid, warm (people) and cool (AI) light, cards with thin borders, "aurora hairline" buttons (dark fill, 1px warm→cool gradient border). Mostly single column (720px text, 1040px for product rows).
+- Since 2026-12-22 every page follows 灵犀 1.3: white by day, near-black (`#0A0B0D`) by night, one solid button for the main action and hairline buttons for the rest. No colour accents. Links are told apart by their underline. Visitors can pick auto / day / night in the menu (`synxi-theme.js`, shared with the homepage). Mostly single column (720px text, 1040px for product rows).
 - Real product screenshots only (fake sample data if a passport or name is visible). Products without screenshots get text only.
 - Copy states facts. Unconfirmed numbers or dates are left out — the home page `changelog` in `src/content.mjs` stays empty (and hidden) until real entries are confirmed.
 

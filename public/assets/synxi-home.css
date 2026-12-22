@@ -759,10 +759,10 @@ a {
   line-height: 1.55;
 }
 
-/* 3 In-App Themes Section */
+/* In-App Themes Section: black & white (default) + three styles */
 .lx-themes-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 22px;
 }
 .lx-theme-card {
@@ -772,6 +772,11 @@ a {
   flex-direction: column;
   justify-content: space-between;
   gap: 18px;
+}
+.lx-theme-daynight {
+  background: #0A0B0D;
+  color: #E6E8EB;
+  border: 1px solid #23262D;
 }
 .lx-theme-ink {
   background: var(--lx-theme-ink-bg);
@@ -974,6 +979,12 @@ a {
     grid-template-columns: repeat(2, 1fr);
     gap: 28px 18px;
   }
+  .lx-themes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
   .lx-themes-grid {
     grid-template-columns: 1fr;
   }
@@ -1277,6 +1288,7 @@ a {
   object-position: top;
   border-radius: 14px;
 }
+.lx-theme-daynight .lx-theme-shot { border: 1px solid #2A2D34; }
 .lx-theme-ink .lx-theme-shot { border: 1px solid var(--lx-theme-ink-border); }
 .lx-theme-glow .lx-theme-shot { border: 1px solid #343454; }
 .lx-theme-blocks .lx-theme-shot { border: 2px solid var(--lx-theme-blk-ink); }
@@ -1388,6 +1400,9 @@ a {
 }
 :root[data-theme="dark"] .sx-btn-ghost { background: transparent; border-color: #3A3E47; }
 .sx-hero .lx-hero-note { max-width: 460px; }
+.lx-hero-note a, .lx-faq-a a { color: var(--lx-ink); text-underline-offset: 3px; }
+.sx-cta-row { justify-content: center; margin-bottom: 0; }
+.sx-cta-row .sx-btn-ghost { background: var(--lx-bg); }
 
 @media (max-width: 1100px) {
   .sx-hero-grid { grid-template-columns: minmax(0, 440px) 1fr 260px; }

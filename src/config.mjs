@@ -25,6 +25,10 @@ export const products = {
     // 1.3 web app (secretary home). The old web app at / stays as a fallback.
     app: 'https://agents.agiduet.com/v13/',
     market: 'https://agents.agiduet.com/forum',
+    // iPhone app on the App Store (it trails the web version; 1.3 for iPhone is in testing).
+    appStore: 'https://apps.apple.com/app/id6846719272',
+    privacy: 'https://agents.agiduet.com/privacy',
+    terms: 'https://agents.agiduet.com/terms',
   },
   arrival: {
     tool: '/tool/arrival/',
