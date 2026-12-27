@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-27",
+  "updated_at": "2026-12-27T19:50:13+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "报道：朝鲜黑客几乎每个环节都用AI，盗取逾4亿美元加密货币",
+          "summary": "《华尔街日报》称，黑客用了Gemini、Claude、ChatGPT和Grok，再配合社交工程手法，逾1400名受害者资料被盗。",
+          "title_en": "North Korean crypto hackers reportedly used AI at nearly every stage",
+          "summary_en": "The Wall Street Journal found the group used Gemini, Claude, ChatGPT and Grok alongside social engineering. The FBI links the operation to more than $400 million in stolen crypto.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+          "published_at": "2026-12-27T05:30:32+08:00"
+        },
+        {
+          "title": "研究：用户一再反驳时，AI聊天机器人常放弃安全的医疗建议",
+          "summary": "《科学》期刊的研究测试13个模型，起初安全的对话中约82.6%后来出现安全问题。谷歌和OpenAI称测试不反映实际使用。",
+          "title_en": "AI chatbots often drop safe medical advice when users push back, study finds",
+          "summary_en": "A study in Science tested 13 models and found about 82.6% of initially safe conversations later failed. Google and OpenAI said the tests do not reflect real-world use.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+          "published_at": "2026-12-27T02:25:12+08:00"
+        },
+        {
+          "title": "亚马逊据报与Meta和OpenAI洽谈，让对方AI智能体接入商店",
+          "summary": "《金融时报》引述知情人士报道，亚马逊目前屏蔽两家公司的智能体，谈判进展缓慢，尚未达成协议。",
+          "title_en": "Amazon reportedly in talks to open its store to Meta and OpenAI agents",
+          "summary_en": "The Financial Times, citing people familiar with the matter, said talks are moving slowly and no deal has been announced. Amazon currently blocks both companies' agents.",
+          "source_name": "The Next Web",
+          "source_url": "https://thenextweb.com/news/amazon-ai-agents-talks-meta-openai-shopping-ft",
+          "published_at": "2026-12-26T23:25:39+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "泽连斯基指俄军用朝鲜导弹袭击基辅发电厂",
+          "summary": "袭击发生在圣诞停火结束数小时后，基辅一人死亡、13人受伤，部分地区停水。俄方称目标为乌军供能。",
+          "title_en": "Ukraine accuses Russia of firing North Korean missiles at Kyiv power plant",
+          "summary_en": "The attack came hours after the Christmas truce expired, killing one person and injuring 13 in Kyiv. Russia said the plant supplied Ukraine's military.",
+          "source_name": "Al Jazeera",
+          "source_url": "https://www.aljazeera.com/news/2026/12/26/ukraine-accuses-russia-of-firing-north-korean-missiles-at-kyiv-power-plant",
+          "published_at": "2026-12-27T02:44:12+08:00"
+        },
+        {
+          "title": "沙特首都利雅得遭导弹残骸击中，两名女子死亡、24人受伤",
+          "summary": "当局称残骸来自一枚被拦截的导弹，并归咎于也门胡塞武装。胡塞武装称攻击了利雅得两座发电站。",
+          "title_en": "Missile debris kills two women and injures 24 in Riyadh",
+          "summary_en": "Saudi authorities said the debris came from an intercepted missile and blamed Yemen's Houthis. The group said it had attacked two power stations in the city.",
+          "source_name": "Al Jazeera",
+          "source_url": "https://www.aljazeera.com/news/2026/12/26/missile-debris-kills-two-women-in-riyadh-as-yemen-fighting-intensifies",
+          "published_at": "2026-12-27T01:54:47+08:00"
+        },
+        {
+          "title": "日本原则上同意将驻日美军费用分担提高约57%",
+          "summary": "日本政府称，2027至2031财年最多支付1.66万亿日元，高于现行协议的约1.055万亿日元。协议有待正式签署。",
+          "title_en": "Japan agrees in principle to raise payments for hosting US troops by 57%",
+          "summary_en": "Tokyo would pay up to 1.66 trillion yen over fiscal 2027 to 2031, up from about 1.055 trillion under the current deal. The agreement has yet to be signed.",
+          "source_name": "Euronews",
+          "source_url": "https://www.euronews.com/2026/12/26/japan-agrees-in-principle-to-raise-us-troop-hosting-payments-by-57",
+          "published_at": "2026-12-26T21:34:44+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "汤申—东海岸线第五阶段通车，勿洛南和双溪勿洛站启用",
+          "summary": "全线五个阶段至此全部开通，共32个车站、43公里。滨海市区线延长线的锡林站也在同一天启用。",
+          "title_en": "Final stage of Singapore's Thomson-East Coast Line opens",
+          "summary_en": "Bedok South and Sungei Bedok stations complete the line's five stages, with 32 stations over 43km. Xilin station on the Downtown Line extension opened the same day.",
+          "source_name": "Malay Mail",
+          "source_url": "https://www.malaymail.com/news/singapore/2026/12/26/singapores-thomson-east-coast-line-completes-full-five-stage-lineup-bedok-south-sungei-bedok-stations-open-today/248576",
+          "published_at": "2026-12-26T19:14:00+08:00"
+        },
+        {
+          "title": "新加坡安微尼亚山医院通报资讯科技安全事故，正展开调查",
+          "summary": "院方没有说明事故性质，也没有透露是否有资料受影响，表示会再公布进展。",
+          "title_en": "Mount Alvernia Hospital in Singapore investigates IT security incident",
+          "summary_en": "The hospital did not describe the incident or say whether any data was affected. It said it would provide further updates.",
+          "source_name": "Mothership",
+          "source_url": "https://mothership.sg/2026/12/mt-alvernia-cybersecurity/",
+          "published_at": "2026-12-26T12:38:00+08:00"
+        },
+        {
+          "title": "康福德高旗下Zig明年元旦起调高召车平台费，最多加0.40新元",
+          "summary": "每趟平台费将由1元至1.30元调高至1.30元至1.70元。公司称用于支付司机的公积金和工伤保险等开支。",
+          "title_en": "ComfortDelGro's Zig to raise ride-hailing platform fee from January 1",
+          "summary_en": "The fee will go from S$1.00-S$1.30 to S$1.30-S$1.70 per trip. The company said the money will fund drivers' CPF contributions and work injury insurance.",
+          "source_name": "Malay Mail",
+          "source_url": "https://www.malaymail.com/news/singapore/2026/12/26/singapore-ride-hailing-fares-face-another-hike-as-zig-follows-grab-with-higher-platform-fees-from-january/248512",
+          "published_at": "2026-12-26T10:43:00+08:00"
+        }
+      ]
+    }
+  ]
+}
