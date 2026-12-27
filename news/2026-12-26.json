@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-26",
+  "updated_at": "2026-12-27T19:50:13+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "伊朗革命卫队威胁：若美国再动武，将打击中东的美国AI设施",
+          "summary": "发言人称会把相关资产化为灰烬，但未点名目标。今年3月，亚马逊在阿联酋的两座数据中心曾遭伊朗无人机袭击。",
+          "title_en": "Iran threatens US-linked AI infrastructure in Middle East if war resumes",
+          "summary_en": "A Revolutionary Guard spokesman said such assets would be turned to ashes, without naming targets. Iranian drones hit two Amazon data centres in the UAE in March.",
+          "source_name": "Al Jazeera",
+          "source_url": "https://www.aljazeera.com/news/2026/12/25/iran-threatens-us-ai-infrastructure-if-war-resumes-what-is-at-stake",
+          "published_at": "2026-12-26T06:13:39+08:00"
+        },
+        {
+          "title": "软银据报暂停旗下数据中心开发商SB Energy上市计划",
+          "summary": "彭博社引述知情人士报道，公司原希望集资50亿至70亿美元。它正为OpenAI在俄亥俄州兴建5000亿美元园区。",
+          "title_en": "SoftBank reportedly pauses IPO of data centre builder SB Energy",
+          "summary_en": "Bloomberg, citing unnamed people, said the listing had aimed to raise $5bn to $7bn. SB Energy is building a $500bn campus in Ohio for OpenAI. SoftBank declined to comment.",
+          "source_name": "The Next Web",
+          "source_url": "https://thenextweb.com/news/sb-energy-ipo-pause-softbank-ohio-data-centre",
+          "published_at": "2026-12-25T20:12:29+08:00"
+        },
+        {
+          "title": "特朗普称将签署法案，收紧对华先进AI芯片出口",
+          "summary": "国会已通过这项法案，要求最先进的芯片加装追踪机制，并提高违规罚款。中国外交部表示将采取坚决反制措施。",
+          "title_en": "Trump says he will sign bill tightening AI chip exports to China",
+          "summary_en": "The bill passed by Congress requires tracking for the most advanced chips and raises penalties. China's foreign ministry said it would take resolute countermeasures.",
+          "source_name": "Al Jazeera",
+          "source_url": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know",
+          "published_at": "2026-12-25T16:54:51+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "俄乌互指违反圣诞停火，前线仍有平民伤亡",
+          "summary": "乌方称平安夜俄军袭击在顿涅茨克造成两人死亡，俄方则称乌军一天内违规3210次。美联社无法独立核实俄方数字。",
+          "title_en": "Russia and Ukraine accuse each other of breaking Christmas ceasefire",
+          "summary_en": "Ukraine said Russian attacks killed two people in Donetsk on Christmas Eve. Russia claimed 3,210 violations in 24 hours, a figure the AP could not verify.",
+          "source_name": "PBS News",
+          "source_url": "https://www.pbs.org/newshour/world/russian-attack-kills-2-as-moscow-and-kyiv-trade-accusations-of-violating-christmas-ceasefire",
+          "published_at": "2026-12-26T02:53:46+08:00"
+        },
+        {
+          "title": "芬兰称本周击落的物体极可能是俄罗斯巡航导弹",
+          "summary": "总统斯图布称导弹带有弹头，但目前没有迹象显示俄方蓄意针对芬兰。芬兰已召见俄罗斯大使。",
+          "title_en": "Finland says object it shot down was likely an armed Russian cruise missile",
+          "summary_en": "President Alexander Stubb said nothing so far suggests Russia deliberately targeted Finland. The foreign ministry summoned Russia's ambassador to explain.",
+          "source_name": "Al Jazeera",
+          "source_url": "https://www.aljazeera.com/news/2026/12/25/finland-says-it-likely-shot-down-an-armed-russian-cruise-missile",
+          "published_at": "2026-12-25T23:10:00+08:00"
+        },
+        {
+          "title": "孟加拉国前总理哈西娜计划28日经陆路回国",
+          "summary": "她所属的人民联盟公布了行程。哈西娜去年被缺席判处死刑，孟加拉国政府称她若回国将被处决。",
+          "title_en": "Bangladesh's ousted leader Hasina plans to return home on December 28",
+          "summary_en": "Her Awami League party said she will cross by land from India. She was sentenced to death in absentia, and Dhaka has said she would be hanged if she returns.",
+          "source_name": "Dawn",
+          "source_url": "https://www.dawn.com/news/2053731/ousted-bangladeshi-pm-hasina-plans-to-return-on-december-28-despite-risks",
+          "published_at": "2026-12-25T22:08:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡明年1月至3月拥车证投标日期推迟一周",
+          "summary": "陆路交通管理局说，调整是为了配合系统改动，4月起的日程不变。首轮投标将紧接在新加坡车展之后。",
+          "title_en": "Singapore pushes back COE bidding dates by a week for January to March 2027",
+          "summary_en": "The Land Transport Authority said the move supports system changes. Dates from April are unchanged. The year's first exercise will come right after the Singapore Motor Show.",
+          "source_name": "Malay Mail",
+          "source_url": "https://www.malaymail.com/news/singapore/2026/12/25/singapore-revises-coe-bidding-dates-from-january-to-march-2027-to-support-upcoming-system-changes/248475",
+          "published_at": "2026-12-25T17:17:00+08:00"
+        },
+        {
+          "title": "至少195段AI生成的TikTok视频散播有关新加坡的不实信息",
+          "summary": "《联合早报》发现，30个账号的视频共获203万次观看，宣称新加坡经济衰退等。相关账号均已被移除。",
+          "title_en": "At least 195 AI-made TikTok videos spread false claims about Singapore",
+          "summary_en": "Lianhe Zaobao found the clips from 30 accounts drew 2.03 million views with claims such as a declining economy. All the accounts have since been removed.",
+          "source_name": "Mothership",
+          "source_url": "https://mothership.sg/2026/12/195-ai-generated-tiktok-videos-misinformation-singapore/",
+          "published_at": "2026-12-25T13:15:00+08:00"
+        },
+        {
+          "title": "德曼花园组屋圣诞节凌晨起火，三人送院、约120人疏散",
+          "summary": "火患发生在第44座六楼一个单位的卧室，初步调查显示起火原因与电有关，调查仍在进行。",
+          "title_en": "Christmas Day fire at Teban Gardens flat sends three to hospital",
+          "summary_en": "About 120 residents were evacuated after the blaze began in a sixth-floor bedroom at Block 44. Early findings point to an electrical cause and investigations continue.",
+          "source_name": "Malay Mail",
+          "source_url": "https://www.malaymail.com/news/singapore/2026/12/25/christmas-day-fire-in-singapore-sends-three-to-hospital-forces-120-to-evacuate/248435",
+          "published_at": "2026-12-25T12:28:00+08:00"
+        }
+      ]
+    }
+  ]
+}
