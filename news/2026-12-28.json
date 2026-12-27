@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-28",
+  "updated_at": "2026-12-28T07:40:00+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "谷歌为Gemini加设防护，禁止用其削弱主流密码体系",
+          "summary": "谷歌称已更新生成式AI政策，并从Carbon和Neon起调整最新Gemini模型，阻止其被用于破解或削弱广泛使用的加密方案。",
+          "title_en": "Google adds guardrails to stop Gemini from being used to weaken cryptography",
+          "summary_en": "Google updated its generative AI policy and is changing its newest Gemini models, starting with Carbon and Neon, to block requests aimed at breaking or weakening widely used encryption.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+          "published_at": "2026-12-27T11:32:00-08:00"
+        },
+        {
+          "title": "报道：麦肯锡财务长亲自致电AI用量最大的员工",
+          "summary": "据报麦肯锡今年1至9月AI令牌用量增约30倍、账单增约6倍；公司不设上限，但用仪表盘和电话提醒员工别“无脑”花费。",
+          "title_en": "McKinsey's finance chief is reportedly calling the firm's heaviest AI users",
+          "summary_en": "McKinsey's token use reportedly rose about 30-fold from January to September while its bill grew about sixfold; it sets no cap but uses dashboards and calls to curb wasteful spending.",
+          "source_name": "The Next Web",
+          "source_url": "https://thenextweb.com/news/mckinsey-ai-spending-cfo-calls-top-users-ft",
+          "published_at": "2026-12-27T17:28:00+00:00"
+        },
+        {
+          "title": "一纸上诉叫停爱尔兰15亿欧元数据中心，欧洲多地反对声起",
+          "summary": "爱尔兰规划机构因开发商未证明电网能承载，推翻梅奥郡数据中心许可；意、德、法、芬今年也有项目被叫停或放缓。",
+          "title_en": "A single appeal halts a EUR 1.5bn Irish data centre as European pushback grows",
+          "summary_en": "Ireland's planning body overturned approval for a County Mayo data centre after the developer failed to show grid capacity; projects in Italy, Germany, France and Finland also stalled in 2026.",
+          "source_name": "The Next Web",
+          "source_url": "https://thenextweb.com/news/data-centre-appeal-europe-opposition-killala-mayo",
+          "published_at": "2026-12-27T16:07:00+00:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "塞尔维亚总统选举：学生运动支持的候选人初步结果大胜",
+          "summary": "初步结果显示化学教授萨伊契奇得票逾80%，将接替武契奇；但据民调机构统计，投票率仅约33%。",
+          "title_en": "Student-backed candidate wins Serbia's presidential vote, early results show",
+          "summary_en": "Preliminary results show chemistry professor Radomir Saicic took more than 80% of the vote to replace Aleksandar Vucic, though turnout was only about 33%, according to pollster CRTA.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro",
+          "published_at": "2026-12-27T19:04:00+00:00"
+        },
+        {
+          "title": "刚果（金）埃博拉确诊病例突破1.4万，逾半数死亡",
+          "summary": "卫生部称自5月疫情宣布以来确诊14001例、死亡7066例，为该国史上扩散最快的一次，伊图里省仍是重灾区。",
+          "title_en": "DR Congo's Ebola cases pass 14,000, with more than half fatal",
+          "summary_en": "The health ministry reported 14,001 confirmed cases and 7,066 deaths since the outbreak was declared in May, the country's fastest-growing on record, with Ituri province worst hit.",
+          "source_name": "半岛电视台",
+          "source_url": "https://www.aljazeera.com/news/2026/12/27/ebola-cases-soar-to-14000-in-dr-congo",
+          "published_at": "2026-12-27T17:59:00+00:00"
+        },
+        {
+          "title": "加勒比共同体提议居中调停美古紧张局势",
+          "summary": "在外界担心美国可能对古巴动武之际，加共体多数领导人发表声明警告军事行动后果，表示愿充当双方对话的中间人。",
+          "title_en": "CARICOM offers to mediate between Cuba and the US as tensions rise",
+          "summary_en": "Amid fears of possible US military action against Cuba, most CARICOM leaders warned of the regional fallout and offered to act as an intermediary for a diplomatic process.",
+          "source_name": "半岛电视台",
+          "source_url": "https://www.aljazeera.com/news/2026/12/27/caricom-offers-to-mediate-between-cuba-and-the-us-amid-rising-tensions",
+          "published_at": "2026-12-27T19:20:00+00:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡马来亚银行遭网络入侵，约22.7万新元被盗转",
+          "summary": "银行称约1160名客户受影响，其中138人出现未授权转账；网银自12月25日起受限，受影响客户将获赔付。",
+          "title_en": "Maybank Singapore hit by cyber breach with S$227,000 in unauthorised transfers",
+          "summary_en": "About 1,160 customers were affected and 138 saw unauthorised transfers; Maybank2u SG web banking has been restricted since Dec 25 and the bank says affected customers will be reimbursed.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/maybank-cyber-breach-227000-unauthorised-fund-transfers-6738401",
+          "published_at": "2026-12-27T23:17:00+08:00"
+        },
+        {
+          "title": "警方与网安局：近期数据泄露涉境外黑客使用AI攻击框架",
+          "summary": "联合通告指攻击者利用ARTEX等AI驱动的进攻型框架自动扫描、利用漏洞和窃取数据，警方已查明部分涉案者身份。",
+          "title_en": "Singapore police and CSA say recent data breaches used AI attack frameworks",
+          "summary_en": "A joint advisory said overseas actors used AI-enabled offensive frameworks such as ARTEX to automate scanning, exploitation and data theft, and police have identified some linked individuals.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/data-breaches-singapore-involved-ai-enabled-tools-including-aofs-spf-csa-6738081",
+          "published_at": "2026-12-27T12:48:00+08:00"
+        },
+        {
+          "title": "2027年近1.9万个组屋单位届满最低居住年限",
+          "summary": "分析师称明年届满单位达18939个，比今年增约四成，分布在11个市镇，义顺最多；供应增加或使转售价格降温。",
+          "title_en": "Nearly 19,000 HDB flats will reach their minimum occupation period in 2027",
+          "summary_en": "Analysts say 18,939 flats across 11 towns will hit MOP next year, about 40% more than in 2026, led by Yishun; the extra supply could temper resale prices.",
+          "source_name": "海峡时报",
+          "source_url": "https://www.straitstimes.com/singapore/housing/nearly-19000-hdb-flats-to-hit-mop-in-2027-many-in-yishun-tampines-punggol",
+          "published_at": "2026-12-28T05:00:00+08:00"
+        }
+      ]
+    }
+  ]
+}
