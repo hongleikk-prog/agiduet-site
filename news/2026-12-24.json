@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-24",
+  "updated_at": "2026-12-27T19:50:13+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "OpenAI首席执行官奥特曼呼吁美国设立新联邦机构监管最强AI",
+          "summary": "奥特曼提议由新机构专管可能造成灾难性危害的顶尖AI系统，设定统一能力上限，要突破上限须先证明安全。",
+          "title_en": "Altman calls for new US federal agency to oversee the most powerful AI",
+          "summary_en": "OpenAI CEO Sam Altman wants an agency focused on systems capable of catastrophic harm. They would face common capability limits and have to prove they are safe before going beyond them.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+          "published_at": "2026-12-24T06:19:38+08:00"
+        },
+        {
+          "title": "Cloudflare称12月以来网络攻击求助电话激增3000%",
+          "summary": "Cloudflare表示，黑客越来越多使用自主AI工具发动攻击，防护较弱的测试和开发网站常成目标。公司未公布具体来电数量。",
+          "title_en": "Cloudflare says cyberattack response calls are up 3,000% since December 1",
+          "summary_en": "Cloudflare says hackers increasingly use autonomous AI tools, often against less protected test and development sites. It did not give the number of calls behind the figure.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+          "published_at": "2026-12-24T00:43:29+08:00"
+        },
+        {
+          "title": "METR测试Anthropic内部监控：861次模拟攻击无一被人工审核标记",
+          "summary": "独立评估机构METR模拟AI失控部署，自动过滤器拦下15%，人工审核没有标记任何一次。Anthropic承认监督仍不到位。",
+          "title_en": "Anthropic reviewers flagged none of 861 staged rogue AI attacks, METR finds",
+          "summary_en": "Evaluator METR tested Anthropic's internal monitoring with simulated rogue deployments. Filters blocked 15% but human reviewers flagged none. Anthropic said its oversight is not yet where it needs to be.",
+          "source_name": "The Next Web",
+          "source_url": "https://thenextweb.com/news/metr-anthropic-report-861-staged-rogue-ai-attacks",
+          "published_at": "2026-12-23T19:17:23+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "中美同意将贸易休战再延长六个月至明年7月10日",
+          "summary": "美国财长贝森特和贸易代表格里尔宣布延长原定1月10日到期的协议，称可避免对经济造成不必要的干扰。",
+          "title_en": "US and China extend trade truce by six months to July 10",
+          "summary_en": "US Treasury Secretary Scott Bessent and Trade Representative Jamieson Greer announced the extension of a deal due to expire on January 10, saying it avoids unnecessary disruption to the economy.",
+          "source_name": "Yahoo Finance",
+          "source_url": "https://finance.yahoo.com/economy/policy/articles/us-china-extend-trade-truce-215853985.html",
+          "published_at": "2026-12-24T05:58:00+08:00"
+        },
+        {
+          "title": "圣诞停火生效前数小时，俄军空袭乌克兰多地致至少20人死亡",
+          "summary": "乌方称俄军发射36枚弹道导弹和逾240架无人机，基辅数十万人断电。美国斡旋的48小时停火随后生效。",
+          "title_en": "Russian strikes kill at least 20 across Ukraine hours before Christmas truce",
+          "summary_en": "Ukraine said Russia fired 36 ballistic missiles and more than 240 drones, cutting power to hundreds of thousands in Kyiv. A US-brokered 48-hour truce then took effect.",
+          "source_name": "Al Jazeera",
+          "source_url": "https://www.aljazeera.com/news/2026/12/23/russian-strikes-kill-at-least-7-in-kyiv-hours-before-christmas-ceasefire",
+          "published_at": "2026-12-24T04:42:49+08:00"
+        },
+        {
+          "title": "阿富汗称袭击巴基斯坦境内设施，报复巴方空袭帕克蒂卡省",
+          "summary": "塔利班称巴方空袭造成至少12人死亡，联合国特派团称至少8名平民遇难；巴基斯坦则称打死19名武装人员。",
+          "title_en": "Afghanistan says it struck site in Pakistan after deadly air raids in Paktika",
+          "summary_en": "The Taliban said Pakistani strikes killed at least 12 people, while the UN mission counted at least eight civilian deaths. Pakistan said it killed 19 fighters.",
+          "source_name": "Al Jazeera",
+          "source_url": "https://www.aljazeera.com/news/2026/12/23/afghan-taliban-says-12-killed-in-pakistani-air-strike",
+          "published_at": "2026-12-23T15:05:53+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡一巴士司机在快速公路危险驾驶，遭警方开枪制止后身亡",
+          "summary": "40岁司机周三晚驾巴士行经多条快速公路，至少45辆车受损、21人受伤。警方称没有证据显示与恐怖袭击有关。",
+          "title_en": "Bus driver shot by Singapore police dies after dangerous drive on expressways",
+          "summary_en": "The 40-year-old drove a bus along several expressways on Wednesday night, damaging at least 45 vehicles and leaving 21 people hurt. Police found no evidence of a terror attack.",
+          "source_name": "Mothership",
+          "source_url": "https://mothership.sg/2026/12/bus-driver-shot-dead-singapore/",
+          "published_at": "2026-12-24T02:58:00+08:00"
+        },
+        {
+          "title": "新加坡11月核心通胀率升至1.9%，高于市场预期",
+          "summary": "核心通胀率高于10月的1.5%，也超过路透社调查预测的1.7%。整体通胀率由1.9%升至2.3%。",
+          "title_en": "Singapore core inflation rises to 1.9% in November, above forecasts",
+          "summary_en": "Core inflation climbed from 1.5% in October and beat the 1.7% forecast in a Reuters poll. Headline inflation rose to 2.3% from 1.9%.",
+          "source_name": "Business Recorder",
+          "source_url": "https://www.brecorder.com/news/40454952/singapores-core-inflation-rate-rises-to-19-in-november-above-forecast",
+          "published_at": "2026-12-23T14:31:53+08:00"
+        },
+        {
+          "title": "新加坡调高全国网络威胁警戒级别，促企业立即检讨防御",
+          "summary": "近期多起数据外泄后，网络安全局致公开信，呼吁董事会和总裁马上检查防御，不要等到审计或出事才行动。",
+          "title_en": "Singapore raises national cyber threat alert level after string of breaches",
+          "summary_en": "The Cyber Security Agency urged boards and CEOs in an open letter to review their defences now, instead of waiting for an audit or an incident.",
+          "source_name": "Mothership",
+          "source_url": "https://mothership.sg/2026/12/cybersecurity-raise-level-heightened/",
+          "published_at": "2026-12-23T14:00:00+08:00"
+        }
+      ]
+    }
+  ]
+}
