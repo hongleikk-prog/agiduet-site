@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-25",
+  "updated_at": "2026-12-27T19:50:13+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "纽约州立法限制大型数据中心，2027年底前暂停新建",
+          "summary": "州长霍楚尔签署法案，新法将门槛由50兆瓦降至36兆瓦，相当于约2.2万户家庭的用电量。",
+          "title_en": "New York law blocks construction of large data centres until end of 2027",
+          "summary_en": "Governor Kathy Hochul signed the measure, which lowers the threshold from 50 megawatts in her earlier order to 36, roughly the power used by 22,000 homes.",
+          "source_name": "Gizmodo",
+          "source_url": "https://gizmodo.com/hochul-signs-one-of-nations-most-stringent-data-center-regulations-into-law-2000856660",
+          "published_at": "2026-12-25T06:20:40+08:00"
+        },
+        {
+          "title": "荷兰法院以隐私风险为由，禁止Meta智能眼镜在当地销售",
+          "summary": "阿姆斯特丹法院认为眼镜很可能被用来偷拍他人，并禁止Meta用荷兰居民影像训练AI。Meta表示将上诉。",
+          "title_en": "Dutch court bans sale of Meta smart glasses over privacy risks",
+          "summary_en": "An Amsterdam court found it plausible the glasses are used to record people unnoticed, and barred Meta from training AI on footage of Dutch residents. Meta says it will appeal.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/",
+          "published_at": "2026-12-24T21:45:26+08:00"
+        },
+        {
+          "title": "微软：黑客用AI智能体攻击25个金融目标，五天只花约30美元",
+          "summary": "微软从攻击者暴露的服务器上读到其与AI的对话，估算出这笔费用。报告没有说明是否有目标被攻破。",
+          "title_en": "AI-run attack on 25 financial targets cost about $30, Microsoft says",
+          "summary_en": "Microsoft worked out the bill for the nearly five-day campaign from servers the attackers left exposed. Its report does not say whether any target was breached.",
+          "source_name": "The Next Web",
+          "source_url": "https://thenextweb.com/news/microsoft-ai-agent-attack-30-dollars-hacker-chats",
+          "published_at": "2026-12-24T20:16:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "美国圣诞前夕遭风暴侵袭，逾25万户停电",
+          "summary": "风暴横扫美国后抵达东岸，纽约和费城单日雨量破纪录。周三以来全美近千个航班取消，至少1.3万个航班延误。",
+          "title_en": "Storm cuts power to more than 250,000 US customers before Christmas",
+          "summary_en": "The system reached the East Coast after crossing the country, setting daily rainfall records in New York and Philadelphia. Nearly 1,000 flights were cancelled and 13,000 delayed.",
+          "source_name": "Al Jazeera",
+          "source_url": "https://www.aljazeera.com/news/2026/12/24/raging-storm-leaves-more-than-250000-us-homes-powerless-before-christmas",
+          "published_at": "2026-12-25T04:24:59+08:00"
+        },
+        {
+          "title": "欧盟与以色列就重启关系达成路线图",
+          "summary": "双方将恢复高层政治对话并加强科研合作，以方承诺支持加沙人道援助。批评者认为以色列的做法未有实质改变。",
+          "title_en": "EU and Israel agree roadmap to reset ties under new government",
+          "summary_en": "The plan resumes high-level talks and deepens research links, while Israel pledges to support aid for Gaza. Critics say the shift in tone does not mean a change in policy.",
+          "source_name": "Al Jazeera",
+          "source_url": "https://www.aljazeera.com/news/2026/12/24/eu-israel-reset-roadmap-what-to-know",
+          "published_at": "2026-12-24T21:00:19+08:00"
+        },
+        {
+          "title": "巴基斯坦西北部葬礼遭自杀式炸弹袭击，至少27人死亡",
+          "summary": "袭击发生在开伯尔地区，另有数十人受伤。警方指巴基斯坦塔利班涉案，该组织否认并谴责袭击。",
+          "title_en": "Suicide bombing at funeral in northwestern Pakistan kills at least 27",
+          "summary_en": "Dozens more were wounded in the attack in Khyber district. Police blamed the Pakistan Taliban, which denied responsibility and condemned the bombing.",
+          "source_name": "Al Jazeera",
+          "source_url": "https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan",
+          "published_at": "2026-12-24T15:41:07+08:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡将起诉云计算公司Megaspeed，涉处理犯罪所得",
+          "summary": "法庭记录显示，公司将于28日面对两项控状。当局自2025年2月起调查其采购服务器时涉嫌虚假申报。",
+          "title_en": "Singapore to charge cloud firm Megaspeed over alleged criminal proceeds",
+          "summary_en": "Court records show the company faces two charges on December 28. Authorities have been investigating suspected false declarations over server purchases since February 2025.",
+          "source_name": "Malay Mail",
+          "source_url": "https://www.malaymail.com/news/singapore/2026/12/24/singapore-to-charge-cloud-firm-megaspeed-in-nvidia-chip-smuggling-probe/248386",
+          "published_at": "2026-12-24T19:42:00+08:00"
+        },
+        {
+          "title": "新加坡国立健保集团遭网络入侵，约110万人资料受影响",
+          "summary": "遭入侵者访问的资料包括姓名、联系方式和身份证号码，病历和财务记录未受影响。卫生部长王乙康为此致歉。",
+          "title_en": "NHG Health breach in Singapore affects data of about 1.1 million people",
+          "summary_en": "Names, contact details and NRIC numbers were exposed, but medical and financial records were not. Health Minister Ong Ye Kung apologised for the breach.",
+          "source_name": "AsiaOne",
+          "source_url": "https://www.asiaone.com/singapore/nhg-health-data-leak-ong-ye-kung-apologises",
+          "published_at": "2026-12-24T17:30:35+08:00"
+        },
+        {
+          "title": "新加坡交警全岛设路障查酒驾，12人被捕",
+          "summary": "其中11人涉嫌酒驾，另一人涉无照驾驶。明年3月1日起，呼气酒精法定上限将由35微克降至15微克。",
+          "title_en": "Twelve arrested in Singapore roadblocks ahead of stricter drink-driving limit",
+          "summary_en": "Eleven were held for drink driving and one for driving without a valid licence. The breath alcohol limit falls from 35 to 15 micrograms per 100ml on March 1, 2027.",
+          "source_name": "Malay Mail",
+          "source_url": "https://www.malaymail.com/news/singapore/2026/12/24/twelve-arrested-in-singapore-roadblocks-ahead-of-tougher-drink-driving-limits/248366",
+          "published_at": "2026-12-24T16:49:00+08:00"
+        }
+      ]
+    }
+  ]
+}
