@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-29",
+  "updated_at": "2026-12-29T07:30:48+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "特朗普称不签署收紧AI芯片出口的法案，但允许其成为法律",
+          "summary": "特朗普称《出口管制现代化法案》没有必要、会损害美中关系，不会签字，但会让这项国会一致通过的法案在无签名情况下生效。",
+          "title_en": "Trump says he won't sign tougher AI chip export bill but will let it become law",
+          "summary_en": "Trump called the Export Controls Modernization Act unnecessary and harmful to US-China ties, but said the bill, passed unanimously by Congress, can take effect without his signature.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo",
+          "published_at": "2026-12-27T21:55:02+00:00"
+        },
+        {
+          "title": "AWS详解在Bedrock上运行OpenAI Codex智能体的托管服务",
+          "summary": "亚马逊云科技发文介绍Bedrock托管智能体服务，可在其平台运行OpenAI的Codex智能体框架；预览期不另收服务费，仅按模型和资源用量计费。",
+          "title_en": "AWS details Bedrock Managed Agents running OpenAI's Codex harness",
+          "summary_en": "AWS published a guide to Amazon Bedrock Managed Agents for OpenAI, which runs the Codex agent loop on Bedrock. The preview has no separate fee; customers pay for model use and AWS resources.",
+          "source_name": "The Next Web",
+          "source_url": "https://thenextweb.com/news/aws-bedrock-managed-agents-openai-codex-preview",
+          "published_at": "2026-12-28T18:34:28+00:00"
+        },
+        {
+          "title": "德国消费者组织就Muse智能体条款向Meta发出法律警告",
+          "summary": "下萨克森州消费者咨询中心称，Meta个人AI智能体Muse的多项使用条款违规，把他人数据授权责任推给用户，并允许公司随时收费。",
+          "title_en": "German consumer group sends Meta a legal warning over Muse AI agent terms",
+          "summary_en": "The Lower Saxony consumer advice centre says several Muse terms are unlawful, including making users responsible for other people's consent and letting Meta introduce fees at any time.",
+          "source_name": "The Next Web",
+          "source_url": "https://thenextweb.com/news/meta-muse-terms-germany-consumer-group-legal-warning",
+          "published_at": "2026-12-28T18:25:03+00:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "美国空袭古巴哈瓦那军事设施，古方称攻击毫无道理",
+          "summary": "特朗普称美军对哈瓦那港一处军事设施和海军船厂实施“精确打击”，指其研发威胁美国的武器；古巴领导人称一人受伤，将尽力避免冲突升级。",
+          "title_en": "US strikes a military site in Havana as Cuba condemns the attack",
+          "summary_en": "Trump said US forces hit a military facility and naval shipyard in Havana, accusing Cuba of developing weapons that threaten the US. Cuba's president said one person was hurt and urged against escalation.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo",
+          "published_at": "2026-12-28T08:56:46+00:00"
+        },
+        {
+          "title": "俄军袭击致乌克兰8人死亡，普京承认导弹曾进入芬兰",
+          "summary": "俄方袭击在哈尔科夫、扎波罗热等地造成至少8人死亡；普京告诉芬兰总统，上周一枚巡航导弹“无意中”进入芬兰境内。",
+          "title_en": "Russian strikes kill eight in Ukraine as Putin admits a missile entered Finland",
+          "summary_en": "At least eight people were killed in Russian attacks across Kharkiv, Zaporizhzhia and Zhytomyr. Putin told Finland's president a cruise missile unintentionally crossed into Finnish territory last week.",
+          "source_name": "Al Jazeera",
+          "source_url": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland",
+          "published_at": "2026-12-28T18:15:48+00:00"
+        },
+        {
+          "title": "泰国最高法院暂停25名参议员职务，涉2024年参议院选举舞弊",
+          "summary": "法院受理选举委员会针对77人的诉讼，25名在任参议员在判决前不得投票或出席会议；案件指向执政自豪泰党相关网络。",
+          "title_en": "Thailand's Supreme Court suspends 25 senators over alleged 2024 vote rigging",
+          "summary_en": "The court accepted an Election Commission case against 77 people, barring 25 sitting senators from voting or attending sessions until a verdict. The alleged network is linked to the ruling Bhumjaithai Party.",
+          "source_name": "Al Jazeera",
+          "source_url": "https://www.aljazeera.com/news/2026/12/28/thailands-supreme-court-suspends-25-senators-in-alleged-vote-rigging-case",
+          "published_at": "2026-12-28T18:41:07+00:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡起诉Megaspeed，涉转移1.618亿美元含英伟达芯片服务器",
+          "summary": "云计算公司Megaspeed被控合谋非法转移价值1.618亿美元（约2.1亿新元）的英伟达芯片服务器，该公司此前被指协助芯片绕过美国出口管制。",
+          "title_en": "Singapore charges Megaspeed over US$161.8 million in Nvidia chip servers",
+          "summary_en": "Cloud firm Megaspeed International was charged with conspiring to illegally transfer servers with Nvidia chips worth US$161.8 million, amid allegations that chips were diverted around US export controls.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/nvidia-megaspeed-charged-alleged-criminal-proceeds-6738441",
+          "published_at": "2026-12-28T10:02:00+08:00"
+        },
+        {
+          "title": "新航和酷航1月1日起禁止旅客携带超过100Wh充电宝登机",
+          "summary": "根据国际航协更新的危险品规定，新航与酷航自元旦起不再允许携带超过100Wh的充电宝上机，100Wh及以下仍可携带。",
+          "title_en": "SIA and Scoot ban power banks above 100Wh on flights from Jan 1",
+          "summary_en": "Following updated IATA dangerous goods rules, Singapore Airlines and Scoot will no longer allow power banks above 100Wh on board from January 1. Smaller power banks are still permitted.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/power-banks-100wh-sia-scoot-flights-ban-6739206",
+          "published_at": "2026-12-28T15:53:00+08:00"
+        },
+        {
+          "title": "新加坡主导跨国行动，三国共缴获约1.27吨大麻",
+          "summary": "中央肃毒局联合英国、泰国执法部门打击跨国贩毒网络，三地共缴获约1.27吨大麻、逮捕7人，其中一名核心成员在英国被判9年。",
+          "title_en": "Singapore-led operation seizes about 1.27 tonnes of cannabis in three countries",
+          "summary_en": "The Central Narcotics Bureau worked with UK and Thai agencies to disrupt a trafficking network, seizing about 1.27 tonnes of cannabis and arresting seven people, one jailed for nine years in the UK.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/12-tonnes-cannabis-seized-singapore-uk-thailand-6739061",
+          "published_at": "2026-12-28T12:23:52+08:00"
+        }
+      ]
+    }
+  ]
+}
