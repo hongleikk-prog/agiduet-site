@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-30",
+  "updated_at": "2026-12-30T07:21:51+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "小鹏汽车CEO称人形机器人利润三到四年内或超过汽车业务",
+          "summary": "何小鹏接受采访时表示，小鹏人形机器人业务利润有望在三至四年内超过汽车业务，IRON机器人计划2027年1月量产。",
+          "title_en": "XPeng CEO says humanoid robots could out-earn its cars within three to four years",
+          "summary_en": "He Xiaopeng told TechCrunch he expects XPeng's humanoid robot business to be more profitable than its car business in three to four years, with IRON robot mass production set for January 2027.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+          "published_at": "2026-12-29T12:15:00-08:00"
+        },
+        {
+          "title": "AWS取消大客户新预订AI芯片的协议折扣",
+          "summary": "据报道，AWS将12月1日后推出的Capacity Blocks和灵活训练计划列入不享折扣服务，正值其开始出租英伟达Vera Rubin芯片。",
+          "title_en": "AWS stops applying customer discounts to new AI chip bookings",
+          "summary_en": "AWS added new Capacity Blocks and Flexible Training Plans launched from December 1 to its list of services excluded from negotiated discounts, just as it began renting Nvidia's Vera Rubin chips.",
+          "source_name": "The Next Web",
+          "source_url": "https://thenextweb.com/news/aws-discounts-new-ai-chip-bookings-capacity-blocks",
+          "published_at": "2026-12-29T18:09:42+00:00"
+        },
+        {
+          "title": "Anthropic移除Claude桌面版中悄然收集设备信息的模块",
+          "summary": "开发者发现未公开的Umber Finch模块会查询电脑硬件、安全软件等信息；Anthropic称这是12月15日至27日的反欺诈测试，已下线。",
+          "title_en": "Anthropic pulls a Claude Desktop module that quietly gathered device data",
+          "summary_en": "A developer found an undisclosed module collecting hardware, security software and activity details. Anthropic said it was a fraud prevention test run from December 15 to 27 and has removed it.",
+          "source_name": "The Verge",
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+          "published_at": "2026-12-29T06:11:29-05:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "安理会紧急会议上俄中谴责美国空袭古巴，美方坚持古巴构成威胁",
+          "summary": "俄罗斯称袭击哈瓦那船厂毫无正当理由，中国也予以谴责；美国常驻联合国代表沃尔兹称此举是为保护美国领土和国际航道。",
+          "title_en": "US defends Cuba strike as Russia and China condemn it at emergency UN meeting",
+          "summary_en": "Russia called the strike on a Havana shipyard unprovoked and unlawful, and China also condemned it. US envoy Mike Waltz said it was meant to protect US territory and shipping lanes.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo",
+          "published_at": "2026-12-29T19:53:00+00:00"
+        },
+        {
+          "title": "苏丹快速支援部队控制的监狱一周内至少69人死亡",
+          "summary": "苏丹医生网络称，12月21日至27日南达尔富尔州尼亚拉附近的达格里斯监狱暴发急性水样腹泻，至少69名囚犯死亡，呼吁独立调查。",
+          "title_en": "At least 69 inmates die in a week at an RSF-run prison in Sudan's Darfur",
+          "summary_en": "The Sudan Doctors Network said the deaths at Daqris prison near Nyala came amid an outbreak of acute watery diarrhoea between December 21 and 27, and called for an independent investigation.",
+          "source_name": "Al Jazeera",
+          "source_url": "https://www.aljazeera.com/news/2026/12/29/at-least-69-die-in-sudans-rsf-run-prison-in-a-week-doctors-group-says",
+          "published_at": "2026-12-29T18:43:30+00:00"
+        },
+        {
+          "title": "人权组织称今年逾5700人在前往西班牙途中丧生",
+          "summary": "西班牙组织“行走边境”统计，截至12月15日共5735人死亡，多数发生在通往加那利群岛的大西洋航线，从冈比亚出发的死亡人数激增。",
+          "title_en": "More than 5,700 people died trying to reach Spain this year, NGO says",
+          "summary_en": "Caminando Fronteras counted 5,735 deaths through December 15, mostly on the Atlantic route to the Canary Islands, with a sharp rise in deaths among boats leaving The Gambia.",
+          "source_name": "Al Jazeera",
+          "source_url": "https://www.aljazeera.com/news/2026/12/29/over-5700-people-died-trying-to-reach-spain-this-year-aid-group-says",
+          "published_at": "2026-12-29T21:06:31+00:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡博彩公司约49.4万用户个人资料遭泄露",
+          "summary": "Singapore Pools称12月26日发现身份核验系统遭未授权访问，姓名、身份证号、住址等资料外泄；使用Singpass核验的用户不受影响。",
+          "title_en": "Personal data of about 494,000 Singapore Pools users compromised",
+          "summary_en": "Singapore Pools said it detected unauthorised access to an identity verification system on December 26, exposing names, ID numbers and addresses. Users who verified with Singpass are not affected.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/singapore-pools-cybersecurity-data-leak-6741356",
+          "published_at": "2026-12-29T20:08:00+08:00"
+        },
+        {
+          "title": "第二财政部长萧振祥将于2月12日发表2027年财政预算案",
+          "summary": "财政部宣布，萧振祥将于2027年2月12日在国会发表预算案声明，他将是2007年以来首位发表预算案的第二财政部长。",
+          "title_en": "Second Finance Minister Jeffrey Siow to deliver Budget 2027 on Feb 12",
+          "summary_en": "The Ministry of Finance said Jeffrey Siow will present the Budget Statement in Parliament on February 12, 2027, the first Second Minister for Finance to do so since 2007.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/budget-2027-feb-12-mof-jeffrey-siow-6740496",
+          "published_at": "2026-12-29T10:00:00+08:00"
+        },
+        {
+          "title": "新加坡外交部对美国军事打击古巴深表关切，呼吁克制",
+          "summary": "外交部表示反对违反国际法和联合国宪章对任何国家使用武力或威胁使用武力，敦促各方避免升级、通过对话解决分歧。",
+          "title_en": "Singapore deeply concerned by US strikes on Cuba, urges restraint",
+          "summary_en": "The Ministry of Foreign Affairs said it opposes the threat or use of force against any state in breach of international law and the UN Charter, and urged all parties to avoid escalation.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/cuba-mfa-us-strike-travel-advisory-6741176",
+          "published_at": "2026-12-29T18:18:00+08:00"
+        }
+      ]
+    }
+  ]
+}
