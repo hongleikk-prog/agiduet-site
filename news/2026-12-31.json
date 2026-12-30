@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-31",
+  "updated_at": "2026-12-31T07:19:13+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "美国多个机构敦促加快替换受AI威胁的加密算法",
+          "summary": "美国国家安全局等五个机构警告，AI的新发现使包括广泛使用的P-256在内的多种加密算法面临风险。",
+          "title_en": "US agencies urge faster replacement of encryption threatened by AI",
+          "summary_en": "The NSA and four other US agencies warned that recent AI discoveries put several encryption methods, including the widely used P-256, at risk.",
+          "source_name": "The Next Web",
+          "source_url": "https://thenextweb.com/news/nsa-encryption-list-ai-p-256-nist-2027",
+          "published_at": "2026-12-30T23:10:43+00:00"
+        },
+        {
+          "title": "FBI据报调查谷歌两款Gemini模型代码被盗事件",
+          "summary": "据报道，攻击者从谷歌云测试环境窃取了Gemini 4两款模型的代码副本，具体失窃范围尚不清楚。",
+          "title_en": "FBI reportedly investigates theft of code from two Google Gemini models",
+          "summary_en": "Hackers reportedly copied code from two Gemini 4 models in a Google cloud testing environment. The full extent of the theft remains unclear.",
+          "source_name": "The Verge",
+          "source_url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+          "published_at": "2026-12-30T14:28:47+00:00"
+        },
+        {
+          "title": "Anthropic收紧Opus 5.6零数据保留政策，部分企业客户不满",
+          "summary": "未获新批准的企业使用Opus 5.6时，输入内容和回答可能被保存30天，Anthropic称此举是为防范攻击。",
+          "title_en": "Some business customers object to Anthropic's data retention change for Opus 5.6",
+          "summary_en": "Unless newly approved for zero data retention, business users must allow their Opus 5.6 prompts and replies to be kept for 30 days, a measure Anthropic says helps stop attacks.",
+          "source_name": "The Next Web",
+          "source_url": "https://thenextweb.com/news/anthropic-opus-5-6-data-retention-business-customers",
+          "published_at": "2026-12-30T17:31:19+00:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "俄乌第二次48小时停火生效，首批700名战俘完成交换",
+          "summary": "停火将持续至1月1日晚，俄乌在白俄罗斯完成首阶段战俘交换，两天内计划交换1400人。",
+          "title_en": "Second 48-hour Russia-Ukraine ceasefire begins as 700 prisoners are exchanged",
+          "summary_en": "The truce is due to last until the evening of January 1. The exchange in Belarus was the first phase of a planned swap of 1,400 prisoners over two days.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
+          "published_at": "2026-12-30T21:03:27.667Z"
+        },
+        {
+          "title": "以色列无人机袭击黎巴嫩北部的黎波里客车，为6月停火以来首次",
+          "summary": "以色列称目标是运往真主党的武器，黎巴嫩军方表示未发现武器。袭击没有造成人员受伤。",
+          "title_en": "Israeli drone targets bus in Lebanon's Tripoli, first attack in north since June",
+          "summary_en": "Israel said the bus was carrying weapons for Hezbollah, but the Lebanese army said no weapons were found. No injuries were reported.",
+          "source_name": "Al Jazeera",
+          "source_url": "https://www.aljazeera.com/news/2026/12/30/israeli-strike-in-tripoli-marks-first-attack-in-northern-lebanon-since-june",
+          "published_at": "2026-12-30T20:40:36Z"
+        },
+        {
+          "title": "西班牙国王提名费霍为首相候选人，极右翼Vox承诺支持",
+          "summary": "费霍领导的人民党获得Vox全力支持，两党在众议院共占186席，他希望1月中旬进行议会投票。",
+          "title_en": "Spain's king nominates Feijóo for prime minister with backing from Vox",
+          "summary_en": "Feijóo's People's Party and Vox together hold 186 seats in the lower house. Feijóo wants parliament to vote on his candidacy in mid-January.",
+          "source_name": "Al Jazeera",
+          "source_url": "https://www.aljazeera.com/news/2026/12/30/spains-king-nominates-right-wing-leader-to-face-parliamentary-pm-vote",
+          "published_at": "2026-12-30T17:42:11Z"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡监管机构：马来亚银行身份验证漏洞导致未经授权转账",
+          "summary": "网络安全局和金管局称，该行已修复漏洞；其他主要银行检查自身网银和手机银行应用后未发现类似问题。",
+          "title_en": "Regulators say authentication flaws let attacker make unauthorised Maybank transfers",
+          "summary_en": "Singapore's CSA and MAS said Maybank has fixed the weaknesses. Other major banks in Singapore found no similar vulnerabilities in their online and mobile banking apps.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/maybank-cyberattack-weaknesses-authentication-process-csa-mas-6743336",
+          "published_at": "2026-12-30T23:25:00+08:00"
+        },
+        {
+          "title": "新加坡逾100万户组屋家庭1月将获双倍水电补助",
+          "summary": "符合条件的家庭将按房型获得110至190新元的U-Save水电补助，并最高获得半个月的服务与管理费回扣。",
+          "title_en": "Over a million HDB households to get double U-Save rebates in January",
+          "summary_en": "Depending on flat type, eligible households will receive S$110 to S$190 in U-Save rebates and up to half a month of rebates on service and conservancy charges.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/hdb-utilities-u-save-electricity-gas-rebates-january-6742441",
+          "published_at": "2026-12-30T13:00:19+08:00"
+        },
+        {
+          "title": "新加坡2027年首季家庭电价上调7.3%，煤气价格涨4.1%",
+          "summary": "能源成本上升推高电价，未计消费税的家庭煤气价格将升至每千瓦时22.32分，新价格从1月实行至3月。",
+          "title_en": "Singapore household electricity tariff to rise 7.3% in first quarter of 2027",
+          "summary_en": "Higher energy costs are driving the increase. From January to March, household gas will rise 4.1% to 22.32 cents per kWh before GST.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/electricity-gas-tariff-q1-2027-jan-march-6742426",
+          "published_at": "2026-12-30T12:32:00+08:00"
+        }
+      ]
+    }
+  ]
+}
