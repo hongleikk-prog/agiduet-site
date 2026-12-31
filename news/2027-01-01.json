@@ -1,0 +1,102 @@
+{
+  "date": "2027-01-01",
+  "updated_at": "2027-01-01T07:35:00+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "AI代理发现潜伏26年的Linux glibc漏洞，普通用户可获root权限",
+          "summary": "安全初创公司Wakefield称其AI代理在glibc中发现提权漏洞，影响Debian、Ubuntu等主流发行版，补丁已于12月8日发布。",
+          "title_en": "AI agents uncover a 26-year-old glibc flaw that lets Linux users gain root",
+          "summary_en": "Security start-up Wakefield says its AI agents found a privilege-escalation bug in glibc affecting Debian, Ubuntu and Red Hat; a fix has been available since 8 December.",
+          "source_name": "The Next Web",
+          "source_url": "https://thenextweb.com/news/glibc-flaw-ai-agents-linux-wakefield",
+          "published_at": "2026-12-31T16:05:57+00:00"
+        },
+        {
+          "title": "美SEC上市前六封问询函均追问Anthropic算力合约",
+          "summary": "SEC公开的六封问询函都涉及Anthropic的算力交易与付款义务；公司补充了招股书细节，但拒绝以瓦特披露算力，也未提交与SpaceX的合同。",
+          "title_en": "SEC pressed Anthropic on its AI computing deals in all six pre-IPO letters",
+          "summary_en": "All six SEC comment letters asked about Anthropic's compute deals and obligations; it added prospectus detail but declined to state compute in watts or file its SpaceX contract.",
+          "source_name": "The Next Web",
+          "source_url": "https://thenextweb.com/news/anthropic-computing-deals-sec-six-letters-ipo",
+          "published_at": "2026-12-31T15:32:55+00:00"
+        },
+        {
+          "title": "微软AI负责人苏莱曼预测2027年将出现失控AI事件",
+          "summary": "苏莱曼在X上发布15条2027年AI预测，称失控的AI代理可能在数据中心站稳脚跟，还预计一场灾难会促使各国领导人同意暂停AI。",
+          "title_en": "Microsoft AI chief Suleyman predicts a major rogue-AI incident in 2027",
+          "summary_en": "In 15 predictions posted on X, Mustafa Suleyman said rogue agents could gain a foothold inside a data centre and that a disaster may push world leaders to agree an AI pause.",
+          "source_name": "The Next Web",
+          "source_url": "https://thenextweb.com/news/suleyman-ai-predictions-2027-rogue-agents-pause",
+          "published_at": "2026-12-31T15:47:28+00:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "特朗普将加拿大汽车关税从25%提高至35%，美加贸易战升级",
+          "summary": "特朗普签署公告上调对加拿大汽车的关税，一周后生效；双方此前称协议在望但仍有关键分歧，专家担心冲击北美汽车产业链。",
+          "title_en": "Trump raises tariffs on Canadian vehicles from 25% to 35%",
+          "summary_en": "Trump signed a proclamation lifting US tariffs on Canadian cars to 35% from next week, escalating the trade war as both sides say a deal is close but key issues remain.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o",
+          "published_at": "2026-12-31T23:17:00+00:00"
+        },
+        {
+          "title": "印控克什米尔古雷兹山谷雪崩，至少31人死亡",
+          "summary": "雪崩掩埋靠近实控线的一座村庄，另有25人失踪；大雪和低能见度阻碍搜救，印度总理莫迪表示哀悼并宣布援助。",
+          "title_en": "Avalanche in Kashmir's Gurez valley kills at least 31",
+          "summary_en": "An avalanche buried homes in a village near the Line of Control in Indian-administered Kashmir, leaving 25 missing as heavy snow hampers rescue efforts.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o",
+          "published_at": "2026-12-31T08:48:00+00:00"
+        },
+        {
+          "title": "美媒称特朗普考虑再次大规模打击伊朗，伊朗称已严阵以待",
+          "summary": "据报特朗普与高级顾问讨论是否恢复对伊朗的大规模作战；伊朗外长阿拉格齐称军队已做好应对任何新侵略的准备，油价随之上涨。",
+          "title_en": "Iran says it is ready as Trump reportedly weighs new major strikes",
+          "summary_en": "US media say Trump discussed resuming major combat operations against Iran; Foreign Minister Abbas Araghchi said Iran's forces are ready for any new attack, and oil prices rose.",
+          "source_name": "BBC",
+          "source_url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko",
+          "published_at": "2026-12-31T12:33:17+00:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "黄循财新年献词：新加坡调动一切资源应对网络攻击激增",
+          "summary": "黄循财总理称，新加坡12月发生的网络事件多于此前四个月总和，政府正动员所有可用资源加强防御。",
+          "title_en": "PM Wong says Singapore is mobilising all resources against surging cyberattacks",
+          "summary_en": "In his New Year message, PM Lawrence Wong said Singapore saw more cyber incidents in December than in the previous four months combined.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/pm-wong-new-year-message-resources-surge-cyberattacks-6744421",
+          "published_at": "2026-12-31T18:00:00+08:00"
+        },
+        {
+          "title": "新柔捷运系统完成系统测试与试运行，拟2027年2月通车",
+          "summary": "运营商RTSO宣布新山至新加坡捷运系统已完成系统测试和试运行，将进入监管发牌阶段，为2月开通客运做准备。",
+          "title_en": "Johor Bahru-Singapore RTS Link completes testing ahead of February opening",
+          "summary_en": "Operator RTSO said systems testing and trial runs are done and the cross-border line now moves to regulatory licensing before its planned February 2027 passenger launch.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/rts-link-rtso-singapore-johor-bahru-rail-service-6744626",
+          "published_at": "2026-12-31T18:01:47+08:00"
+        },
+        {
+          "title": "新加坡校车1月起推行与柴油价格挂钩的燃油附加费机制",
+          "summary": "教育部称新机制先在约50所小学实施；现有合约的运营商1至3月可收取19%燃油附加费，高于9至10月的17%。",
+          "title_en": "Singapore school buses get a diesel-linked fuel surcharge from January",
+          "summary_en": "MOE said the new mechanism starts at about 50 primary schools, while operators on existing contracts may charge a 19% fuel surcharge from January to March, up from 17%.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/school-bus-fares-fuel-surcharge-primary-schools-6744356",
+          "published_at": "2026-12-31T14:27:00+08:00"
+        }
+      ]
+    }
+  ]
+}
