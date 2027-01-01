@@ -1,0 +1,102 @@
+{
+  "date": "2027-01-02",
+  "updated_at": "2027-01-02T07:21:28+08:00",
+  "sections": [
+    {
+      "id": "ai",
+      "items": [
+        {
+          "title": "美国FCC批准Starcloud部署8.8万颗卫星组建轨道数据中心",
+          "summary": "FCC于12月31日批准Starcloud在低轨运行最多8.8万颗卫星用于太空数据中心，是继SpaceX之后第二个此类批准。",
+          "title_en": "FCC approves Starcloud's 88,000-satellite orbital data centre constellation",
+          "summary_en": "The FCC on Dec 31 authorised Starcloud to operate up to 88,000 low-Earth-orbit satellites as data centres in space, its second such approval after SpaceX.",
+          "source_name": "Via Satellite",
+          "source_url": "https://www.satellitetoday.com/connectivity/2026/12/31/fcc-approves-starclouds-data-center-in-space-constellation-of-88000-satellites/",
+          "published_at": "2026-12-31T19:09:14+00:00"
+        },
+        {
+          "title": "多家AI公司按白宫协议如期聘请外部安全审计机构",
+          "summary": "OpenAI、Anthropic、Meta等在12月31日截止前聘请独立机构监督AI安全，并设立内部保障团队和董事会级委员会。",
+          "title_en": "AI labs hire outside safety auditors to meet White House accord deadline",
+          "summary_en": "OpenAI, Anthropic, Meta and others appointed independent firms to monitor AI safety and set up internal assurance teams and board committees by the Dec 31 deadline.",
+          "source_name": "Semafor",
+          "source_url": "https://www.semafor.com/article/12/31/2026/ai-labs-hire-outside-safety-auditors-under-white-house-accord",
+          "published_at": "2026-12-31T17:19:00-05:00"
+        },
+        {
+          "title": "Anthropic确认遭遇未遂网络攻击，称将把安全列为2027年首要任务",
+          "summary": "谷歌Gemini代码被盗前后，Anthropic也遭攻击但未失守；阿莫代伊称即使拖慢模型开发也要大幅加强安全投入。",
+          "title_en": "Anthropic confirms failed cyberattacks, makes security its top priority for 2027",
+          "summary_en": "Anthropic was targeted around the time of the Google Gemini code theft but was not compromised; CEO Dario Amodei said it will boost security even if model work slows.",
+          "source_name": "BleepingComputer",
+          "source_url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+          "published_at": "2026-12-31T11:14:00-05:00"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "items": [
+        {
+          "title": "美以三个多月来首次再度空袭伊朗，冲突明显升级",
+          "summary": "知情人士称美国和以色列1月1日恢复对伊朗的空袭，伊朗官媒报道德黑兰和马什哈德等多地发生爆炸。",
+          "title_en": "US and Israel renew airstrikes on Iran for first time in over three months",
+          "summary_en": "Sources say the US and Israel resumed strikes on Iran on Jan 1, a major escalation; Iranian state media reported explosions in Tehran, Mashhad and other places.",
+          "source_name": "CNN",
+          "source_url": "https://www.cnn.com/2027/01/01/world/live-news/us-iran-strikes",
+          "published_at": "2027-01-01T18:18:00-05:00"
+        },
+        {
+          "title": "俄乌新年停火结束，双方互指对方违约数千次",
+          "summary": "美国斡旋的新年停火1日午夜结束，乌方称俄违约5726次致6名平民死亡，俄方称乌违约4007次；停火一结束乌多地拉响导弹警报。",
+          "title_en": "Russia and Ukraine trade accusations as New Year truce ends",
+          "summary_en": "As the US-brokered New Year truce ended, Kyiv reported 5,726 Russian violations that killed six civilians and Moscow claimed 4,007 Ukrainian breaches; missile alerts followed.",
+          "source_name": "NBC News",
+          "source_url": "https://www.nbcnews.com/world/ukraine/russia-ukraine-war-new-year-ceasefire-ends-rcna617335",
+          "published_at": "2027-01-01T16:27:00-05:00"
+        },
+        {
+          "title": "英国代际禁烟法生效，2009年后出生者终身不能合法购烟",
+          "summary": "自1月1日起，英国禁止向2009年1月1日及以后出生的人出售香烟和烟草制品，电子烟不在禁令范围内。",
+          "title_en": "UK generational tobacco ban takes effect",
+          "summary_en": "From Jan 1, it is illegal in the UK to sell cigarettes or tobacco to anyone born on or after Jan 1, 2009, creating a smoke-free generation; vapes are not covered.",
+          "source_name": "BBC News",
+          "source_url": "https://www.bbc.co.uk/news/articles/cvy0ee88rwpxo",
+          "published_at": "2027-01-01T00:03:29+00:00"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "items": [
+        {
+          "title": "新加坡2027年新规上路：ERP 2全面启用，年长员工公积金缴费提高",
+          "summary": "1月1日起卫星电子道路收费系统ERP 2生效，同时禁止用货车后斗载送工人，并扩大医疗津贴。",
+          "title_en": "Singapore's 2027 changes kick in, from ERP 2 to higher CPF contributions",
+          "summary_en": "The satellite-based ERP 2 system took effect on Jan 1, alongside a ban on carrying workers in lorry decks, higher CPF rates for senior workers and wider healthcare subsidies.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/new-rules-key-changes-jan-1-6740946",
+          "published_at": "2027-01-01T06:00:00+08:00"
+        },
+        {
+          "title": "新加坡辅导中心旗下平台Mindlistic数据外泄，遭勒索5万美元",
+          "summary": "该中心称12月28日有人入侵Mindlistic平台并复制客户资料，含辅导记录；核心系统未受影响。",
+          "title_en": "Singapore Counselling Centre hit by Mindlistic data breach and US$50,000 ransom demand",
+          "summary_en": "The centre said an intruder accessed its Mindlistic booking platform on Dec 28 and copied client data including session records; its core IT system was not affected.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/singapore-counselling-centre-data-breach-mindlistic-incident-ransom-6745726",
+          "published_at": "2027-01-01T17:30:00+08:00"
+        },
+        {
+          "title": "新加坡十个地点烟花迎2027年，民众冒雨倒数",
+          "summary": "滨海湾、加冷、克拉码头及六个邻里地点同步举办倒数活动，午夜烟花和无人机表演吸引大批民众。",
+          "title_en": "Singapore welcomes 2027 with fireworks and drone shows at 10 sites",
+          "summary_en": "Despite earlier showers, large crowds gathered at Marina Bay, The Kallang, Clarke Quay and six heartland areas for midnight fireworks and drone displays.",
+          "source_name": "CNA",
+          "source_url": "https://www.channelnewsasia.com/singapore/new-year-2027-countdown-marina-bay-6745026",
+          "published_at": "2027-01-01T00:45:00+08:00"
+        }
+      ]
+    }
+  ]
+}
